@@ -125,6 +125,7 @@ Note: today the City Map stop counts as both graph and BFS. In the new town, Cit
 - All main neighborhoods are open from the start. A "suggested next stop" sign points to the first uncleared stop in course order. The Racetrack is suggested first.
 - Bonus Island shows as locked, with "Clear all 30 stops to sail here".
 - The level and XP card stays on the overview.
+- Neighborhoods that haven't shipped yet appear on the overview as "Coming soon" construction sites (a signpost with the neighborhood name and its stops greyed out). They aren't tappable. This sets expectations for later updates.
 
 ## 6. How every stop works
 
@@ -233,18 +234,31 @@ Each game names its mechanic, what a round looks like, and what counts as a mist
 
 ## 10. Delivery in sprints
 
-Each sprint ends with a playable web build on GitHub Pages and a short note of what changed. Each sprint also checks native, so gesture and animation problems surface early, not after 35 games: the Android and iOS bundles must compile (`npx expo export --platform android,ios`), and when possible the new stops get a quick run in Expo Go on a phone. The order follows dependencies: shell first, then neighborhoods in course order. Sizes are rough.
+**Target:** launch in **March 2027** with a polished core, not the whole town. The rest arrives in updates. John: "We don't want quantity over quality." Launch sprints run December 2026 to February 2027.
 
-| Sprint | Scope | Stops |
+Every sprint ends with a playable web build on GitHub Pages and a short note of what changed. Each sprint also checks native, so gesture and animation problems surface early, not after 35 games: the Android and iOS bundles must compile (`npx expo export --platform android,ios`), and when possible the new stops get a quick run in Expo Go on a phone.
+
+### Launch (v1.0, March 2027): Racetrack + 16 stops
+
+| Sprint | Scope | New games |
 |---|---|---|
-| 1. Foundations | Game shell and interaction kit, town overview and neighborhood maps, progress v2 and migration, speed panel component, test setup. Pilot: retrofit **Photo Day** (bubble sort) with its game and speed panel to prove the shell. | 1 |
-| 2. Racetrack + existing stops | Big O Racetrack. Games for the other 5 existing stops (stack, queue, linked list, binary search, BFS). | 6 |
-| 3. Downtown | Array, dynamic array, 2D grid, linear search, hash table | 5 |
-| 4. Sorting Street | Selection, insertion, recursion, merge, quick | 5 |
-| 5. Station Square | Doubly linked list, circular queue, deque | 3 |
-| 6. Tree District | Binary tree, traversals, BST, heap, trie | 5 |
-| 7. Graph Hills + Puzzle Park | Graph, DFS, Dijkstra, MST, DP, backtracking | 6 |
-| 8. Bonus Island | Set, AVL, union-find, sliding window, plus an end-of-game celebration | 4 |
-| 9. Polish and ship | Accessibility pass, real-device testing on Android and iOS, performance, store builds with EAS, README update | — |
+| 1. Foundations | Game shell and interaction kit (with the accessibility floor), town overview and neighborhood maps with "Coming soon" sites, progress v2 and migration, speed panel, unit test setup. Pilot: **Photo Day** (bubble sort) game and speed panel, to prove the shell end to end. | 1 |
+| 2. Racetrack + existing stops | Big O Racetrack. Games for Locker Hall, Pancake Diner, Corner Café, Train Yard and City Map. | 6 |
+| 3. Downtown | Egg Market, Bus Depot, Theater, Mail Street, Hash Hotel | 5 |
+| 4. Sorting Street | Fruit Stand, Card Table, Clock Tower, Mail Room, Gym Class | 5 |
+| 5. Launch polish | Playtest and tune every launch game (round sizes, Bit's mistake lines). Accessibility pass, Android and iOS real-device testing, performance, EAS store builds and submission, README update. | — |
 
-Sprint 5 is lighter, and its slack absorbs fixes from sprints 1 to 4.
+At launch the player gets three complete neighborhoods (Downtown, Sorting Street, and the Racetrack) and Station Square with 3 of its 6 stops. Graph Hills shows City Map open, with the rest coming soon.
+
+Why this cut: arrays, searching, Big O and sorting are what every first-year course teaches first. Every sort and search stop, the heart of the Big O ask, ships at launch. A whole sprint is held for polish so launch quality isn't squeezed.
+
+### Updates after launch
+
+| Update | Scope | New games |
+|---|---|---|
+| 1.1 Station Square | Metro Line, Sushi Bar, Ferry Dock | 3 |
+| 1.2 Tree District | Tree House, Tree House Tours, Library, Heap Harbor, Word Garden | 5 |
+| 1.3 Graph Hills | Roads Office, Hedge Maze, Bus Routes, Road Crew | 4 |
+| 1.4 Puzzle Park + Bonus Island | Frog Stairs, Scarecrow Field, then Club Door, Seesaw Park, Friendship Clubs, Parade Window, plus the end-of-game celebration | 6 |
+
+Each update gets its own plan when its turn comes, so lessons from launch feedback can change it.
