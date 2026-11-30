@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Algoville",
+    "slug": "algoville",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFC233",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFC233"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.algoville.app"
+    },
+    "android": {
+      "package": "com.algoville.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFC233",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "name": "Algoville",
+      "shortName": "Algoville",
+      "themeColor": "#FFC233",
+      "backgroundColor": "#FFC233",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}
