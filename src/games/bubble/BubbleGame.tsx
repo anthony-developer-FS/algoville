@@ -35,14 +35,9 @@ export function BubbleGame({ onCleared, onWatchAgain, firstTime }: GameProps) {
   const [tapped, setTapped] = useState<BubbleMove | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
 
-  // A tap acts on the line the kid can see. A second tap on the same rendered line is ignored,
-  // so a rapid double tap on Swap never applies two moves.
-  const actedOn = useRef<BubbleState | null>(null);
+  // useGame ignores a repeat tap before the next render, so only a tap that counted is remembered.
   const choose = (id: string) => {
-    if (actedOn.current === state) return;
-    actedOn.current = state;
-    setTapped(id as BubbleMove);
-    move(id as BubbleMove);
+    if (move(id as BubbleMove)) setTapped(id as BubbleMove);
   };
 
   // Turn each change of the line into a spoken result, and count the round's work.

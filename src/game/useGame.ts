@@ -19,6 +19,12 @@ export function useGame<S, M>(rules: GameRules<S, M>, size: number, opts: Opts =
   const [session, setSessionRender] = useState<Session>(sessionRef.current);
   const [lastSay, setLastSay] = useState<string | null>(null);
 
+  // The state the player can see right now. A tap always acts on what was rendered: if a move has
+  // already changed the state and the screen hasn't caught up (a same-tick double tap), the
+  // second move is ignored instead of landing on the next pair. Every game gets this for free.
+  const renderedRef = useRef<S>(state);
+  renderedRef.current = state;
+
   // Refs are updated synchronously, so two taps handled before a re-render cannot both apply.
   const setState = (s: S) => {
     stateRef.current = s;
@@ -30,14 +36,16 @@ export function useGame<S, M>(rules: GameRules<S, M>, size: number, opts: Opts =
     setSessionRender(next);
   };
 
+  /** Applies a move. Returns false when it was ignored (wrong phase, or a repeat before the next render). */
   const move = useCallback(
-    (m: M) => {
+    (m: M): boolean => {
       const cur = sessionRef.current as Session;
-      if (cur.phase !== 'playing') return;
+      if (cur.phase !== 'playing') return false;
+      if (stateRef.current !== renderedRef.current) return false;
       const v = rules.play(stateRef.current as S, m);
       if (!v.ok) {
         send({ type: 'wrong', why: v.why });
-        return;
+        return true;
       }
       if (v.done && cur.practice) {
         // A finished practice round rolls into a fresh normal round (never starts solved).
@@ -48,6 +56,7 @@ export function useGame<S, M>(rules: GameRules<S, M>, size: number, opts: Opts =
         setLastSay(v.say ?? null);
       }
       send({ type: v.done ? 'done' : 'ok' });
+      return true;
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [rules, rng, size],
