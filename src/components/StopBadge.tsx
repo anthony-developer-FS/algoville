@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, StyleSheet, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, StyleSheet, View } from 'react-native';
+import { useReducedMotion } from '../game/kit/useReducedMotion';
 import { T } from './Ink';
 import { C, NATIVE_DRIVER } from '../theme';
 
@@ -8,16 +9,8 @@ export const BADGE = 78;
 /** The round marker on the road. The next stop bobs, unless the person asked for less motion. */
 export function StopBadge({ x, y, icon, n, next, accent, muted }: { x: number; y: number; icon: string; n: number; next: boolean; accent: string; muted?: boolean }) {
   const bob = useRef(new Animated.Value(0)).current;
-  const [reduce, setReduce] = useState(true);
-  useEffect(() => {
-    let off = false;
-    AccessibilityInfo.isReduceMotionEnabled()
-      .catch(() => false)
-      .then((r) => !off && setReduce(!!r));
-    return () => {
-      off = true;
-    };
-  }, []);
+  // Stays still until the first reduced-motion reading arrives, then follows the setting live.
+  const reduce = useReducedMotion(true);
   useEffect(() => {
     if (!next || reduce) {
       bob.setValue(0);

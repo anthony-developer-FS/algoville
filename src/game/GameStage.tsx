@@ -1,5 +1,5 @@
-import React, { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import React, { ReactNode, useEffect } from 'react';
+import { AccessibilityInfo, Platform, Pressable, View } from 'react-native';
 import { Bit } from '../components/Bit';
 import { Icon } from '../components/Icon';
 import { Chip, InkButton, InkCard, T } from '../components/Ink';
@@ -23,6 +23,16 @@ type Props = {
 /** The shared game shell: status chips, instruction, the board, and the mistake / help / cleared cards. */
 export function GameStage({ session, instruction, say, accent, stage, height, onNextRound, onPractice, onWatchAgain, children }: Props) {
   const help = helpOffered(session);
+
+  // Live regions speak on Android and web, but not on iOS, so VoiceOver gets the same lines here.
+  const spoken = [instruction, say].filter(Boolean).join(' ');
+  useEffect(() => {
+    if (Platform.OS === 'ios' && spoken) AccessibilityInfo.announceForAccessibility(spoken);
+  }, [spoken]);
+  const slip = session.phase === 'mistake' ? `${help ? "This one's tricky. Want some help?" : 'Not quite!'} ${session.why ?? ''}`.trim() : null;
+  useEffect(() => {
+    if (Platform.OS === 'ios' && slip) AccessibilityInfo.announceForAccessibility(slip);
+  }, [slip, session.mistakes]);
   return (
     <View style={{ gap: 12 }}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>

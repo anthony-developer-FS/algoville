@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
-/** True when the OS asks for reduced motion (same signal `Reveal` uses). */
-export function useReducedMotion(): boolean {
-  const [reduce, setReduce] = useState(false);
+/**
+ * True when the OS asks for reduced motion (same signal `Reveal` uses). Follows changes live.
+ * `before` is the value until the first reading arrives: pass true to keep looping motion off until then.
+ */
+export function useReducedMotion(before = false): boolean {
+  const [reduce, setReduce] = useState(before);
   useEffect(() => {
     let live = true;
     AccessibilityInfo.isReduceMotionEnabled()
