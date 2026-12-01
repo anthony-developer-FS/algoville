@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { makeRng, type Rng } from './rng';
-import { startSession, step, type Session, type SessionEvent } from './session';
+import { isGuidedRound, showsAnswerHint, startSession, step, type Session, type SessionEvent } from './session';
 import type { GameRules } from './types';
 
 type Opts = { firstTime?: boolean; seed?: number };
@@ -66,10 +66,9 @@ export function useGame<S, M>(rules: GameRules<S, M>, size: number, opts: Opts =
   const nextRound = useCallback(() => resume('nextRound'), [resume]);
   const startPractice = useCallback(() => resume('startPractice'), [resume]);
 
-  const hint =
-    session.phase === 'playing' && (session.practice || (session.round === 1 && opts.firstTime))
-      ? rules.hint(state)
-      : null;
+  // Answer hints show only in practice rounds. `firstTime` only drives the guided tip, never a hint.
+  const hint = showsAnswerHint(session) ? rules.hint(state) : null;
+  const guided = isGuidedRound(session, !!opts.firstTime);
 
-  return { state, session, move, nextRound, startPractice, hint, lastSay };
+  return { state, session, move, nextRound, startPractice, hint, guided, lastSay };
 }

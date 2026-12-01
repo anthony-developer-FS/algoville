@@ -50,3 +50,20 @@ export function step(s: Session, e: SessionEvent): Session {
 export function helpOffered(s: Session): boolean {
   return s.failStreak >= 3 && s.phase === 'mistake';
 }
+
+/**
+ * Whether the board shows the answer hint (the next legal move marked with an eye badge).
+ * Only practice rounds do, because a practice round never clears the stop (spec §6.2).
+ * A first-time round 1 gets a one-line tip instead, never the answer, since it can clear.
+ */
+export function showsAnswerHint(s: Session): boolean {
+  return s.phase === 'playing' && s.practice;
+}
+
+/**
+ * The guided first round: a first-time player's round 1 shows a one-line tip and what's tappable.
+ * It is not help, so it never turns on the answer hint and it can still clear the stop.
+ */
+export function isGuidedRound(s: Session, firstTime: boolean): boolean {
+  return firstTime && s.round === 1 && s.phase === 'playing';
+}

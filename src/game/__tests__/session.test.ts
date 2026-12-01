@@ -1,4 +1,4 @@
-import { helpOffered, startSession, step } from '../session';
+import { helpOffered, isGuidedRound, showsAnswerHint, startSession, step } from '../session';
 
 describe('session machine', () => {
   it('a clean round clears', () => {
@@ -51,5 +51,48 @@ describe('session machine', () => {
     expect(s.phase).toBe('playing');
     expect(s.practice).toBe(false);
     expect(s.failStreak).toBe(0);
+  });
+});
+
+describe('showsAnswerHint', () => {
+  const practice = () => step(step(startSession(), { type: 'wrong', why: 'x' }), { type: 'startPractice' });
+
+  it('is on in a practice round', () => {
+    expect(showsAnswerHint(practice())).toBe(true);
+  });
+
+  it("is off in a first-time player's round 1 (the guided tip is not an answer hint)", () => {
+    const s = startSession();
+    expect(s.round).toBe(1);
+    expect(showsAnswerHint(s)).toBe(false);
+  });
+
+  it('is off in a normal round', () => {
+    const s = step(step(startSession(), { type: 'wrong', why: 'x' }), { type: 'nextRound' });
+    expect(showsAnswerHint(s)).toBe(false);
+  });
+
+  it('is off while the mistake card shows, even in practice', () => {
+    expect(showsAnswerHint(step(practice(), { type: 'wrong', why: 'y' }))).toBe(false);
+  });
+
+  it('turns off once the practice round is finished', () => {
+    expect(showsAnswerHint(step(practice(), { type: 'done' }))).toBe(false);
+  });
+});
+
+describe('isGuidedRound', () => {
+  it("is on in a first-time player's round 1", () => {
+    expect(isGuidedRound(startSession(), true)).toBe(true);
+  });
+
+  it('is off for a returning player', () => {
+    expect(isGuidedRound(startSession(), false)).toBe(false);
+  });
+
+  it('is off from round 2 on, and while the mistake card shows', () => {
+    const miss = step(startSession(), { type: 'wrong', why: 'x' });
+    expect(isGuidedRound(miss, true)).toBe(false);
+    expect(isGuidedRound(step(miss, { type: 'nextRound' }), true)).toBe(false);
   });
 });

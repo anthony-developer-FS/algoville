@@ -28,7 +28,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 /** Photo Day: sort the line by hand, one neighbor comparison at a time. */
 export function BubbleGame({ onCleared, onWatchAgain, firstTime }: GameProps) {
-  const { state, session, move, nextRound, startPractice, hint } = useGame(bubbleRules, SIZE, { firstTime });
+  const { state, session, move, nextRound, startPractice, hint, guided } = useGame(bubbleRules, SIZE, { firstTime });
   const reduce = useReducedMotion();
   const [w, setW] = useState(0);
   const [result, setResult] = useState<string | null>(null);
@@ -91,7 +91,7 @@ export function BubbleGame({ onCleared, onWatchAgain, firstTime }: GameProps) {
   const passNo = n - state.passEnd + 1;
   const playing = session.phase === 'playing';
   const mistake = session.phase === 'mistake';
-  const tip = firstTime && session.round === 1 && playing && !state.atPassEnd ? FIRST_TIP : null;
+  const tip = guided && !state.atPassEnd ? FIRST_TIP : null;
   const say = [result, tip].filter(Boolean).join(' ') || null;
   const doneSay = stats
     ? `You did bubble sort by hand: ${plural(stats.comparisons, 'comparison', 'comparisons')}, ${plural(stats.swaps, 'swap', 'swaps')}, ${plural(stats.passes, 'pass', 'passes')}.`
