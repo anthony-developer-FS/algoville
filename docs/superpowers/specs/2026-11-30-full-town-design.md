@@ -1,6 +1,6 @@
 # Algoville: the full town (15 data structures, 15 algorithms)
 
-Status: draft for John's review · 2026-11-30
+Status: approved by John 2026-12-01 · paid access added 2026-12-01 (§11)
 
 ## 1. Intent
 
@@ -21,7 +21,7 @@ Why it matters: the original goal is an app that is "beautiful, engaging, easy t
 **Non-goals**
 - Interview-prep topics in the main town (sliding window and union-find only appear as bonuses).
 - Writing or running real code inside the app. Code appears as a mapping ("hook to the next car" → `next` pointer), not as an editor.
-- Accounts, cloud sync, leaderboards or multiplayer. Progress stays on the device.
+- Leaderboards or multiplayer. Progress stays on the device unless the purchase choice in §11 needs accounts.
 - Sound and music (can be a later sprint).
 
 **Anti-goals (would make this a failure even if it works)**
@@ -234,31 +234,79 @@ Each game names its mechanic, what a round looks like, and what counts as a mist
 
 ## 10. Delivery in sprints
 
-**Target:** launch in **March 2027** with a polished core, not the whole town. The rest arrives in updates. John: "We don't want quantity over quality." Launch sprints run December 2026 to February 2027.
+John, 2026-12-01: "there is no rush to finish the whole thing … we are focusing on the quality not the quantity". March 2027 stays the target, but quality gates the launch date, not the other way round.
 
-Every sprint ends with a playable web build on GitHub Pages and a short note of what changed. Each sprint also checks native, so gesture and animation problems surface early, not after 35 games: the Android and iOS bundles must compile (`npx expo export --platform android,ios`), and when possible the new stops get a quick run in Expo Go on a phone.
+Every sprint ends with a playable web build and a short note of what changed. Each sprint also checks native: `npx expo export --platform android,ios` must compile. From the paid-access sprint on, the new stops are tried in a **development build** on a phone, because purchases don't work in Expo Go.
 
-### Launch (v1.0, March 2027): Racetrack + 16 stops
+### One road, two launch exits
+
+Both launch options share the same first four sprints, so the choice can wait until the checkpoint after sprint 4.
 
 | Sprint | Scope | New games |
 |---|---|---|
-| 1. Foundations | Game shell and interaction kit (with the accessibility floor), town overview and neighborhood maps with "Coming soon" sites, progress v2 and migration, speed panel, unit test setup. Pilot: **Photo Day** (bubble sort) game and speed panel, to prove the shell end to end. | 1 |
+| 1. Foundations | Game shell and interaction kit (with the accessibility floor), town overview and neighborhood maps with "Coming soon" sites, progress v2 and migration, speed panel, unit tests. **Access gate stub**: every stop knows if it is free, and a `useAccess()` hook answers "unlocked" for now. Pilot: Photo Day (bubble sort) game and speed panel. | 1 |
 | 2. Racetrack + existing stops | Big O Racetrack. Games for Locker Hall, Pancake Diner, Corner Café, Train Yard and City Map. | 6 |
 | 3. Downtown | Egg Market, Bus Depot, Theater, Mail Street, Hash Hotel | 5 |
-| 4. Sorting Street | Fruit Stand, Card Table, Clock Tower, Mail Room, Gym Class | 5 |
-| 5. Launch polish | Playtest and tune every launch game (round sizes, Bit's mistake lines). Accessibility pass, Android and iOS real-device testing, performance, EAS store builds and submission, README update. | — |
+| 4. Paid access | See §11.4. | — |
+| **Checkpoint** | Play everything built so far. Choose Exit A or Exit B. | |
+| **Exit A** · 5A. Polish and ship | Playtest and tune, accessibility pass, real devices, store listings, submission. **v1.0 = Racetrack + 11 stops** (all of Downtown, plus Photo Day, Pancake Diner, Corner Café, Train Yard and City Map). Earliest, around mid-February. | — |
+| **Exit B** · 5B. Sorting Street | Fruit Stand, Card Table, Clock Tower, Mail Room, Gym Class | 5 |
+| 6B. Polish and ship | Same as 5A. **v1.0 = Racetrack + 16 stops.** Around March. | — |
 
-At launch the player gets three complete neighborhoods (Downtown, Sorting Street, and the Racetrack) and Station Square with 3 of its 6 stops. Graph Hills shows City Map open, with the rest coming soon.
-
-Why this cut: arrays, searching, Big O and sorting are what every first-year course teaches first. Every sort and search stop, the heart of the Big O ask, ships at launch. A whole sprint is held for polish so launch quality isn't squeezed.
+With Exit A, Sorting Street becomes update 1.1, and every later update moves down one.
 
 ### Updates after launch
 
 | Update | Scope | New games |
 |---|---|---|
-| 1.1 Station Square | Metro Line, Sushi Bar, Ferry Dock | 3 |
-| 1.2 Tree District | Tree House, Tree House Tours, Library, Heap Harbor, Word Garden | 5 |
-| 1.3 Graph Hills | Roads Office, Hedge Maze, Bus Routes, Road Crew | 4 |
-| 1.4 Puzzle Park + Bonus Island | Frog Stairs, Scarecrow Field, then Club Door, Seesaw Park, Friendship Clubs, Parade Window, plus the end-of-game celebration | 6 |
+| Sorting Street (Exit A only) | Fruit Stand, Card Table, Clock Tower, Mail Room, Gym Class | 5 |
+| Station Square | Metro Line, Sushi Bar, Ferry Dock | 3 |
+| Tree District | Tree House, Tree House Tours, Library, Heap Harbor, Word Garden | 5 |
+| Graph Hills | Roads Office, Hedge Maze, Bus Routes, Road Crew | 4 |
+| Puzzle Park + Bonus Island | Frog Stairs, Scarecrow Field, Club Door, Seesaw Park, Friendship Clubs, Parade Window, end-of-game celebration | 6 |
 
-Each update gets its own plan when its turn comes, so lessons from launch feedback can change it.
+Each update gets its own plan when its turn comes.
+
+## 11. Paid access
+
+### 11.1 What John asked for
+
+Algoville is a paid app. Players can explore the first 5 stops for free, then pay to unlock the rest.
+
+### 11.2 Free and paid stops *(design call)*
+
+- **Free:** the Big O Racetrack (the intro, not counted as a stop) plus the first five stops in course order: Egg Market, Bus Depot, Theater, Mail Street and Locker Hall. That is all of Downtown except Hash Hotel. A free player sees the whole watch, then play, then Big O loop several times before being asked to pay.
+- **Paid:** everything else, starting at Hash Hotel, including every future update.
+- **Locked stops stay visible.** The map shows them with a small padlock. Tapping one opens the stop's title, hook and a short looping preview of its scene, then the unlock offer. Players see what they'd get.
+- **Purchase** *(assumed, see §11.5)*: one-time "Unlock the whole town", which includes all future neighborhoods. It is a non-consumable purchase. A subscription would be the same amount of work.
+- **No pressure tactics:** no countdown timers, no nagging pop-ups mid-lesson. The offer appears only when a player taps a locked stop, or once as a friendly card after clearing the 5th free stop.
+- Free stops keep full stars and XP. Progress on free stops is never lost by not paying.
+
+### 11.3 How hard it is
+
+**Overall: medium. About one focused sprint, plus store setup that John has to do.** It touches little of the existing code, because the game doesn't need to know about money. It only asks "is this stop unlocked?"
+
+| Part | Difficulty | Notes |
+|---|---|---|
+| Access gate in the app (locked map state, preview, paywall screen) | Low | A `free` flag per stop and one `useAccess()` hook. Stubbed in sprint 1, so stops are built gate-aware from day one. |
+| iOS and Android purchases | Medium | Use **RevenueCat** (`react-native-purchases`), which officially supports Expo and handles App Store and Google Play receipts, restores and refunds. Free tier until a revenue threshold, then a small percentage. Alternative: `expo-iap` with no third party, but receipt checking and refunds become ours to build. |
+| Development builds | Medium | Store purchases don't run in Expo Go. From sprint 4 the app is tested through EAS development builds. This is a workflow change, not code. |
+| Restore purchases | Low | Required by Apple. One button on the paywall and in settings. RevenueCat provides it. |
+| Store setup | Medium, **John's side** | Apple Developer account ($99/yr) and Google Play developer account (one-time $25). In-app product created in both stores, paid-apps agreements, tax and banking forms, sandbox test accounts. Apple and Google take 15% under their small-business programs. |
+| Policies | Low | A privacy policy and terms page (can be a page on the website). A support email. |
+| Web purchases | **Depends on §11.5** | Low if the web stays a free demo. Medium to high if people can pay on the web: needs Stripe through RevenueCat Web Billing and **player accounts** so a web purchase unlocks the phone apps too. That's sign-in (and Apple then requires Sign in with Apple), account deletion, and probably progress sync. Roughly one more sprint. |
+| Store rules | Watch | Apple and Google require their own in-app purchase for unlocking app content. Since 2025, US iOS apps may also link out to a web checkout, but rules differ by country, so v1 should use in-app purchase only. |
+| Security | Accept | On the web, a determined person could bypass a client-side lock. For a low-priced learning app this is a normal accepted risk. Native store receipts are checked by RevenueCat. |
+
+### 11.4 Where it lands
+
+- **Sprint 1** adds the access gate stub (free flags, `useAccess()` always unlocked, padlock and preview UI behind a flag). This costs about a day and means no stop has to be reworked later.
+- **Sprint 4** is the paid-access sprint: RevenueCat, the paywall screen, restore, development builds, sandbox purchases on both platforms, policy pages and the web behaviour from §11.5. It comes after Downtown because the free-to-paid boundary (Locker Hall → Hash Hotel) must exist to test, and it comes before the launch exit so both exits ship paid.
+- **John's store setup** has to be done by the start of sprint 4 (about mid-January), because sandbox testing needs real store products.
+
+### 11.5 Open choice: can people pay on the web?
+
+- **Web is a free demo (recommended for v1).** The web version has the free stops, and the locked stops point to the App Store and Google Play. No accounts, no Stripe. A purchase lives in the player's Apple or Google account and restores on their new phones.
+- **Pay anywhere.** Web checkout plus accounts, so one purchase unlocks every device. Adds about one sprint before launch, and an account system to maintain.
+
+Sources: [RevenueCat Expo installation](https://www.revenuecat.com/docs/getting-started/installation/expo), [RevenueCat React Native web support](https://www.revenuecat.com/blog/engineering/revenuecat-react-native-sdk-adds-react-native-web-support), [Expo in-app purchases guide](https://docs.expo.dev/guides/in-app-purchases.md), [RevenueCat pricing](https://revenuecat.com/pricing), [Apple US external purchase link update](https://www.macrumors.com/2025/05/01/apple-updates-u-s-app-review-guidelines-epic/).
