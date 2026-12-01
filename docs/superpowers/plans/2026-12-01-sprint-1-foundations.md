@@ -37,7 +37,7 @@
 
 ### Task 0: Design approval (gate)
 
-- [ ] Share the sprint 1 mockups (town overview, neighborhood map, lesson flow, Photo Day play states, speed panel, user flow). Record John's approval and any changes in the spec. Fold the requested changes into the affected tasks below before starting them. Pure-logic Tasks 1 to 4 and 6 may start before approval. UI Tasks 5, 7, 8 and 9 may not.
+- [x] Approved by John on 2026-12-01 with no changes. Share the sprint 1 mockups (town overview, neighborhood map, lesson flow, Photo Day play states, speed panel, user flow). Record John's approval and any changes in the spec. Fold the requested changes into the affected tasks below before starting them. Pure-logic Tasks 1 to 4 and 6 may start before approval. UI Tasks 5, 7, 8 and 9 may not.
 
 ## File structure
 
