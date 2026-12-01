@@ -45,5 +45,5 @@ src/progress.tsx         XP, stars, and saved progress (AsyncStorage)
 
 ## Web hosting
 
-Every push to `main` builds the web version and publishes it to GitHub Pages using `.github/workflows/pages.yml`.
+The web version is built and published to GitHub Pages only when a version tag (`v*`) is pushed, or when the workflow is run by hand from the Actions tab (`.github/workflows/pages.yml`). Merges to `main` do not build, to keep GitHub compute costs down.
 If Pages isn't on yet, turn it on in the repo under **Settings → Pages → Source: GitHub Actions**.

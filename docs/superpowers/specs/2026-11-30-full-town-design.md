@@ -236,7 +236,16 @@ Each game names its mechanic, what a round looks like, and what counts as a mist
 
 John, 2026-12-01: "there is no rush to finish the whole thing … we are focusing on the quality not the quantity". March 2027 stays the target, but quality gates the launch date, not the other way round.
 
-Every sprint ends with a playable web build and a short note of what changed. Each sprint also checks native: `npx expo export --platform android,ios` must compile. From the paid-access sprint on, the new stops are tried in a **development build** on a phone, because purchases don't work in Expo Go.
+### Shipping cadence (John, 2026-12-01: keep GitHub compute costs down)
+
+Features are bundled, not shipped one at a time:
+- Work happens on a sprint branch, and every check runs **locally** (unit tests, type check, web and native export). Pushing work in progress to the sprint branch triggers no GitHub workflow.
+- At the end of a sprint, its features merge to `main` as **one** pull request. Merging doesn't build anything.
+- The web build on GitHub Pages runs only when a **version tag** is pushed (`v0.2.0`, `v1.0.0`), or when someone runs it by hand from the Actions tab. `.github/workflows/pages.yml` was changed from "every push to main" to that.
+- A preview build for John to play is tagged at sprint ends where there's something worth seeing (for example `v0.1.0` after sprint 1). Store builds go through EAS, which runs on Expo's servers, not GitHub compute, and also only at release points.
+- No other GitHub workflows (CI tests on every push) are added. Tests run locally before each merge.
+
+Every sprint ends with a playable build that can be tagged, and a short note of what changed. Each sprint also checks native: `npx expo export --platform android,ios` must compile. From the paid-access sprint on, the new stops are tried in a **development build** on a phone, because purchases don't work in Expo Go.
 
 ### One road, two launch exits
 
@@ -278,7 +287,7 @@ Algoville is a paid app. Players can explore the first 5 stops for free, then pa
 - **Free:** the Big O Racetrack (the intro, not counted as a stop) plus the first five stops in course order: Egg Market, Bus Depot, Theater, Mail Street and Locker Hall. That is all of Downtown except Hash Hotel. A free player sees the whole watch, then play, then Big O loop several times before being asked to pay.
 - **Paid:** everything else, starting at Hash Hotel, including every future update.
 - **Locked stops stay visible.** The map shows them with a small padlock. Tapping one opens the stop's title, hook and a short looping preview of its scene, then the unlock offer. Players see what they'd get.
-- **Purchase** *(assumed, see §11.5)*: one-time "Unlock the whole town", which includes all future neighborhoods. It is a non-consumable purchase. A subscription would be the same amount of work.
+- **Purchase (confirmed by John, 2026-12-01):** one payment, "Unlock the whole town", which includes all future updates and neighborhoods. It is a non-consumable, one-time in-app purchase, not a subscription.
 - **No pressure tactics:** no countdown timers, no nagging pop-ups mid-lesson. The offer appears only when a player taps a locked stop, or once as a friendly card after clearing the 5th free stop.
 - Free stops keep full stars and XP. Progress on free stops is never lost by not paying.
 

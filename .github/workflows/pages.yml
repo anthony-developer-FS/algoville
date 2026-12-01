@@ -1,8 +1,11 @@
 name: Deploy web version to GitHub Pages
 
+# Builds only at release points, to keep GitHub compute low:
+# push a version tag (git tag v1.0.0 && git push origin v1.0.0),
+# or run it by hand from the Actions tab. Merges to main do not build.
 on:
   push:
-    branches: [main]
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
