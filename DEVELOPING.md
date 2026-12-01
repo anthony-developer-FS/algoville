@@ -43,7 +43,10 @@ src/progress.tsx         XP, stars, and saved progress (AsyncStorage)
 - Style: thick ink outlines and hard offset shadows, like printed stickers. Buttons physically press into their shadow.
 - Motion: one staggered entrance per screen; scene actors spring between steps. Reduced-motion settings skip the entrance.
 
-## Web hosting
+## Branches and builds
 
-Every push to `main` builds the web version and publishes it to GitHub Pages using `.github/workflows/pages.yml`.
-If Pages isn't on yet, turn it on in the repo under **Settings → Pages → Source: GitHub Actions**.
+- `develop` is the build branch. All feature and sprint PRs merge here. Nothing builds on `develop`, to keep GitHub compute costs down.
+- `main` is the release branch. When a bundle of features is ready, open one PR from `develop` into `main`. Merging it builds the web version and publishes it to GitHub Pages (`.github/workflows/pages.yml`).
+- Run tests, the type check and the exports locally before opening a PR. Please don't add workflows that run on `develop`, on every branch, or on pull requests.
+- The Pages workflow can also be run by hand from the Actions tab.
+- If Pages isn't on yet, turn it on in the repo under **Settings → Pages → Source: GitHub Actions**.

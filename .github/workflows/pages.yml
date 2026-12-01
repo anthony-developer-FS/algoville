@@ -1,5 +1,10 @@
 name: Deploy web version to GitHub Pages
 
+# Builds only at release points, to keep GitHub compute low.
+# Day-to-day work merges into the `develop` branch, which never builds.
+# When a bundle of features is ready, `develop` merges into `main`,
+# and that push builds and publishes the web version.
+# It can also be run by hand from the Actions tab.
 on:
   push:
     branches: [main]
