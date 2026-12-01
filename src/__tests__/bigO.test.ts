@@ -12,3 +12,7 @@ test('raceBars scales to the slowest runner', () => {
   const bars = raceBars(['n', 'n2'], 10);
   expect(bars.map((b) => b.fraction)).toEqual([0.1, 1]);
 });
+test('raceBars never returns NaN when every runner has 0 steps', () => {
+  const bars = raceBars(['n', 'n2'], 0);
+  expect(bars.map((b) => b.fraction)).toEqual([0, 0]);
+});

@@ -21,6 +21,6 @@ export function steps(g: Growth, n: number): number {
 
 export function raceBars(gs: Growth[], n: number): { growth: Growth; steps: number; fraction: number }[] {
   const all = gs.map((growth) => ({ growth, steps: steps(growth, n) }));
-  const max = Math.max(...all.map((b) => b.steps));
+  const max = Math.max(1, ...all.map((b) => b.steps)); // all-zero runners give 0 widths, never NaN
   return all.map((b) => ({ ...b, fraction: b.steps / max }));
 }
