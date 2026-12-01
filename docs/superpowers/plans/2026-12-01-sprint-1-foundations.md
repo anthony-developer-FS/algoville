@@ -21,7 +21,8 @@
 - Existing lesson ids (`stack`, `queue`, `linked`, `sort`, `binary`, `graph`) never change, because saved progress is keyed by them.
 - Free stops (§11.2): `racetrack`, `egg-market`, `bus-depot`, `theater`, `mail-street`, `binary`. The gate is **off** this sprint: everything is unlocked.
 - Copy is plain, friendly and has no em dashes, matching the existing captions.
-- **GitHub compute:** don't add workflows. Verify everything locally. Pushing to the sprint branch must not trigger a build. The sprint merges to `main` as one PR, and Pages builds only on a `v*` tag or a manual run (spec §10, "Shipping cadence").
+- **GitHub compute:** don't add workflows. Verify everything locally. Feature PRs target **`develop`**, which never builds. Pages builds only when `develop` is merged into `main`, or on a manual run (spec §10, "Shipping cadence").
+- **Design approval:** no UI code (Tasks 5, 7, 8, 9) starts until John has approved the sprint 1 mockups (Task 0).
 - Works on web (360px phone width up to the 720px column), Android and iOS. Respect reduced motion as `Reveal` does today.
 
 ## Review Focus
@@ -33,6 +34,10 @@
 5. **A generated line that's already sorted, or has two equal heights:** never produced, even across many seeds. Test in Task 6.
 
 ---
+
+### Task 0: Design approval (gate)
+
+- [ ] Share the sprint 1 mockups (town overview, neighborhood map, lesson flow, Photo Day play states, speed panel, user flow). Record John's approval and any changes in the spec. Fold the requested changes into the affected tasks below before starting them. Pure-logic Tasks 1 to 4 and 6 may start before approval. UI Tasks 5, 7, 8 and 9 may not.
 
 ## File structure
 
@@ -382,6 +387,6 @@ test('raceBars scales to the slowest runner', () => {
 - [ ] **Step 4:** Run `npx expo export --platform web`. Expected: `dist/` is written with no errors.
 - [ ] **Step 5:** Run `npx expo export --platform android --platform ios --output-dir /tmp/native-check`. Expected: both bundles compile.
 - [ ] **Step 6:** Take Playwright screenshots of the town, Downtown, the Photo Day mistake card and the cleared card at 390×844 (deviceScaleFactor 2). Attach them to the sprint note.
-- [ ] **Step 7:** Update the "Web hosting" section of `DEVELOPING.md`: Pages builds on `v*` tags or a manual run, not on pushes to `main`.
+- [ ] **Step 7:** Confirm the "Web hosting" and "Branches" sections of `DEVELOPING.md` match the `develop` → `main` flow.
 - [ ] **Step 8:** Commit: `docs: developing guide for games, catalog, access gate and release builds`.
-- [ ] **Step 9:** Open one PR for the whole sprint into `main`. After John has reviewed and merged it, tag `v0.1.0` to publish the preview (only with John's go-ahead).
+- [ ] **Step 9:** Open one PR for the whole sprint into `develop`. Releasing to `main` (which builds the web preview) happens only with John's go-ahead.
