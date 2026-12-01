@@ -7,6 +7,8 @@ import { buildLinkedListSteps, LinkedListScene } from './scenes/LinkedListScene'
 import { buildSortSteps, SortScene } from './scenes/SortScene';
 import { buildBinarySearchSteps, BinarySearchScene } from './scenes/BinarySearchScene';
 import { buildGraphSteps, GraphScene } from './scenes/GraphScene';
+import { BubbleGame } from './games/bubble/BubbleGame';
+import type { GameProps } from './game/types';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -26,6 +28,8 @@ export type Lesson = {
   costs: [string, string][];
   seenIn: string;
   quiz: Question[];
+  /** The mini-game for the play step, when the stop has one. */
+  Game?: React.ComponentType<GameProps>;
 };
 
 export const LESSONS: Lesson[] = [
@@ -139,6 +143,7 @@ export const LESSONS: Lesson[] = [
     stageH: 300,
     build: buildSortSteps,
     Scene: SortScene,
+    Game: BubbleGame,
     explain: [
       'Bubble sort walks down the line comparing neighbors. If they are out of order, they swap.',
       'After each pass, the biggest unsorted item has bubbled to the end. Repeat until a pass makes no swaps.',

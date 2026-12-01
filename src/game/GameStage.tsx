@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Bit } from '../components/Bit';
 import { Icon } from '../components/Icon';
 import { Chip, InkButton, InkCard, T } from '../components/Ink';
@@ -46,7 +46,7 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
       {session.phase === 'mistake' && (
         <Reveal>
           <InkCard bg={C.paper}>
-            <View style={{ padding: 14, gap: 10 }} accessibilityLiveRegion="assertive">
+            <View style={{ padding: 14, gap: 10 }} accessibilityLiveRegion="polite">
               <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
                 <Bit size={64} mood="sad" />
                 <View style={{ flex: 1 }}>
@@ -70,9 +70,9 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
                 </View>
               )}
               {help ? (
-                <InkButton onPress={onNextRound} label="Just try a new round" bg="transparent" innerStyle={{ minHeight: 44, borderWidth: 0 }}>
+                <Pressable onPress={onNextRound} accessibilityRole="button" accessibilityLabel="Just try a new round" style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
                   <T v="bodyBold" style={{ textDecorationLine: 'underline' }}>Just try a new round</T>
-                </InkButton>
+                </Pressable>
               ) : (
                 <InkButton onPress={onNextRound} label="Try a new round" bg={C.tomato} innerStyle={{ minHeight: 44 }}>
                   <T v="bodyBold" color={C.paper}>Try a new round</T>

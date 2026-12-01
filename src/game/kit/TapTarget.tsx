@@ -49,7 +49,7 @@ export function TapTarget({
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={state === 'hinted' ? `${label} (hint)` : label}
       accessibilityState={{ disabled, selected: state === 'selected' }}
       style={[{ minWidth: 44, minHeight: 44, opacity: disabled ? 0.4 : 1, alignItems: 'center', justifyContent: 'center' }, style]}
     >
