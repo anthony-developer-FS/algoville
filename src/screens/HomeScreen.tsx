@@ -18,8 +18,8 @@ export function HomeScreen({ onOpen }: { onOpen: (id: string) => void }) {
   const w = Math.min(winW - 36, 720);
   const level = Math.floor(progress.xp / XP_PER_LEVEL) + 1;
   const into = progress.xp % XP_PER_LEVEL;
-  const visited = LESSONS.filter((l) => progress.lessons[l.id]?.watched).length;
-  const nextIdx = Math.max(0, LESSONS.findIndex((l) => !progress.lessons[l.id]?.watched));
+  const visited = LESSONS.filter((l) => progress.stops[l.id]?.watched).length;
+  const nextIdx = Math.max(0, LESSONS.findIndex((l) => !progress.stops[l.id]?.watched));
 
   const badgeX = (i: number) => (i % 2 === 0 ? w - BADGE / 2 - 6 : BADGE / 2 + 6);
   const roadPath = () => {
