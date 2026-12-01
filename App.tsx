@@ -2,7 +2,7 @@ import { AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_700Bold } from '@
 import { BagelFatOne_400Regular } from '@expo-google-fonts/bagel-fat-one';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Backdrop } from './src/components/Backdrop';
@@ -20,6 +20,9 @@ export default function App() {
   const [fontsLoaded] = useFonts({ BagelFatOne_400Regular, AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_700Bold });
   const [nav, setNav] = useState<Nav>({ screen: 'town' });
   const lesson = nav.screen === 'lesson' ? LESSONS.find((l) => l.id === nav.id) : undefined;
+  useEffect(() => {
+    if (nav.screen === 'lesson' && !lesson) setNav({ screen: 'town' });
+  }, [nav, lesson]);
   const back = nav.screen === 'lesson' ? (nav.from === 'town' ? { screen: 'town' } : { screen: 'hood', hood: nav.from }) : { screen: 'town' };
 
   return (

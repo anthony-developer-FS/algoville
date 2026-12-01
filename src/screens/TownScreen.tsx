@@ -8,6 +8,7 @@ import { Tape } from '../components/Tape';
 import { bonusOpen, Hood, HOODS, isBuilt, nextSuggested, STOPS, stopsIn } from '../catalog';
 import { LESSONS } from '../lessons';
 import { useProgress, XP_PER_LEVEL } from '../progress';
+import { useAccess } from '../access';
 import { useDone } from '../useDone';
 import { C, F } from '../theme';
 import type { HoodId } from '../catalog';
@@ -18,10 +19,11 @@ const MAIN_STOPS = STOPS.filter((x) => x.hood !== 'bonus' && x.kind !== 'intro')
 export function TownScreen({ onOpenHood, onOpenStop }: { onOpenHood: (id: HoodId) => void; onOpenStop: (id: string) => void }) {
   const { progress, starsFor } = useProgress();
   const isDone = useDone();
+  const { isUnlocked } = useAccess();
   const level = Math.floor(progress.xp / XP_PER_LEVEL) + 1;
   const into = progress.xp % XP_PER_LEVEL;
   const cleared = MAIN_STOPS.filter((x) => isDone(x.id)).length;
-  const next = nextSuggested(isDone);
+  const next = nextSuggested((id) => isDone(id) || !isUnlocked(id));
   const nextHood = next ? HOODS.find((h) => h.id === next.hood) : null;
   const nextLesson = next ? LESSONS.find((l) => l.id === next.id) : null;
   const open = bonusOpen(isDone);
@@ -153,7 +155,7 @@ export function TownScreen({ onOpenHood, onOpenStop }: { onOpenHood: (id: HoodId
                     disabled
                     accessibilityRole="button"
                     accessibilityState={{ disabled: true }}
-                    accessibilityLabel={`${h.name}, coming soon. Stops: ${st.all.map((x) => x.place).join(', ')}.`}
+                    accessibilityLabel={`${h.name}, coming soon. Stops: ${st.all.map((x) => (x.place === h.name ? x.topic : x.place)).join(', ')}.`}
                     style={[styles.site, { marginTop: 18 }]}
                   >
                     <Tape />
@@ -165,7 +167,7 @@ export function TownScreen({ onOpenHood, onOpenStop }: { onOpenHood: (id: HoodId
                         <Chip bg={C.sun}>Coming soon</Chip>
                       </View>
                       <T v="small" color={C.shade} style={{ fontFamily: F.body }}>
-                        {st.all.map((x) => x.place).join(' · ')}
+                        {st.all.map((x) => (x.place === h.name ? x.topic : x.place)).join(' · ')}
                       </T>
                     </View>
                   </Pressable>

@@ -23,7 +23,7 @@ export function HoodScreen({ hood, onOpenStop, onBack }: { hood: HoodId; onOpenS
   const w = Math.min(winW - 36, 720);
   const h = HOODS.find((x) => x.id === hood)!;
   const stops = stopsIn(hood);
-  const nextId = nextSuggested(isDone)?.id;
+  const nextId = nextSuggested((id) => isDone(id) || !isUnlocked(id))?.id;
   const stars = stops.reduce((n, x) => n + starsFor(x.id, LESSONS.find((l) => l.id === x.id)?.quiz.length ?? 0), 0);
   const possible = stops.filter((x) => isBuilt(x.id)).length * 3;
 
@@ -57,7 +57,10 @@ export function HoodScreen({ hood, onOpenStop, onBack }: { hood: HoodId; onOpenS
                 {h.name}
               </T>
               <T v="small" style={{ fontFamily: F.body }}>
-                {h.blurb} · {stars} / {possible} stars
+                {h.blurb}
+              </T>
+              <T v="small" style={{ fontFamily: F.body }}>
+                {`${stars}\u00A0/\u00A0${possible}\u00A0stars`}
               </T>
             </View>
           </View>
