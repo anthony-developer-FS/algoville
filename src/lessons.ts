@@ -31,6 +31,8 @@ export type Lesson = {
   quiz: Question[];
   /** The mini-game for the play step, when the stop has one. */
   Game?: React.ComponentType<GameProps>;
+  /** One line under "Your turn: play it". Falls back to a generic line when not set. */
+  playBlurb?: string;
   /** Big O breakdown and mini race, for the stops that teach an algorithm. */
   speed?: SpeedInfo;
 };
@@ -147,6 +149,7 @@ export const LESSONS: Lesson[] = [
     build: buildSortSteps,
     Scene: SortScene,
     Game: BubbleGame,
+    playBlurb: 'Sort the line yourself. One clean round clears the stop.',
     speed: {
       best: { growth: 'n', plain: 'Already in order: one pass with no swaps, then done.' },
       average: { growth: 'n2', plain: 'A jumbled line: every kid gets compared with almost every other kid.' },

@@ -232,7 +232,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                         Your turn: play it
                       </T>
                       <T v="body" color={C.paper}>
-                        Sort the line yourself. One clean round clears the stop.
+                        {lesson.playBlurb ?? 'Play it yourself. One clean round clears the stop.'}
                       </T>
                     </View>
                     <T v="display" color={C.paper} style={{ fontSize: 30 }}>
