@@ -3,7 +3,7 @@ import { BagelFatOne_400Regular } from '@expo-google-fonts/bagel-fat-one';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { BackHandler, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Backdrop } from './src/components/Backdrop';
 import { LESSONS } from './src/lessons';
@@ -23,7 +23,19 @@ export default function App() {
   useEffect(() => {
     if (nav.screen === 'lesson' && !lesson) setNav({ screen: 'town' });
   }, [nav, lesson]);
-  const back = nav.screen === 'lesson' ? (nav.from === 'town' ? { screen: 'town' } : { screen: 'hood', hood: nav.from }) : { screen: 'town' };
+  const back: Nav = nav.screen === 'lesson' ? (nav.from === 'town' ? { screen: 'town' } : { screen: 'hood', hood: nav.from }) : { screen: 'town' };
+
+  // Android hardware back goes up one level (lesson, then where it came from, then town).
+  // Only the town lets it leave the app.
+  useEffect(() => {
+    if (nav.screen === 'town') return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setNav(back);
+      return true;
+    });
+    return () => sub.remove();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nav]);
 
   return (
     <SafeAreaProvider>
@@ -34,7 +46,7 @@ export default function App() {
           <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right']}>
             {fontsLoaded &&
               (lesson ? (
-                <LessonScreen key={lesson.id} lesson={lesson} onBack={() => setNav(back as Nav)} />
+                <LessonScreen key={lesson.id} lesson={lesson} onBack={() => setNav(back)} />
               ) : nav.screen === 'hood' ? (
                 <HoodScreen
                   key={nav.hood}
