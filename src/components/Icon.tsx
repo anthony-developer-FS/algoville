@@ -1,8 +1,8 @@
 import React from 'react';
-import Svg, { Path, Polygon, Rect } from 'react-native-svg';
+import Svg, { Circle, Path, Polygon, Rect } from 'react-native-svg';
 import { C } from '../theme';
 
-export type IconName = 'play' | 'pause' | 'next' | 'prev' | 'restart' | 'back' | 'star' | 'starEmpty' | 'check' | 'cross';
+export type IconName = 'play' | 'pause' | 'next' | 'prev' | 'restart' | 'back' | 'star' | 'starEmpty' | 'check' | 'cross' | 'lock' | 'eye';
 
 export function Icon({ name, size = 22, color = C.ink }: { name: IconName; size?: number; color?: string }) {
   const sw = 2.6;
@@ -45,6 +45,18 @@ export function Icon({ name, size = 22, color = C.ink }: { name: IconName; size?
       )}
       {name === 'check' && <Path d="M4 13 L10 18 L20 6" stroke={C.ink} strokeWidth={3.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
       {name === 'cross' && <Path d="M6 6 L18 18 M18 6 L6 18" stroke={C.ink} strokeWidth={3.5} strokeLinecap="round" />}
+      {name === 'lock' && (
+        <>
+          <Path d="M7 11 V8 a5 5 0 0 1 10 0 V11" stroke={C.ink} strokeWidth={3} fill="none" strokeLinecap="round" />
+          <Rect x={4.5} y={11} width={15} height={10} rx={2.5} fill={color} stroke={C.ink} strokeWidth={sw} />
+        </>
+      )}
+      {name === 'eye' && (
+        <>
+          <Path d="M2 12 C 6 5, 18 5, 22 12 C 18 19, 6 19, 2 12 Z" fill={C.paper} stroke={C.ink} strokeWidth={2.4} strokeLinejoin="round" />
+          <Circle cx={12} cy={12} r={3.6} fill={color} stroke={C.ink} strokeWidth={2.2} />
+        </>
+      )}
     </Svg>
   );
 }
