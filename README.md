@@ -43,7 +43,7 @@ No coding experience needed.
 
 ## How to play
 
-1. **Pick a stop** on the town map. Each stop has a "next stop" sign if you're not sure where to start.
+1. **Pick a neighborhood**, then a stop on its road. The town screen has a "next stop" card if you're not sure where to start.
 2. **Watch the scene.** Press play, or go one step at a time with the arrow buttons. You can slow it down or speed it up.
 3. **Read how it works.** A short explanation shows how the town version matches the real computer term.
 4. **Take the challenge.** Answer three quick questions to earn XP and up to three stars.
@@ -62,9 +62,9 @@ Your progress is saved on your device, so you can come back any time and pick up
 - Teachers looking for a friendly way to show these ideas in class
 - Anyone curious about how apps keep things organized
 
-## Coming soon
+## The town
 
-New stops are being planned, including **Hash Hotel**, **Tree House**, and **Heap Harbor**.
+Algoville is split into neighborhoods, and each one has its own winding road of stops: Big O Racetrack, Downtown, Sorting Street, Station Square, Tree District, Graph Hills, Puzzle Park, and Bonus Island. Pick a neighborhood on the town screen to see its stops. Stops that are still being built show up as "Coming soon" sites, and Bonus Island opens once you have cleared every stop.
 
 ---
 
