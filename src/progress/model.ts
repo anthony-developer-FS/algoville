@@ -74,7 +74,8 @@ export function loadProgress(
   return { progress: migrateV1(v1raw, quizTotals), migrated: true };
 }
 
-type Result = { progress: ProgressV2; gain: number };
+export type Result = { progress: ProgressV2; gain: number };
+export type ProgressEvent = (p: ProgressV2) => Result;
 
 function update(p: ProgressV2, id: string, sp: StopProgress, gain: number): Result {
   return { progress: { ...p, xp: p.xp + gain, stops: { ...p.stops, [id]: sp } }, gain };
@@ -102,4 +103,9 @@ export function starsFor(sp: StopProgress | undefined, quizTotal: number): numbe
   if (!sp) return 0;
   const fresh = (sp.watched ? 1 : 0) + (sp.cleared ? 1 : 0) + (sp.best === quizTotal ? 1 : 0);
   return Math.max(sp.legacyStars ?? 0, fresh);
+}
+
+/** Re-applies events that fired before the save finished loading, on top of the loaded save. XP stays once-only. */
+export function replayEarly(loaded: ProgressV2, early: ProgressEvent[]): ProgressV2 {
+  return early.reduce((p, fn) => fn(p).progress, loaded);
 }

@@ -1,5 +1,5 @@
 import {
-  emptyProgress, loadProgress, markCleared, markWatched, migrateV1, parseV2, recordQuiz, starsFor,
+  emptyProgress, loadProgress, markCleared, markWatched, migrateV1, parseV2, recordQuiz, replayEarly, starsFor,
 } from '../model';
 
 const v1 = '{"xp":70,"lessons":{"stack":{"watched":true,"best":3}}}';
@@ -66,5 +66,26 @@ describe('progress model', () => {
     expect(starsFor({ watched: true, cleared: true, best: 3 }, 3)).toBe(3);
     expect(starsFor({ watched: true, best: 3 }, 3)).toBe(2);
     expect(starsFor(undefined, 3)).toBe(0);
+  });
+});
+
+describe('replayEarly (events that fired before the save finished loading)', () => {
+  it('applies early events on top of the loaded save, so no XP is dropped', () => {
+    const loaded = migrateV1(v1, totals);
+    const p = replayEarly(loaded, [(q) => markCleared(q, 'sort'), (q) => markWatched(q, 'queue')]);
+    expect(p.xp).toBe(70 + 30 + 20);
+    expect(p.stops.stack).toEqual(loaded.stops.stack);
+    expect(p.stops.sort.cleared).toBe(true);
+  });
+
+  it('still gives XP only once when the save already had it', () => {
+    const loaded = markWatched(emptyProgress(), 'stack').progress;
+    const p = replayEarly(loaded, [(q) => markWatched(q, 'stack')]);
+    expect(p.xp).toBe(20);
+  });
+
+  it('returns the loaded save unchanged when nothing fired early', () => {
+    const loaded = migrateV1(v1, totals);
+    expect(replayEarly(loaded, [])).toBe(loaded);
   });
 });

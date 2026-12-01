@@ -23,8 +23,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<M.ProgressV2>(M.emptyProgress());
   // Latest value, so back-to-back events never read stale state.
   const ref = useRef(progress);
+  // Nothing is written until the saved progress has loaded. Writing earlier would store a nearly
+  // empty v2, and then the v1 save would never be migrated. Events that fire before then show
+  // right away and are kept in `early`, then replayed on top of the loaded save.
+  const loaded = useRef(false);
+  const early = useRef<M.ProgressEvent[]>([]);
 
   const persist = (p: M.ProgressV2) => {
+    if (!loaded.current) return;
     AsyncStorage.setItem(M.KEY_V2, JSON.stringify(p)).catch(() => {});
   };
 
@@ -32,14 +38,19 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     Promise.all([AsyncStorage.getItem(M.KEY_V2), AsyncStorage.getItem(M.KEY_V1)])
       .then(([v2, v1]) => {
         const r = M.loadProgress(v2, v1, quizTotals());
-        ref.current = r.progress;
-        setProgress(r.progress);
-        if (r.migrated) persist(r.progress);
+        const p = M.replayEarly(r.progress, early.current);
+        early.current = [];
+        loaded.current = true;
+        ref.current = p;
+        setProgress(p);
+        if (r.migrated || p !== r.progress) persist(p);
       })
+      // A failed read leaves `loaded` false: this session plays from memory and never overwrites the save.
       .catch(() => {});
   }, []);
 
-  const apply = (fn: (p: M.ProgressV2) => { progress: M.ProgressV2; gain: number }) => {
+  const apply = (fn: M.ProgressEvent) => {
+    if (!loaded.current) early.current.push(fn);
     const r = fn(ref.current);
     if (r.progress !== ref.current) {
       ref.current = r.progress;
