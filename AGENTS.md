@@ -39,3 +39,12 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Feature checklist and release reports
+
+Every feature lives in `docs/features/features.json`, the record of what is shipped, built, in progress and planned. Read `docs/features/README.md` before touching it.
+
+- Any new feature, anywhere in the app, starts with a grill-me session with John (the `grilling` skill) before it is designed or added.
+- Update a feature's status by appending to its `history` in the same PR that changes it (`in-progress` when work starts, `built` when it merges into `develop`, `shipped` in the `develop` → `main` release PR).
+- Each release PR adds a `releases` entry and generates its stakeholder report.
+- Run `npm run features` after editing the JSON and commit the regenerated files. Never edit `CHECKLIST.md`, `checklist.html` or `docs/releases/*.html` by hand.

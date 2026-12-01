@@ -43,6 +43,10 @@ src/progress.tsx         XP, stars, and saved progress (AsyncStorage)
 - Style: thick ink outlines and hard offset shadows, like printed stickers. Buttons physically press into their shadow.
 - Motion: one staggered entrance per screen; scene actors spring between steps. Reduced-motion settings skip the entrance.
 
+## Feature checklist and release reports
+
+Every feature, its description and status lives in `docs/features/features.json`. Run `npm run features` to rebuild the [checklist](docs/features/CHECKLIST.md) and the release reports in `docs/releases/`. How to add features, change statuses and make a release report: [docs/features/README.md](docs/features/README.md). New features start with a grill-me session with John.
+
 ## Branches and builds
 
 - `develop` is the build branch. All feature and sprint PRs merge here. Nothing builds on `develop`, to keep GitHub compute costs down.
