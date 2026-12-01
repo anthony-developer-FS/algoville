@@ -41,9 +41,9 @@ The game engine in `src/game/`:
 
 - `rng.ts`: seeded mulberry32 generator, so rounds are reproducible in tests.
 - `types.ts`: `GameRules<S, M>` (`newRound`, `play`, `hint`, `instruction`), `Verdict`, and `GameProps`.
-- `session.ts`: pure session state machine (playing, mistake, cleared).
-- `useGame.ts`: hook that runs a rules object through a session.
-- `GameStage.tsx`: the shared frame with the instruction, mistake card, hint and cleared card.
+- `session.ts`: pure session state machine (playing, mistake, cleared), plus `helpOffered`, `showsAnswerHint` and `isGuidedRound`.
+- `useGame.ts`: hook that runs a rules object through a session: `useGame(rules, size, { firstTime, seed })` returns `{ state, session, move, nextRound, startPractice, hint, guided, lastSay }`. It also guards against double taps: `move` ignores a move while an earlier one hasn't rendered yet, so a fast double tap applies once, and it returns whether the move counted.
+- `GameStage.tsx`: the shared frame with the round and mistake chips, the instruction, the board, the mistake card (with the help offer after 3 failed rounds) and the cleared card. It announces changes on iOS too.
 - `kit/`: `TapTarget`, `ChoiceBar`, `useTapToPlace`, `useReducedMotion`.
 
 ### Adding a new stop
@@ -52,11 +52,18 @@ The game engine in `src/game/`:
 2. **Scene:** create `src/scenes/MyScene.tsx` exporting `buildMySteps()` (an array of `{ caption, state }`) and `MyScene({ state, w, h })`. Draw each actor inside a `<Mover x y>`.
 3. **Lesson:** add an entry to `LESSONS` in `src/lessons.ts` with explanation, mapping, costs, and quiz.
 4. **Rules:** for a playable stop, write a pure `src/games/<name>/rules.ts` implementing `GameRules` (no React), with tests in `src/games/<name>/__tests__/rules.test.ts`. See `src/games/bubble/` for an example.
-5. **Game component:** write `src/games/<name>/<Name>Game.tsx` taking `GameProps`. Build it with `useGame(rules, size)`, wrap it in `GameStage`, and use the kit pieces. Then set `Game: <Name>Game` on the lesson. Guard against two taps landing in the same render, as `BubbleGame` does: state from `useGame` is stale until the next render, so a fast double tap can apply one move twice.
+5. **Game component:** write `src/games/<name>/<Name>Game.tsx` taking `GameProps`. Build it with `useGame(rules, size, { firstTime })`, wrap it in `GameStage`, and use the kit pieces. Then set `Game: <Name>Game` (and optionally a `playBlurb`) on the lesson. You don't need your own double-tap guard: `useGame` has it. Answer hints follow the spec: `hint` is set only in a practice round (after 3 failed rounds), because a practice round never clears the stop. A first-time player's round 1 is guided (`guided` is true): show a one-line tip and make what's tappable clear, but never mark the right answer, since that round can clear the stop.
 6. **Speed info (optional):** add `speed` to the lesson so the stop shows the speed panel (`SpeedInfo`, using `src/bigO.ts`).
 7. **Free flag:** if the stop should stay free once the gate is on, add its id to `FREE_STOPS` in `src/access.ts`. `GATE_ON` is `false` for now, so everything is unlocked.
 
-Before opening a PR, run `npx jest`, `npx tsc --noEmit`, and `npx expo export --platform web`.
+Before opening a PR, run:
+
+```bash
+npx jest
+npx tsc --noEmit
+npx expo export --platform web
+npx expo export --platform android --platform ios --output-dir /tmp/native-check
+```
 
 ## Design notes
 

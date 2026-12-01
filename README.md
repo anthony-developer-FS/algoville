@@ -46,7 +46,8 @@ No coding experience needed.
 1. **Pick a neighborhood**, then a stop on its road. The town screen has a "next stop" card if you're not sure where to start.
 2. **Watch the scene.** Press play, or go one step at a time with the arrow buttons. You can slow it down or speed it up.
 3. **Read how it works.** A short explanation shows how the town version matches the real computer term.
-4. **Take the challenge.** Answer three quick questions to earn XP and up to three stars.
+4. **Play it yourself.** At stops with a game (Photo Day for now), you do the steps by hand. Play until you get one clean round with no mistakes. That clears the stop. Stuck? After a few tries, Bit offers to show the scene again or give you a practice round with hints.
+5. **Take the check.** Answer three quick questions to earn XP and up to three stars.
 
 Your progress is saved on your device, so you can come back any time and pick up where you left off.
 
