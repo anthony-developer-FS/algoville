@@ -5,6 +5,7 @@ import { Icon, Stars } from '../components/Icon';
 import { Chip, InkButton, InkCard, T } from '../components/Ink';
 import { Controls, usePlayer } from '../components/Player';
 import { Reveal } from '../components/Reveal';
+import { SpeedPanel } from '../components/SpeedPanel';
 import { Lesson } from '../lessons';
 import { useProgress } from '../progress';
 import { C, NATIVE_DRIVER, S } from '../theme';
@@ -216,6 +217,12 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                   </View>
                 </InkCard>
               </Reveal>
+
+              {lesson.speed && (
+                <Reveal delay={500}>
+                  <SpeedPanel speed={lesson.speed} accent={lesson.accent} />
+                </Reveal>
+              )}
 
               {Game ? (
                 <Reveal delay={540}>
