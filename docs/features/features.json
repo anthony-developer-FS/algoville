@@ -1,0 +1,2388 @@
+{
+  "about": "Single source of truth for every Algoville feature. Edit this file, then run `npm run features` to rebuild CHECKLIST.md, checklist.html and the release reports. See docs/features/README.md.",
+  "areas": [
+    {
+      "id": "TOWN",
+      "name": "Town and maps",
+      "blurb": "How players move around Algoville: the map, neighborhoods, signs and the guide."
+    },
+    {
+      "id": "LESSON",
+      "name": "Stop flow",
+      "blurb": "What happens inside a stop: watch, how it works, play, check."
+    },
+    {
+      "id": "STOP",
+      "name": "The stops",
+      "blurb": "Every place in town. Each stop teaches one data structure or algorithm."
+    },
+    {
+      "id": "GAME",
+      "name": "Game shell and kit",
+      "blurb": "Shared rules and parts that every mini-game is built on."
+    },
+    {
+      "id": "BIGO",
+      "name": "Big O",
+      "blurb": "Teaching how fast things are, in plain words and races."
+    },
+    {
+      "id": "PROG",
+      "name": "Progress and rewards",
+      "blurb": "Stars, XP, levels and the save file on the player's device."
+    },
+    {
+      "id": "PAY",
+      "name": "Paid access",
+      "blurb": "Five free stops, then one purchase unlocks the whole town."
+    },
+    {
+      "id": "A11Y",
+      "name": "Accessibility",
+      "blurb": "Making every stop playable by everyone."
+    },
+    {
+      "id": "SHIP",
+      "name": "Platforms and delivery",
+      "blurb": "Where Algoville runs, how it is built, tested and released."
+    }
+  ],
+  "releases": [
+    {
+      "version": "0.1",
+      "name": "Six Stops",
+      "date": "2026-11-30",
+      "commit": "cb400e2",
+      "branch": "main",
+      "platforms": [
+        "Web (GitHub Pages)",
+        "Android and iOS through Expo Go"
+      ],
+      "link": "https://anthony-developer-fs.github.io/algoville/",
+      "summary": "The first playable Algoville. Six stops on a winding town map, each with an animated cartoon scene narrated by Bit, a plain-words explanation and a three-question challenge that earns XP and stars.",
+      "highlights": [
+        "Six data structures and algorithms taught through everyday scenes",
+        "Play, pause, step and speed controls on every scene",
+        "XP, levels and up to three stars per stop, saved on the device",
+        "Runs in any browser, with no install"
+      ],
+      "features": [
+        "TOWN-01",
+        "TOWN-02",
+        "TOWN-03",
+        "TOWN-10",
+        "TOWN-11",
+        "LESSON-01",
+        "LESSON-02",
+        "LESSON-03",
+        "LESSON-04",
+        "STOP-07",
+        "STOP-13",
+        "STOP-15",
+        "STOP-16",
+        "STOP-05",
+        "STOP-25",
+        "PROG-01",
+        "PROG-02",
+        "PROG-03",
+        "A11Y-01",
+        "SHIP-01"
+      ],
+      "headline": "Six stops are open in Algoville",
+      "next": "Sprint 1"
+    }
+  ],
+  "features": [
+    {
+      "id": "TOWN-01",
+      "area": "TOWN",
+      "name": "Winding town map",
+      "description": "The start screen: a winding road through town with one sticker card per stop, showing its icon, name, topic and stars earned. Tapping a card opens the stop.",
+      "target": "Release 0.1",
+      "spec": "src/screens/HomeScreen.tsx",
+      "note": "In sprint 1 the road moves inside each neighborhood map (TOWN-05) and the town overview (TOWN-04) becomes the start screen.",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Finding a stop",
+          "steps": [
+            "Open Algoville",
+            "See the town map and XP card",
+            "Follow the next stop sign",
+            "Tap a stop card",
+            "Stop opens on its scene"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TOWN-02",
+      "area": "TOWN",
+      "name": "Next stop sign",
+      "description": "A small tag on the map marks the first stop the player hasn't finished, so a new player always knows where to start.",
+      "target": "Release 0.1",
+      "spec": "src/screens/HomeScreen.tsx",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ]
+    },
+    {
+      "id": "TOWN-03",
+      "area": "TOWN",
+      "name": "Level and XP card",
+      "description": "A card at the top of the map shows the player's level badge, total XP and how much XP is left until the next level.",
+      "target": "Release 0.1",
+      "spec": "src/screens/HomeScreen.tsx",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ]
+    },
+    {
+      "id": "TOWN-04",
+      "area": "TOWN",
+      "name": "Town overview",
+      "description": "The new start screen: one card per neighborhood with its name, illustration, stars earned out of the total and stops cleared. The level and XP card stays here.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §5.2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Town to stop",
+          "steps": [
+            "Town overview",
+            "Tap a neighborhood card",
+            "Neighborhood map",
+            "Tap a stop",
+            "Stop opens"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TOWN-05",
+      "area": "TOWN",
+      "name": "Neighborhood maps",
+      "description": "Each neighborhood opens its own winding road with just its 2 to 6 stops, reusing today's map style.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §5.2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "TOWN-06",
+      "area": "TOWN",
+      "name": "Coming soon construction sites",
+      "description": "Neighborhoods that haven't shipped yet show on the overview as construction sites: a signpost with the name and greyed-out stops. Not tappable. Sets expectations for later updates.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §5.2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "TOWN-07",
+      "area": "TOWN",
+      "name": "Suggested next stop in course order",
+      "description": "All main neighborhoods are open from the start. A sign points to the first uncleared stop in the order a first-year course teaches it, with the Big O Racetrack suggested first.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §5.2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "TOWN-08",
+      "area": "TOWN",
+      "name": "Bonus Island lock",
+      "description": "Bonus Island shows on the overview as locked with \"Clear all 30 stops to sail here\" and opens once every main stop is cleared.",
+      "target": "Update: Puzzle Park and Bonus Island",
+      "spec": "Full-town design §5.1, §5.2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "TOWN-09",
+      "area": "TOWN",
+      "name": "End-of-game celebration",
+      "description": "A celebration for players who clear the whole town.",
+      "target": "Update: Puzzle Park and Bonus Island",
+      "spec": "Full-town design §10",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "TOWN-10",
+      "area": "TOWN",
+      "name": "Bit, the guide",
+      "description": "Bit, a small red blob with an antenna, narrates every scene step by step and cheers the player on in challenges.",
+      "target": "Release 0.1",
+      "spec": "src/components/Bit.tsx",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ]
+    },
+    {
+      "id": "TOWN-11",
+      "area": "TOWN",
+      "name": "Printed-sticker look",
+      "description": "The Algoville visual style: marigold sky, plum ink outlines, tomato for actions, pool teal for success, thick outlines with hard offset shadows, Bagel Fat One headings and Atkinson Hyperlegible text. Buttons press into their shadow.",
+      "target": "Release 0.1",
+      "spec": "src/theme.ts, DEVELOPING.md Design notes",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ]
+    },
+    {
+      "id": "LESSON-01",
+      "area": "LESSON",
+      "name": "Watch: animated cartoon scene",
+      "description": "Each stop opens with a cartoon scene that acts out the idea one step at a time, with Bit's caption for each step. Actors spring smoothly between positions.",
+      "target": "Release 0.1",
+      "spec": "src/scenes/*Scene.tsx, src/components/Mover.tsx",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "data",
+          "title": "How a scene animates",
+          "steps": [
+            "Step builder makes a list of steps",
+            "Each step: caption + actor positions",
+            "Player picks the current step",
+            "Mover springs each actor",
+            "Caption pops in"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LESSON-02",
+      "area": "LESSON",
+      "name": "Scene player controls",
+      "description": "Play, pause, step back, step forward and a speed button that cycles the pace. Finishing the scene earns XP once.",
+      "target": "Release 0.1",
+      "spec": "src/components/Player.tsx",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ]
+    },
+    {
+      "id": "LESSON-03",
+      "area": "LESSON",
+      "name": "How it works panel",
+      "description": "Under the scene: a short explanation, a \"town word to computer word\" mapping (for example plate to item, putting on top to push()), a cost table in Big O, and where the idea shows up in real apps.",
+      "target": "Release 0.1",
+      "spec": "src/lessons.ts",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ]
+    },
+    {
+      "id": "LESSON-04",
+      "area": "LESSON",
+      "name": "Three-question challenge",
+      "description": "A quick quiz of three questions per stop. Each answer shows why it is right or wrong. New correct answers earn 10 XP each, and the best score drives the stop's stars.",
+      "target": "Release 0.1",
+      "spec": "src/screens/Quiz.tsx",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "A visit to a stop",
+          "steps": [
+            "Tap a stop on the map",
+            "Watch the scene",
+            "Read how it works",
+            "Take the challenge",
+            "Earn XP and stars",
+            "Back to the map"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LESSON-05",
+      "area": "LESSON",
+      "name": "Watch, then play stop flow",
+      "description": "The new five-part stop: watch the scene, read how it works, see the speed panel (sort and search stops), play the mini-game, then a short final check with the existing quiz.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §6.1",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "The new stop flow",
+          "steps": [
+            "Watch",
+            "How it works",
+            "Speed panel",
+            "Play the mini-game",
+            "Check (quiz)",
+            "Stars and XP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STOP-00",
+      "area": "STOP",
+      "name": "Big O Racetrack",
+      "topic": "Big O intro",
+      "kind": "Intro",
+      "hood": "0. Big O Racetrack",
+      "free": true,
+      "description": "Four runners race a track n items long: Flash O(1) teleports, Halver O(log n) jumps half the distance, Walker O(n) takes a step per item, Doubler O(n²) runs back after every item. Play: drag each everyday task onto the runner whose speed matches, then predict the finishing order for a new n.",
+      "target": "Sprint 2",
+      "spec": "Full-town design §7.1",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-01",
+      "area": "STOP",
+      "name": "Egg Market",
+      "topic": "Array",
+      "kind": "DS",
+      "hood": "1. Downtown",
+      "free": true,
+      "description": "An egg carton with numbered slots. Play: fill orders like \"egg in slot 5\" instantly, then squeeze a new egg in by sliding eggs right from the end first. Mistake: the wrong index, or shifting in an order that would crush an egg.",
+      "target": "Sprint 3",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-02",
+      "area": "STOP",
+      "name": "Bus Depot",
+      "topic": "Dynamic array",
+      "kind": "DS",
+      "hood": "1. Downtown",
+      "free": true,
+      "description": "A bus that swaps for a bigger bus when full. Play: board passengers, pick the next bus size when it fills, and move everyone over while a copy counter runs. Mistake: growing by one seat instead of doubling, or boarding before the swap.",
+      "target": "Sprint 3",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-03",
+      "area": "STOP",
+      "name": "Theater",
+      "topic": "2D grid",
+      "kind": "DS",
+      "hood": "1. Downtown",
+      "free": true,
+      "description": "A seating chart by row and seat. Play: seat guests by ticket, then convert single-number tickets with rows × width + seat. Mistake: the wrong seat, with row and column swaps called out.",
+      "target": "Sprint 3",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-04",
+      "area": "STOP",
+      "name": "Mail Street",
+      "topic": "Linear search",
+      "kind": "AL",
+      "hood": "1. Downtown",
+      "free": true,
+      "description": "Checking mailboxes one by one. Play: open boxes in order, stop the moment the letter is found, or reach the end and declare \"not here\". Mistake: skipping a box, going past a find, or giving up early.",
+      "target": "Sprint 3",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Speed panel",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-05",
+      "area": "STOP",
+      "name": "Locker Hall",
+      "topic": "Binary search",
+      "kind": "AL",
+      "hood": "1. Downtown",
+      "free": true,
+      "description": "A detective peeks in the middle locker and ignores half each time. Play (coming): tap the middle locker of the remaining range, then choose go left or go right from the clue. Mistake: not the middle, or the wrong half.",
+      "target": "Scene: Release 0.1 · Speed panel: Sprint 1 · Game: Sprint 2",
+      "spec": "Full-town design §7.2, §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "shipped"
+        },
+        {
+          "name": "Quiz",
+          "status": "shipped"
+        },
+        {
+          "name": "Speed panel",
+          "status": "designed"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1: scene and quiz"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Locker Hall today",
+          "steps": [
+            "Watch the detective peek",
+            "Half the lockers grey out",
+            "Repeat until found",
+            "How it works: O(log n)",
+            "Challenge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STOP-06",
+      "area": "STOP",
+      "name": "Hash Hotel",
+      "topic": "Hash table",
+      "kind": "DS",
+      "hood": "1. Downtown",
+      "free": false,
+      "description": "A front desk machine turns a name into a room number. Play: run the machine (letters to number, number mod rooms), walk guests to rooms, put collisions on bunk beds, then find a guest in one lookup. Mistake: the wrong room, or searching other rooms. First paid stop.",
+      "target": "Sprint 3",
+      "spec": "Full-town design §8, §11.2",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-07",
+      "area": "STOP",
+      "name": "Photo Day",
+      "topic": "Bubble sort",
+      "kind": "AL",
+      "hood": "2. Sorting Street",
+      "free": false,
+      "description": "Kids line up by height by swapping with the kid next to them. Play (sprint 1 pilot game): the highlighted pair walks down the line and the player taps swap or keep, and calls \"done!\" after a pass with no swaps. Mistake: a wrong swap or keep, or calling done too early or late.",
+      "target": "Scene: Release 0.1 · Game and speed panel: Sprint 1",
+      "spec": "Full-town design §7.2, §8; Sprint 1 plan Tasks 6 to 8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "shipped"
+        },
+        {
+          "name": "Quiz",
+          "status": "shipped"
+        },
+        {
+          "name": "Speed panel",
+          "status": "designed"
+        },
+        {
+          "name": "Game",
+          "status": "designed"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1: scene and quiz"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Photo Day today",
+          "steps": [
+            "Watch neighbors compare heights",
+            "Taller kid swaps right",
+            "Pass ends, tallest is placed",
+            "Repeat until no swaps",
+            "Challenge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STOP-08",
+      "area": "STOP",
+      "name": "Fruit Stand",
+      "topic": "Selection sort",
+      "kind": "AL",
+      "hood": "2. Sorting Street",
+      "free": false,
+      "description": "Picking the smallest fruit each round. Play: scan the unsorted crates and tap the lightest fruit, which slides to the front. Mistake: tapping one that isn't the smallest left.",
+      "target": "Sprint 5B or Update: Sorting Street",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Speed panel",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-09",
+      "area": "STOP",
+      "name": "Card Table",
+      "topic": "Insertion sort",
+      "kind": "AL",
+      "hood": "2. Sorting Street",
+      "free": false,
+      "description": "Sorting a hand of cards. Play: each new card is dragged into its place in the sorted hand while the cards it passes shift over. Mistake: the wrong slot.",
+      "target": "Sprint 5B or Update: Sorting Street",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Speed panel",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-10",
+      "area": "STOP",
+      "name": "Clock Tower",
+      "topic": "Recursion",
+      "kind": "AL",
+      "hood": "2. Sorting Street",
+      "free": false,
+      "description": "Towers of Hanoi with helpers handing off smaller jobs. Play: solve 3 then 4 discs while a side panel shows the helpers' jobs stacking and popping (the call stack). Mistake: a big disc on a small one, or a move off the shortest solution.",
+      "target": "Sprint 5B or Update: Sorting Street",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-11",
+      "area": "STOP",
+      "name": "Mail Room",
+      "topic": "Merge sort",
+      "kind": "AL",
+      "hood": "2. Sorting Street",
+      "free": false,
+      "description": "Splitting piles of letters, then merging two sorted piles. Play: split piles in half down to single letters, then merge by tapping the smaller top letter. Mistake: an uneven split, or taking the larger top.",
+      "target": "Sprint 5B or Update: Sorting Street",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Speed panel",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-12",
+      "area": "STOP",
+      "name": "Gym Class",
+      "topic": "Quicksort",
+      "kind": "AL",
+      "hood": "2. Sorting Street",
+      "free": false,
+      "description": "A pivot kid splits the line into shorter and taller. Play: send each kid left or right of the pivot, place the pivot, then pick the next group. Mistake: the wrong side, or a misplaced pivot.",
+      "target": "Sprint 5B or Update: Sorting Street",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Speed panel",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-13",
+      "area": "STOP",
+      "name": "Train Yard",
+      "topic": "Linked list",
+      "kind": "DS",
+      "hood": "3. Station Square",
+      "free": false,
+      "description": "Train cars that only know the car hooked behind them. Play (coming): insert or remove cars by moving couplings, hooking the new car on before unhooking, or the back of the train rolls away. Mistake: losing cars, or hooking the wrong car.",
+      "target": "Scene: Release 0.1 · Game: Sprint 2",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "shipped"
+        },
+        {
+          "name": "Quiz",
+          "status": "shipped"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1: scene and quiz"
+        }
+      ]
+    },
+    {
+      "id": "STOP-14",
+      "area": "STOP",
+      "name": "Metro Line",
+      "topic": "Doubly linked list",
+      "kind": "DS",
+      "hood": "3. Station Square",
+      "free": false,
+      "description": "A two-way train. Play: insert cars by fixing four hooks, forward and back, in a safe order. Mistake: a lost car, or a one-way-only connection left behind.",
+      "target": "Update: Station Square",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-15",
+      "area": "STOP",
+      "name": "Pancake Diner",
+      "topic": "Stack",
+      "kind": "DS",
+      "hood": "3. Station Square",
+      "free": false,
+      "description": "The last plate on the pile is the first served. Play (coming): a ticket shows the order customers want flavors; plates arrive one at a time and the player chooses stack it or serve top. Mistake: reaching under the top, or serving a flavor nobody ordered yet.",
+      "target": "Scene: Release 0.1 · Game: Sprint 2",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "shipped"
+        },
+        {
+          "name": "Quiz",
+          "status": "shipped"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1: scene and quiz"
+        }
+      ]
+    },
+    {
+      "id": "STOP-16",
+      "area": "STOP",
+      "name": "Corner Café",
+      "topic": "Queue",
+      "kind": "DS",
+      "hood": "3. Station Square",
+      "free": false,
+      "description": "First in line, first served. Play (coming): serve the front of the line and send anyone who tries to cut in to the back. Mistake: serving anyone but the front, or letting a cutter in.",
+      "target": "Scene: Release 0.1 · Game: Sprint 2",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "shipped"
+        },
+        {
+          "name": "Quiz",
+          "status": "shipped"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1: scene and quiz"
+        }
+      ]
+    },
+    {
+      "id": "STOP-17",
+      "area": "STOP",
+      "name": "Sushi Bar",
+      "topic": "Circular queue",
+      "kind": "DS",
+      "hood": "3. Station Square",
+      "free": false,
+      "description": "A conveyor belt with 8 spots and front and back arrows that wrap around. Play: move the arrows as plates are added and taken, and refuse when the belt is full. Mistake: overwriting an uneaten plate, a wrong arrow move, or failing to wrap.",
+      "target": "Update: Station Square",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-18",
+      "area": "STOP",
+      "name": "Ferry Dock",
+      "topic": "Deque",
+      "kind": "DS",
+      "hood": "3. Station Square",
+      "free": false,
+      "description": "A ferry that loads and unloads at both ends. Play: follow instructions about which end to use, then reach a target order using both ends. Mistake: the wrong end.",
+      "target": "Update: Station Square",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-19",
+      "area": "STOP",
+      "name": "Tree House",
+      "topic": "Binary tree",
+      "kind": "DS",
+      "hood": "4. Tree District",
+      "free": false,
+      "description": "Rooms with at most two ladders down. Play: add each room to the first open ladder spot level by level, then tap the root, all leaves, and say how tall it is. Mistake: the wrong spot or a wrong tap.",
+      "target": "Update: Tree District",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-20",
+      "area": "STOP",
+      "name": "Tree House Tours",
+      "topic": "Tree traversals",
+      "kind": "AL",
+      "hood": "4. Tree District",
+      "free": false,
+      "description": "Touring rooms in pre-order, in-order and post-order. Play: tap rooms in the order the guide visits them, with a flag on the left, bottom or right of each room showing when it counts. Mistake: a room out of order.",
+      "target": "Update: Tree District",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-21",
+      "area": "STOP",
+      "name": "Library",
+      "topic": "Binary search tree",
+      "kind": "DS",
+      "hood": "4. Tree District",
+      "free": false,
+      "description": "Books go left if earlier in the alphabet, right if later. Play: send each new book left or right at every fork until it finds an empty spot, then find books the same way. Mistake: the wrong direction.",
+      "target": "Update: Tree District",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-22",
+      "area": "STOP",
+      "name": "Heap Harbor",
+      "topic": "Heap / priority queue",
+      "kind": "DS",
+      "hood": "4. Tree District",
+      "free": false,
+      "description": "Ships dock by urgency. Play: swap a new ship up while it beats its parent; when the most urgent docks, move the last ship to the top and swap it down with the more urgent child. Mistake: an unneeded swap, the wrong child, or stopping early.",
+      "target": "Update: Tree District",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-23",
+      "area": "STOP",
+      "name": "Word Garden",
+      "topic": "Trie",
+      "kind": "DS",
+      "hood": "4. Tree District",
+      "free": false,
+      "description": "Words grow letter by letter on shared branches. Play: plant words reusing existing branches, then autocomplete by tapping every word that grows from a prefix. Mistake: a duplicate branch, or a missed or extra word.",
+      "target": "Update: Tree District",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-24",
+      "area": "STOP",
+      "name": "Roads Office",
+      "topic": "Graph",
+      "kind": "DS",
+      "hood": "5. Graph Hills",
+      "free": false,
+      "description": "Building the town road map: who connects to whom. Play: draw roads from a connection list, then read a map back into a list, later with one-way streets. Mistake: a missing or extra road, or the wrong direction.",
+      "target": "Update: Graph Hills",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-25",
+      "area": "STOP",
+      "name": "City Map",
+      "topic": "Breadth-first search",
+      "kind": "AL",
+      "hood": "5. Graph Hills",
+      "free": false,
+      "description": "Ripples spread from home one ring at a time to find the fewest stops to the bakery. Today it covers graphs and BFS; the graph itself moves to Roads Office. Play (coming): tap every house in the next ring while the queue shows at the side. Mistake: a house two rings out, or a missed house.",
+      "target": "Scene: Release 0.1 · Game: Sprint 2",
+      "spec": "Full-town design §5.1, §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "shipped"
+        },
+        {
+          "name": "Quiz",
+          "status": "shipped"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1: scene and quiz (graphs and BFS)"
+        }
+      ]
+    },
+    {
+      "id": "STOP-26",
+      "area": "STOP",
+      "name": "Hedge Maze",
+      "topic": "Depth-first search",
+      "kind": "AL",
+      "hood": "5. Graph Hills",
+      "free": false,
+      "description": "An explorer with a ball of string goes deep, then backs up. Play: choose each move with the rule \"leftmost unvisited first\", with the string trail as the stack. Mistake: breaking the rule, revisiting, or backing up too soon.",
+      "target": "Update: Graph Hills",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-27",
+      "area": "STOP",
+      "name": "Bus Routes",
+      "topic": "Dijkstra's shortest path",
+      "kind": "AL",
+      "hood": "5. Graph Hills",
+      "free": false,
+      "description": "Finding the cheapest trip when tickets cost different amounts. Play: tap the unvisited stop with the lowest known fare, then update neighbors whose fare drops. Mistake: not the cheapest stop, or a wrong or missed update.",
+      "target": "Update: Graph Hills",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-28",
+      "area": "STOP",
+      "name": "Road Crew",
+      "topic": "Minimum spanning tree",
+      "kind": "AL",
+      "hood": "5. Graph Hills",
+      "free": false,
+      "description": "Connecting every house with the least road (Kruskal). Play: go through roads by cost, building each one that doesn't make a loop. Mistake: building a loop, or skipping a valid cheap road.",
+      "target": "Update: Graph Hills",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-29",
+      "area": "STOP",
+      "name": "Frog Stairs",
+      "topic": "Dynamic programming",
+      "kind": "AL",
+      "hood": "6. Puzzle Park",
+      "free": false,
+      "description": "A frog counts ways up the stairs with a notebook. Play: watch the naive recursion tree explode, then fill the notebook bottom-up with ways(n) = ways(n−1) + ways(n−2). Mistake: the wrong pages or the wrong sum.",
+      "target": "Update: Puzzle Park and Bonus Island",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-30",
+      "area": "STOP",
+      "name": "Scarecrow Field",
+      "topic": "Backtracking",
+      "kind": "AL",
+      "hood": "6. Puzzle Park",
+      "free": false,
+      "description": "Placing 4 scarecrows on a 4×4 field so none can see each other, backing up from dead ends. Mistake: an unsafe placement, or backing up when a safe spot still exists.",
+      "target": "Update: Puzzle Park and Bonus Island",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-31",
+      "area": "STOP",
+      "name": "Club Door",
+      "topic": "Set",
+      "kind": "DS",
+      "hood": "7. Bonus Island",
+      "free": false,
+      "description": "A bouncer turns away anyone already on the list. Play: admit new names and turn away duplicates, then merge two clubs (union) and find shared members (intersection).",
+      "target": "Update: Puzzle Park and Bonus Island",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-32",
+      "area": "STOP",
+      "name": "Seesaw Park",
+      "topic": "AVL tree",
+      "kind": "DS",
+      "hood": "7. Bonus Island",
+      "free": false,
+      "description": "A seesaw tree that tips and must be rotated level. Play: after an insert, pick the fix: rotate left, right, left-right or right-left.",
+      "target": "Update: Puzzle Park and Bonus Island",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-33",
+      "area": "STOP",
+      "name": "Friendship Clubs",
+      "topic": "Union-find",
+      "kind": "DS",
+      "hood": "7. Bonus Island",
+      "free": false,
+      "description": "Every kid points toward their club leader, and clubs merge. Play: follow pointers to each leader to compare, merge by pointing one leader at the other, and flatten paths as a bonus.",
+      "target": "Update: Puzzle Park and Bonus Island",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "STOP-34",
+      "area": "STOP",
+      "name": "Parade Window",
+      "topic": "Sliding window",
+      "kind": "AL",
+      "hood": "7. Bonus Island",
+      "free": false,
+      "description": "A window frame slides along the parade to find the best stretch of 3 floats, adding the entering float and dropping the leaving one instead of re-adding all three.",
+      "target": "Update: Puzzle Park and Bonus Island",
+      "spec": "Full-town design §8",
+      "parts": [
+        {
+          "name": "Scene",
+          "status": "planned"
+        },
+        {
+          "name": "Game",
+          "status": "planned"
+        },
+        {
+          "name": "Quiz",
+          "status": "planned"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "GAME-01",
+      "area": "GAME",
+      "name": "Game shell: rounds, mistakes and clears",
+      "description": "Every mini-game runs in rounds of fresh random values. Each move is checked instantly against the real algorithm. A mistake pauses the round, Bit explains which rule broke in one sentence, and the round restarts with new values. A full round with zero mistakes clears the stop. Nothing is ever taken away.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §6.2; Sprint 1 plan Tasks 4 and 5",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Playing a round",
+          "steps": [
+            "Round starts with fresh values",
+            "Make a move",
+            "Right: keep going",
+            "Wrong: Bit explains, new round",
+            "Clean round: stop cleared"
+          ]
+        },
+        {
+          "kind": "data",
+          "title": "Checking a move",
+          "steps": [
+            "Tap or drag",
+            "Game rules check the move",
+            "Session machine updates",
+            "Shell shows result",
+            "Live region announces it"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GAME-02",
+      "area": "GAME",
+      "name": "Help after three failed rounds",
+      "description": "After 3 failed rounds in a row, Bit offers \"Watch it again?\" and one practice round that gently highlights the next legal move. A practice round never clears the stop.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §6.2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "GAME-03",
+      "area": "GAME",
+      "name": "Guided first round",
+      "description": "The very first round at each stop shows a one-line instruction and highlights what's tappable. It doesn't count as help.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §6.2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "GAME-04",
+      "area": "GAME",
+      "name": "Interaction kit",
+      "description": "Reusable parts every game builds on: big tap targets with idle, selected, hinted and disabled states, a choice bar of large buttons, and tap-to-place (tap an item, then tap a slot).",
+      "target": "Sprint 1",
+      "spec": "Sprint 1 plan Task 5",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "GAME-05",
+      "area": "GAME",
+      "name": "Drag and drop",
+      "description": "Real dragging for games like the Racetrack and Card Table, using the gesture library Expo recommends. Must work on web, and always has the tap-to-place alternative.",
+      "target": "Sprint 2",
+      "spec": "Full-town design §9; Sprint 1 plan builder's calls",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "GAME-06",
+      "area": "GAME",
+      "name": "Fair round generator",
+      "description": "Seeded random rounds made so the rule always matters: never already sorted, no equal heights, targets not in the first slot.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §6.2; Sprint 1 plan Tasks 1 and 6",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 plan approved"
+        }
+      ]
+    },
+    {
+      "id": "GAME-07",
+      "area": "GAME",
+      "name": "Bigger replay rounds",
+      "description": "First rounds are small (4 to 5 items). After a clear, players can replay at a bigger size for fun.",
+      "target": "Not yet scheduled",
+      "spec": "Full-town design §6.2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "BIGO-01",
+      "area": "BIGO",
+      "name": "Speed panel",
+      "description": "On every sort and search stop: best, average and worst case as Big O plus a plain sentence and a concrete number (\"1,000,000 lockers: about 20 peeks\"), extra space, and whether a sort keeps equal items in order.",
+      "target": "Sprint 1 (Photo Day, Locker Hall), then each new sort and search stop",
+      "spec": "Full-town design §7.2; Sprint 1 plan Task 8",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "BIGO-02",
+      "area": "BIGO",
+      "name": "Mini race",
+      "description": "Inside the speed panel: this stop's algorithm races one or two already-seen ones. Pick n from 10 to 1,000,000 and the bars show the step counts.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §7.2; Sprint 1 plan Task 8",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "data",
+          "title": "Drawing the race",
+          "steps": [
+            "Player picks n",
+            "Growth function per runner",
+            "Step counts",
+            "Bars scale to the slowest",
+            "Bars animate (or jump)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PROG-01",
+      "area": "PROG",
+      "name": "Progress saved on the device",
+      "description": "Watched scenes, best quiz scores and XP are saved on the player's device (key algoville.progress.v1) and loaded at start. No account needed.",
+      "target": "Release 0.1",
+      "spec": "src/progress.tsx",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "data",
+          "title": "Where progress lives",
+          "steps": [
+            "Scene ends or quiz scored",
+            "Progress provider updates",
+            "Saved to device storage",
+            "Loaded on next launch",
+            "Map shows stars and XP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PROG-02",
+      "area": "PROG",
+      "name": "XP and levels",
+      "description": "+20 XP for finishing a scene, +10 XP for each new correct quiz answer. Every 100 XP is a new level. XP for an event is only given once.",
+      "target": "Release 0.1",
+      "spec": "src/progress.tsx",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ]
+    },
+    {
+      "id": "PROG-03",
+      "area": "PROG",
+      "name": "Stars (first version)",
+      "description": "Up to three stars per stop: one for watching, one for scoring at least 2 of 3 on the quiz, one for a perfect quiz. Replaced by PROG-05 in sprint 1, keeping every star already earned.",
+      "target": "Release 0.1",
+      "spec": "src/progress.tsx",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ]
+    },
+    {
+      "id": "PROG-04",
+      "area": "PROG",
+      "name": "Save format v2 and migration",
+      "description": "A new save format that also records cleared games. Old saves carry over watched status, best scores and XP, and keep their old star count so no player ever sees fewer stars. Corrupt saves never crash the app or delete the old save.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §6.3; Sprint 1 plan Task 2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 plan approved"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "data",
+          "title": "Upgrading a save",
+          "steps": [
+            "App starts",
+            "Read v2 save",
+            "Missing: read v1 save",
+            "Copy XP, watched, scores; keep old stars",
+            "Write v2, v1 untouched"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PROG-05",
+      "area": "PROG",
+      "name": "Stars for watch, clear and quiz",
+      "description": "New stars: one for watching the scene (+20 XP), one for clearing the game with no mistakes (+30 XP), one for a perfect quiz (+10 XP per new correct answer).",
+      "target": "Sprint 1",
+      "spec": "Full-town design §6.3",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "PAY-01",
+      "area": "PAY",
+      "name": "Access gate stub",
+      "description": "Each stop knows whether it is free (Racetrack, Egg Market, Bus Depot, Theater, Mail Street, Locker Hall). A single access check answers \"unlocked\" for everything until paid access ships, so no stop needs rework later.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §11.4; Sprint 1 plan Task 3",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 plan approved"
+        }
+      ]
+    },
+    {
+      "id": "PAY-02",
+      "area": "PAY",
+      "name": "Padlock and preview on locked stops",
+      "description": "Locked stops stay visible with a small padlock. Tapping one shows its title, hook and a short looping preview of its scene, then the unlock offer. Built behind a switch in sprint 1, turned on in sprint 4.",
+      "target": "Sprint 1 (hidden) · Sprint 4 (on)",
+      "spec": "Full-town design §11.2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "PAY-03",
+      "area": "PAY",
+      "name": "Unlock the whole town purchase",
+      "description": "One payment unlocks every stop, including all future updates. A one-time, non-consumable in-app purchase on iOS and Android through RevenueCat. Not a subscription.",
+      "target": "Sprint 4",
+      "spec": "Full-town design §11.2, §11.3",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Confirmed by John"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Unlocking the town",
+          "steps": [
+            "Tap a locked stop",
+            "See preview",
+            "Unlock the whole town",
+            "Store checkout",
+            "Every stop opens"
+          ]
+        },
+        {
+          "kind": "data",
+          "title": "Purchase check",
+          "steps": [
+            "App Store / Google Play",
+            "RevenueCat checks receipt",
+            "Entitlement: town",
+            "Access check says unlocked",
+            "Map drops padlocks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PAY-04",
+      "area": "PAY",
+      "name": "Paywall screen",
+      "description": "The friendly unlock offer. It appears only when a player taps a locked stop, or once as a card after clearing the fifth free stop. No timers, no nagging mid-lesson.",
+      "target": "Sprint 4",
+      "spec": "Full-town design §11.2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "PAY-05",
+      "area": "PAY",
+      "name": "Restore purchases",
+      "description": "A restore button on the paywall and in settings, required by Apple, so a purchase follows the player to a new phone.",
+      "target": "Sprint 4",
+      "spec": "Full-town design §11.3",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "PAY-06",
+      "area": "PAY",
+      "name": "Web purchase behaviour",
+      "description": "Open decision for John: the web stays a free demo whose locked stops point to the app stores (recommended), or people can pay on the web with accounts so one purchase unlocks every device (about one more sprint).",
+      "target": "Sprint 4",
+      "spec": "Full-town design §11.5",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Decision open"
+        }
+      ]
+    },
+    {
+      "id": "PAY-07",
+      "area": "PAY",
+      "name": "Privacy policy, terms and support",
+      "description": "A privacy policy and terms page and a support email, required for the stores and purchases.",
+      "target": "Sprint 4",
+      "spec": "Full-town design §11.3",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "A11Y-01",
+      "area": "A11Y",
+      "name": "Respects reduced motion",
+      "description": "When the device asks for reduced motion, screens skip their entrance animation.",
+      "target": "Release 0.1",
+      "spec": "src/components/Reveal.tsx",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ]
+    },
+    {
+      "id": "A11Y-02",
+      "area": "A11Y",
+      "name": "Tap alternative for every drag",
+      "description": "Every drag can also be done by tapping the item, then the slot. This also gives keyboard play on the web.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §3",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "A11Y-03",
+      "area": "A11Y",
+      "name": "Color is never the only signal",
+      "description": "Game states also differ by icon, outline or label, so color-blind players can play every game.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §3",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "A11Y-04",
+      "area": "A11Y",
+      "name": "Large tap targets",
+      "description": "Every tap target is at least 44 by 44 points.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §3",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "A11Y-05",
+      "area": "A11Y",
+      "name": "Spoken instructions and results",
+      "description": "Every game announces the current instruction and the result of each move through an accessibility live region.",
+      "target": "Sprint 1",
+      "spec": "Full-town design §3",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 mockups approved by John"
+        }
+      ]
+    },
+    {
+      "id": "A11Y-06",
+      "area": "A11Y",
+      "name": "Full screen-reader play",
+      "description": "Every game fully playable with a screen reader.",
+      "target": "Polish sprint (5A or 6B)",
+      "spec": "Full-town design §3",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "SHIP-01",
+      "area": "SHIP",
+      "name": "Play in the browser",
+      "description": "The web version is published to GitHub Pages, so anyone can play with nothing to install.",
+      "target": "Release 0.1",
+      "spec": ".github/workflows/pages.yml",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "shipped",
+          "note": "Release 0.1"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "data",
+          "title": "From code to browser",
+          "steps": [
+            "Merge into main",
+            "GitHub Pages workflow",
+            "Expo exports the web app",
+            "Published to Pages",
+            "Players open the link"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SHIP-02",
+      "area": "SHIP",
+      "name": "Runs on Android and iOS",
+      "description": "The same codebase runs on phones through Expo Go today. Store apps come later (SHIP-07).",
+      "target": "Release 0.1 (developer preview)",
+      "spec": "app.json",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "status": "built",
+          "note": "Works in Expo Go; not in the stores yet"
+        }
+      ]
+    },
+    {
+      "id": "SHIP-03",
+      "area": "SHIP",
+      "name": "develop to main release flow",
+      "description": "Feature PRs merge into develop, which never builds. A bundle of features is released by merging develop into main, which builds and publishes the web version. Keeps GitHub compute costs down.",
+      "target": "Next release",
+      "spec": "Full-town design §10; DEVELOPING.md",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "built",
+          "note": "On develop, not yet released to main"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "data",
+          "title": "How work reaches players",
+          "steps": [
+            "Feature branch",
+            "PR into develop (no build)",
+            "Release PR develop to main",
+            "Pages build",
+            "Release report"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SHIP-04",
+      "area": "SHIP",
+      "name": "Unit tests for game rules and saves",
+      "description": "Jest tests for every pure rule: round generation, move checking, the session machine, progress, migration, catalog, access and Big O math. Run locally before every PR.",
+      "target": "Sprint 1",
+      "spec": "Sprint 1 plan Task 1",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 plan approved"
+        }
+      ]
+    },
+    {
+      "id": "SHIP-05",
+      "area": "SHIP",
+      "name": "Native compile check every sprint",
+      "description": "Each sprint confirms the Android and iOS bundles still compile, so native never falls behind the web.",
+      "target": "Every sprint from Sprint 1",
+      "spec": "Full-town design §10",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-01",
+          "status": "designed",
+          "note": "Sprint 1 plan approved"
+        }
+      ]
+    },
+    {
+      "id": "SHIP-06",
+      "area": "SHIP",
+      "name": "Development builds on phones",
+      "description": "From the paid-access sprint, new stops are tried in EAS development builds on a real phone, because purchases don't work in Expo Go.",
+      "target": "Sprint 4",
+      "spec": "Full-town design §10, §11.3",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "SHIP-07",
+      "area": "SHIP",
+      "name": "App Store and Google Play release",
+      "description": "Version 1.0 in both stores: playtest and tune, accessibility pass, real devices, store listings and submission. Exit A ships Racetrack + 11 stops (about mid-February); Exit B ships Racetrack + 16 stops (about March).",
+      "target": "Sprint 5A or 6B",
+      "spec": "Full-town design §10",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Exit chosen at the checkpoint after sprint 4"
+        }
+      ]
+    },
+    {
+      "id": "SHIP-08",
+      "area": "SHIP",
+      "name": "Move to Expo Router",
+      "description": "Replace today's state-based screen switching with Expo Router, as AGENTS.md asks. Deferred so the GitHub Pages build isn't put at risk during the foundations sprint.",
+      "target": "Not yet scheduled",
+      "spec": "Full-town design §9; Sprint 1 plan builder's calls",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "planned",
+          "note": "Deferred past sprint 1"
+        }
+      ]
+    },
+    {
+      "id": "SHIP-09",
+      "area": "SHIP",
+      "name": "Sound and music",
+      "description": "Sound effects and music. A non-goal for now that can become a later sprint.",
+      "target": "Not yet scheduled",
+      "spec": "Full-town design §2",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "idea",
+          "note": "Listed as a possible later sprint"
+        }
+      ]
+    },
+    {
+      "id": "SHIP-10",
+      "area": "SHIP",
+      "name": "Feature checklist and release reports",
+      "description": "This checklist, kept in the repo as the record of every feature, plus a stakeholder report for every release, both generated from one data file.",
+      "target": "Next release",
+      "spec": "docs/features/README.md",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "status": "in-progress",
+          "note": "First draft for John's review"
+        }
+      ]
+    }
+  ]
+}
