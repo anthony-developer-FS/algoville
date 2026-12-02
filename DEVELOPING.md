@@ -21,20 +21,49 @@ With `npm start` you can also scan the QR code with the **Expo Go** app on a rea
 ## How it's built
 
 ```
-App.tsx                  fonts, backdrop, simple two-screen navigation
-src/theme.ts             color, type, and outline tokens
-src/lessons.ts           every stop: scene, explanation, code mapping, Big-O, quiz
-src/scenes/*Scene.tsx    one file per topic: a step builder + a scene renderer
-src/components/Mover.tsx springs any actor to its position for the current step
-src/components/Player.tsx play / pause / step / speed controls
-src/progress.tsx         XP, stars, and saved progress (AsyncStorage)
+App.tsx                      fonts, backdrop, state-based navigation (town, hood, lesson)
+src/theme.ts                 color, type, and outline tokens
+src/catalog.ts               HOODS, STOPS (planned and built), isBuilt, nextSuggested, bonusOpen
+src/access.ts                FREE_STOPS, GATE_ON, isStopUnlocked, useAccess
+src/useDone.ts               which stops the kid has finished
+src/lessons.ts               built stops: scene, explanation, mapping, Big-O, quiz, optional speed and Game
+src/bigO.ts                  growth-rate math behind the speed panel
+src/screens/                 TownScreen, HoodScreen, LessonScreen (learn, play, quiz), Quiz
+src/scenes/*Scene.tsx        one file per topic: a step builder + a scene renderer
+src/game/                    shared game engine (see below)
+src/games/<name>/            one folder per game: rules.ts (pure, tested) and a Game component
+src/progress/model.ts        pure v2 progress model, with v1 migration
+src/progress.tsx             provider that loads and saves the model (AsyncStorage)
+src/components/              Mover, Player, SpeedPanel, KidFigure, StopBadge, Ink, and friends
 ```
+
+The game engine in `src/game/`:
+
+- `rng.ts`: seeded mulberry32 generator, so rounds are reproducible in tests.
+- `types.ts`: `GameRules<S, M>` (`newRound`, `play`, `hint`, `instruction`), `Verdict`, and `GameProps`.
+- `session.ts`: pure session state machine (playing, mistake, cleared), plus `helpOffered`, `showsAnswerHint` and `isGuidedRound`.
+- `useGame.ts`: hook that runs a rules object through a session: `useGame(rules, size, { firstTime, seed })` returns `{ state, session, move, nextRound, startPractice, hint, guided, lastSay }`. It also guards against double taps: `move` ignores a move while an earlier one hasn't rendered yet, so a fast double tap applies once, and it returns whether the move counted.
+- `GameStage.tsx`: the shared frame with the round and mistake chips, the instruction, the board, the mistake card (with the help offer after 3 failed rounds) and the cleared card. It announces changes on iOS too.
+- `kit/`: `TapTarget`, `ChoiceBar`, `useTapToPlace`, `useReducedMotion`.
 
 ### Adding a new stop
 
-1. Create `src/scenes/MyScene.tsx` exporting `buildMySteps()` (an array of `{ caption, state }`) and `MyScene({ state, w, h })`.
-2. Draw each actor inside a `<Mover x y>`; Mover animates between steps for you.
-3. Add an entry to `LESSONS` in `src/lessons.ts` with explanation, mapping, costs, and quiz.
+1. **Catalog:** add or update the entry in `STOPS` in `src/catalog.ts` (id, hood, place, topic, icon, kind). A stop shows as "coming soon" until a lesson with the same id exists.
+2. **Scene:** create `src/scenes/MyScene.tsx` exporting `buildMySteps()` (an array of `{ caption, state }`) and `MyScene({ state, w, h })`. Draw each actor inside a `<Mover x y>`.
+3. **Lesson:** add an entry to `LESSONS` in `src/lessons.ts` with explanation, mapping, costs, and quiz.
+4. **Rules:** for a playable stop, write a pure `src/games/<name>/rules.ts` implementing `GameRules` (no React), with tests in `src/games/<name>/__tests__/rules.test.ts`. See `src/games/bubble/` for an example.
+5. **Game component:** write `src/games/<name>/<Name>Game.tsx` taking `GameProps`. Build it with `useGame(rules, size, { firstTime })`, wrap it in `GameStage`, and use the kit pieces. Then set `Game: <Name>Game` (and optionally a `playBlurb`) on the lesson. You don't need your own double-tap guard: `useGame` has it. Answer hints follow the spec: `hint` is set only in a practice round (after 3 failed rounds), because a practice round never clears the stop. A first-time player's round 1 is guided (`guided` is true): show a one-line tip and make what's tappable clear, but never mark the right answer, since that round can clear the stop.
+6. **Speed info (optional):** add `speed` to the lesson so the stop shows the speed panel (`SpeedInfo`, using `src/bigO.ts`).
+7. **Free flag:** if the stop should stay free once the gate is on, add its id to `FREE_STOPS` in `src/access.ts`. `GATE_ON` is `false` for now, so everything is unlocked.
+
+Before opening a PR, run:
+
+```bash
+npx jest
+npx tsc --noEmit
+npx expo export --platform web
+npx expo export --platform android --platform ios --output-dir /tmp/native-check
+```
 
 ## Design notes
 

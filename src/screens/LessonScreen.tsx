@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, ScrollView, StyleSheet, View } from 'react-native';
 import { Bit } from '../components/Bit';
-import { Icon } from '../components/Icon';
+import { Icon, Stars } from '../components/Icon';
 import { Chip, InkButton, InkCard, T } from '../components/Ink';
 import { Controls, usePlayer } from '../components/Player';
 import { Reveal } from '../components/Reveal';
+import { SpeedPanel } from '../components/SpeedPanel';
 import { Lesson } from '../lessons';
 import { useProgress } from '../progress';
 import { C, NATIVE_DRIVER, S } from '../theme';
@@ -13,13 +14,17 @@ import { Quiz } from './Quiz';
 export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () => void }) {
   const steps = useMemo(() => lesson.build(), [lesson]);
   const p = usePlayer(steps.length);
-  const { markWatched, progress } = useProgress();
+  const { markWatched, markCleared, progress, starsFor } = useProgress();
   const [w, setW] = useState(0);
-  const [mode, setMode] = useState<'learn' | 'quiz'>('learn');
+  const [mode, setMode] = useState<'learn' | 'play' | 'quiz'>('learn');
+  // Each visit to play mode gets a fresh game session.
+  const [play, setPlay] = useState({ key: 0, firstTime: true, clearedGain: null as number | null });
   const [toast, setToast] = useState<string | null>(null);
   const scroll = useRef<any>(null);
   const step = steps[p.i];
   const Scene = lesson.Scene;
+  const Game = lesson.Game;
+  const cleared = !!progress.stops[lesson.id]?.cleared;
 
   // caption pops whenever the step changes
   const pop = useRef(new Animated.Value(1)).current;
@@ -40,9 +45,25 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
     return () => clearTimeout(t);
   }, [toast]);
 
+  const toTop = (animated: boolean) => scroll.current?.scrollTo({ y: 0, animated });
   const startQuiz = () => {
     setMode('quiz');
-    scroll.current?.scrollTo({ y: 0, animated: true });
+    toTop(true);
+  };
+  const startPlay = () => {
+    setPlay((g) => ({ key: g.key + 1, firstTime: !cleared, clearedGain: null }));
+    setMode('play');
+    toTop(false);
+  };
+  const watchAgain = () => {
+    p.reset();
+    setMode('learn');
+    toTop(false);
+  };
+  const onCleared = () => {
+    const gain = markCleared(lesson.id);
+    if (gain) setToast(`+${gain} XP for clearing with no mistakes`);
+    setPlay((g) => ({ ...g, clearedGain: gain }));
   };
 
   return (
@@ -51,13 +72,13 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
         <View style={styles.column}>
           <Reveal delay={0}>
             <View style={styles.topbar}>
-              <InkButton onPress={mode === 'quiz' ? () => setMode('learn') : onBack} label={mode === 'quiz' ? 'Back to scene' : 'Back to map'} innerStyle={{ paddingHorizontal: 10, paddingVertical: 8 }}>
+              <InkButton onPress={mode !== 'learn' ? () => setMode('learn') : onBack} label={mode !== 'learn' ? 'Back to scene' : 'Back to map'} innerStyle={{ paddingHorizontal: 10, paddingVertical: 8 }}>
                 <Icon name="back" size={18} />
-                <T v="bodyBold">{mode === 'quiz' ? 'Scene' : 'Map'}</T>
+                <T v="bodyBold">{mode !== 'learn' ? 'Scene' : 'Map'}</T>
               </InkButton>
               <View style={{ flex: 1 }}>
                 <T v="display" accessibilityRole="header" style={{ fontSize: S.xxl }}>
-                  {lesson.place}
+                  {mode === 'play' ? 'Your turn' : lesson.place}
                 </T>
               </View>
               <View style={styles.xpPill}>
@@ -66,16 +87,49 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                 </T>
               </View>
             </View>
-            <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 6, marginBottom: 14, flexWrap: 'wrap' }}>
-              <Chip bg={lesson.accent} color={C.paper}>
-                {lesson.topic}
-              </Chip>
-              <T v="body">{lesson.hook}</T>
-            </View>
+            {mode === 'play' ? (
+              <View style={{ height: 14 }} />
+            ) : (
+              <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 6, marginBottom: 14, flexWrap: 'wrap' }}>
+                <Chip bg={lesson.accent} color={C.paper}>
+                  {lesson.topic}
+                </Chip>
+                <T v="body">{lesson.hook}</T>
+              </View>
+            )}
           </Reveal>
 
           {mode === 'quiz' ? (
             <Quiz lesson={lesson} onBack={onBack} onReplay={() => setMode('learn')} />
+          ) : mode === 'play' && Game ? (
+            <>
+              <Game key={play.key} firstTime={play.firstTime} onCleared={onCleared} onWatchAgain={watchAgain} />
+              {play.clearedGain !== null && (
+                <Reveal>
+                  <InkCard style={{ marginTop: 14 }}>
+                    <View style={{ padding: 16, gap: 12 }}>
+                      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+                        <T v="bodyBold">
+                          {play.clearedGain ? `+${play.clearedGain} XP · ` : ''}
+                          {lesson.place}
+                        </T>
+                        <View style={{ flexDirection: 'row' }}>
+                          <Stars count={starsFor(lesson.id, lesson.quiz.length)} />
+                        </View>
+                      </View>
+                      <InkButton onPress={startQuiz} bg={C.tomato} label="Take the check" innerStyle={{ minHeight: 56 }}>
+                        <T v="title" color={C.paper}>
+                          Take the check
+                        </T>
+                      </InkButton>
+                      <InkButton onPress={onBack} label="Back to map" innerStyle={{ minHeight: 56 }}>
+                        <T v="bodyBold">Back to map</T>
+                      </InkButton>
+                    </View>
+                  </InkCard>
+                </Reveal>
+              )}
+            </>
           ) : (
             <>
               <Reveal delay={120}>
@@ -164,13 +218,46 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                 </InkCard>
               </Reveal>
 
-              <Reveal delay={540}>
-                <InkButton onPress={startQuiz} bg={C.tomato} style={{ marginTop: 18, alignSelf: 'center' }} innerStyle={{ paddingVertical: 14, paddingHorizontal: 26 }} label="Take the challenge">
-                  <T v="title" color={C.paper}>
-                    Take the challenge
-                  </T>
-                </InkButton>
-              </Reveal>
+              {lesson.speed && (
+                <Reveal delay={500}>
+                  <SpeedPanel speed={lesson.speed} accent={lesson.accent} />
+                </Reveal>
+              )}
+
+              {Game ? (
+                <Reveal delay={540}>
+                  <InkButton onPress={startPlay} bg={C.tomato} style={{ marginTop: 18 }} innerStyle={{ padding: 16, justifyContent: 'space-between' }} label="Your turn: play it">
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <T v="title" color={C.paper} style={{ fontSize: 24, lineHeight: 28 }}>
+                        Your turn: play it
+                      </T>
+                      <T v="body" color={C.paper}>
+                        {lesson.playBlurb ?? 'Play it yourself. One clean round clears the stop.'}
+                      </T>
+                    </View>
+                    <T v="display" color={C.paper} style={{ fontSize: 30 }}>
+                      →
+                    </T>
+                  </InkButton>
+                  {cleared ? (
+                    <InkButton onPress={startQuiz} style={{ marginTop: 12, alignSelf: 'center' }} innerStyle={{ minHeight: 44, paddingHorizontal: 22 }} label="Take the check">
+                      <T v="bodyBold">Take the check</T>
+                    </InkButton>
+                  ) : (
+                    <T v="small" style={{ textAlign: 'center', marginTop: 10 }}>
+                      After you clear it: a {lesson.quiz.length}-question check for the third star.
+                    </T>
+                  )}
+                </Reveal>
+              ) : (
+                <Reveal delay={540}>
+                  <InkButton onPress={startQuiz} bg={C.tomato} style={{ marginTop: 18, alignSelf: 'center' }} innerStyle={{ paddingVertical: 14, paddingHorizontal: 26 }} label="Take the challenge">
+                    <T v="title" color={C.paper}>
+                      Take the challenge
+                    </T>
+                  </InkButton>
+                </Reveal>
+              )}
             </>
           )}
           <View style={{ height: 120 }} />
