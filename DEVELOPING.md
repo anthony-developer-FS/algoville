@@ -49,8 +49,16 @@ Every feature, its description and status lives in `docs/features/features.json`
 
 ## Branches and builds
 
-- `develop` is the build branch. All feature and sprint PRs merge here. Nothing builds on `develop`, to keep GitHub compute costs down.
-- `main` is the release branch. When a bundle of features is ready, open one PR from `develop` into `main`. Merging it builds the web version and publishes it to GitHub Pages (`.github/workflows/pages.yml`).
-- Run tests, the type check and the exports locally before opening a PR. Please don't add workflows that run on `develop`, on every branch, or on pull requests.
+Work flows one way: **feature branch → `develop` → `main` → `deploy`**.
+
+| Branch | What it's for | Builds? |
+|---|---|---|
+| `develop` | Day-to-day work. Every feature and sprint PR targets `develop`. This is the repo's default branch. | Never |
+| `main` | Test builds. When a bundle of features is ready to test, open one PR from `develop` into `main`. Merging it builds the web version and publishes it to GitHub Pages, where engineers run the live test checklist. | Yes, on every push |
+| `deploy` | What customers get. When a `main` build passes testing, open one PR from `main` into `deploy`. | Never |
+
+- Never push or open PRs straight to `main` or `deploy`; they only move forward by promotion PRs (`develop` → `main`, `main` → `deploy`).
+- GitHub Actions run only on pushes to `main` (`.github/workflows/pages.yml`), to save free-plan build minutes. Please don't add workflows that run on `develop`, `deploy`, every branch, or pull requests.
+- Run tests, the type check and the exports locally before opening a PR.
 - The Pages workflow can also be run by hand from the Actions tab.
 - If Pages isn't on yet, turn it on in the repo under **Settings → Pages → Source: GitHub Actions**.
