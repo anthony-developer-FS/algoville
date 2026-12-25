@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, BackHandler, ScrollView, StyleSheet, View } from 'react-native';
 import { Bit } from '../components/Bit';
 import { CodeSample } from '../components/CodeSample';
 import { Explainer } from '../components/Explainer';
@@ -57,6 +57,19 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
     const t = setTimeout(() => setToast(null), 4500);
     return () => clearTimeout(t);
   }, [toast]);
+
+  // Android hardware back: play and the quiz go back to the scene first, the same as the Scene
+  // button. From the scene it goes back to where the lesson was opened from.
+  const backRef = useRef(onBack);
+  backRef.current = onBack;
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (mode !== 'learn') setMode('learn');
+      else backRef.current();
+      return true;
+    });
+    return () => sub.remove();
+  }, [mode]);
 
   const toTop = (animated: boolean) => scroll.current?.scrollTo({ y: 0, animated });
   const startQuiz = () => {

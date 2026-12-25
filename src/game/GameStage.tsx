@@ -23,6 +23,8 @@ type Props = {
   children: ReactNode;
 };
 
+const CLEARED = 'Cleared with no mistakes!';
+
 /** The shared game shell: status chips, instruction, the board, and the mistake / help / cleared cards. */
 export function GameStage({ session, instruction, say, accent, stage, height, onNextRound, onPractice, onWatchAgain, goal, children }: Props) {
   const help = helpOffered(session);
@@ -36,6 +38,9 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
   useEffect(() => {
     if (Platform.OS === 'ios' && slip) AccessibilityInfo.announceForAccessibility(slip);
   }, [slip, session.mistakes]);
+  useEffect(() => {
+    if (Platform.OS === 'ios' && session.phase === 'cleared') AccessibilityInfo.announceForAccessibility(CLEARED);
+  }, [session.phase]);
   return (
     <View style={{ gap: 12 }}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
@@ -102,7 +107,7 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
             <View style={{ padding: 14, flexDirection: 'row', gap: 12, alignItems: 'center' }} accessibilityLiveRegion="polite">
               <Bit size={64} mood="wow" />
               <View style={{ flex: 1 }}>
-                <T v="title">Cleared with no mistakes!</T>
+                <T v="title">{CLEARED}</T>
               </View>
             </View>
           </InkCard>
