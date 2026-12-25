@@ -1,5 +1,5 @@
 import {
-  emptyProgress, loadProgress, markCleared, markWatched, migrateV1, parseV2, recordQuiz, replayEarly, starsFor,
+  MAX_FAILS, emptyProgress, loadProgress, markCleared, markWatched, migrateV1, parseV2, recordQuiz, replayEarly, starsFor,
 } from '../model';
 
 const v1 = '{"xp":70,"lessons":{"stack":{"watched":true,"best":3}}}';
@@ -60,6 +60,32 @@ describe('progress model', () => {
     const c = recordQuiz(b.progress, 'stack', 1);
     expect([a.gain, b.gain, c.gain]).toEqual([20, 10, 0]);
     expect(c.progress.stops.stack.best).toBe(3);
+  });
+
+  it('recordQuiz rotates rounds and counts failed rounds in a row', () => {
+    const at = '2026-12-25T00:00:00.000Z';
+    const r = (round: number) => ({ round, total: 3, roundCount: 3, at });
+    const a = recordQuiz(emptyProgress(), 'stack', 1, r(0));
+    const b = recordQuiz(a.progress, 'stack', 2, r(1));
+    expect(b.progress.stops.stack).toMatchObject({ fails: 2, nextRound: 2 });
+    const c = recordQuiz(b.progress, 'stack', 0, r(2));
+    expect(c.progress.stops.stack).toMatchObject({ fails: MAX_FAILS, nextRound: 0 });
+    expect(c.progress.stops.stack.log?.map((t) => t.score)).toEqual([1, 2, 0]);
+    // a perfect round clears the streak
+    expect(recordQuiz(b.progress, 'stack', 3, r(2)).progress.stops.stack.fails).toBe(0);
+  });
+
+  it('watching the scene again lifts a quiz lockout without paying XP twice', () => {
+    const watched = markWatched(emptyProgress(), 'stack').progress;
+    const locked = { ...watched, stops: { stack: { ...watched.stops.stack, fails: MAX_FAILS } } };
+    const again = markWatched(locked, 'stack');
+    expect(again.gain).toBe(0);
+    expect(again.progress.stops.stack.fails).toBe(0);
+  });
+
+  it('parseV2 keeps quiz tries and drops malformed ones', () => {
+    const raw = JSON.stringify({ version: 2, xp: 0, stops: { stack: { fails: 2, nextRound: 1, log: [{ at: 'x', round: 0, score: 1, total: 3 }, { bad: true }] } } });
+    expect(parseV2(raw)?.stops.stack).toEqual({ fails: 2, nextRound: 1, log: [{ at: 'x', round: 0, score: 1, total: 3 }] });
   });
 
   it('stars count watched, cleared and perfect quiz', () => {

@@ -9,15 +9,17 @@ type Ctx = {
   progress: M.ProgressV2;
   markWatched: (id: string) => number;
   markCleared: (id: string) => number;
-  recordQuiz: (id: string, correct: number) => number;
+  /** Records a finished round. `fails` is the failed rounds in a row, which locks the quiz at MAX_FAILS. */
+  recordQuiz: (id: string, round: number, correct: number, total: number, roundCount: number) => { gain: number; fails: number };
   starsFor: (id: string, quizTotal: number) => number;
 };
 
 const ProgressCtx = createContext<Ctx | null>(null);
 export const XP_PER_LEVEL = 100;
+export { MAX_FAILS } from './progress/model';
 
 const quizTotals = (): Record<string, number> =>
-  Object.fromEntries(LESSONS.map((l) => [l.id, l.quiz.length]));
+  Object.fromEntries(LESSONS.map((l) => [l.id, l.rounds[0].length]));
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const [progress, setProgress] = useState<M.ProgressV2>(M.emptyProgress());
@@ -64,7 +66,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     progress,
     markWatched: (id) => apply((p) => M.markWatched(p, id)),
     markCleared: (id) => apply((p) => M.markCleared(p, id)),
-    recordQuiz: (id, correct) => apply((p) => M.recordQuiz(p, id, correct)),
+    recordQuiz: (id, round, correct, total, roundCount) => {
+      const gain = apply((p) => M.recordQuiz(p, id, correct, { round, total, roundCount, at: new Date().toISOString() }));
+      return { gain, fails: ref.current.stops[id]?.fails ?? 0 };
+    },
     starsFor: (id, quizTotal) => M.starsFor(progress.stops[id], quizTotal),
   };
   return <ProgressCtx.Provider value={value}>{children}</ProgressCtx.Provider>;

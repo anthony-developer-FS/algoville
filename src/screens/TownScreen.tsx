@@ -31,7 +31,7 @@ export function TownScreen({ onOpenHood, onOpenStop }: { onOpenHood: (id: HoodId
   const hoodStats = (h: Hood) => {
     const all = stopsIn(h.id);
     const built = all.filter((x) => isBuilt(x.id));
-    const stars = built.reduce((n, x) => n + starsFor(x.id, LESSONS.find((l) => l.id === x.id)?.quiz.length ?? 0), 0);
+    const stars = built.reduce((n, x) => n + starsFor(x.id, LESSONS.find((l) => l.id === x.id)?.rounds[0].length ?? 0), 0);
     return { all, built, stars, possible: built.length * 3, cleared: built.filter((x) => isDone(x.id)).length };
   };
 

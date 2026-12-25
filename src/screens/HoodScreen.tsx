@@ -24,7 +24,7 @@ export function HoodScreen({ hood, onOpenStop, onBack }: { hood: HoodId; onOpenS
   const h = HOODS.find((x) => x.id === hood)!;
   const stops = stopsIn(hood);
   const nextId = nextSuggested((id) => isDone(id) || !isUnlocked(id))?.id;
-  const stars = stops.reduce((n, x) => n + starsFor(x.id, LESSONS.find((l) => l.id === x.id)?.quiz.length ?? 0), 0);
+  const stars = stops.reduce((n, x) => n + starsFor(x.id, LESSONS.find((l) => l.id === x.id)?.rounds[0].length ?? 0), 0);
   const possible = stops.filter((x) => isBuilt(x.id)).length * 3;
 
   const badgeX = (i: number) => (i % 2 === 0 ? w - BADGE / 2 - 6 : BADGE / 2 + 6);
@@ -109,7 +109,7 @@ export function HoodScreen({ hood, onOpenStop, onBack }: { hood: HoodId; onOpenS
                   );
                 }
 
-                const count = starsFor(lesson.id, lesson.quiz.length);
+                const count = starsFor(lesson.id, lesson.rounds[0].length);
                 const body = (pressed: boolean) => (
                   <InkCard
                     drop={pressed ? 2 : 6}

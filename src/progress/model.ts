@@ -1,5 +1,18 @@
 // Pure progress model: no React, no storage.
-export type StopProgress = { watched?: boolean; cleared?: boolean; best?: number; legacyStars?: number };
+/** One finished quiz round, kept so a player's tries survive a lockout. */
+export type QuizAttempt = { at: string; round: number; score: number; total: number };
+export type StopProgress = {
+  watched?: boolean;
+  cleared?: boolean;
+  best?: number;
+  legacyStars?: number;
+  /** failed quiz rounds in a row since the last perfect round or the last full watch of the scene */
+  fails?: number;
+  /** index of the quiz round to serve next */
+  nextRound?: number;
+  /** most recent quiz rounds, oldest first */
+  log?: QuizAttempt[];
+};
 export type ProgressV2 = { version: 2; xp: number; stops: Record<string, StopProgress> };
 
 export const KEY_V1 = 'algoville.progress.v1';
@@ -8,6 +21,9 @@ export const KEY_V2 = 'algoville.progress.v2';
 export const XP_WATCHED = 20;
 export const XP_CLEARED = 30;
 export const XP_PER_CORRECT = 10;
+/** failed quiz rounds in a row before the player is sent back to the scene */
+export const MAX_FAILS = 3;
+export const LOG_LIMIT = 12;
 
 export const emptyProgress = (): ProgressV2 => ({ version: 2, xp: 0, stops: {} });
 
@@ -36,6 +52,13 @@ export function parseV2(raw: string | null): ProgressV2 | null {
       if (typeof v.cleared === 'boolean') sp.cleared = v.cleared;
       if (isNum(v.best)) sp.best = v.best;
       if (isNum(v.legacyStars)) sp.legacyStars = v.legacyStars;
+      if (isNum(v.fails)) sp.fails = v.fails;
+      if (isNum(v.nextRound)) sp.nextRound = v.nextRound;
+      if (Array.isArray(v.log)) {
+        sp.log = v.log.filter(
+          (a): a is QuizAttempt => isObj(a) && typeof a.at === 'string' && isNum(a.round) && isNum(a.score) && isNum(a.total),
+        );
+      }
       stops[id] = sp;
     }
   }
@@ -83,8 +106,9 @@ function update(p: ProgressV2, id: string, sp: StopProgress, gain: number): Resu
 
 export function markWatched(p: ProgressV2, id: string): Result {
   const sp = p.stops[id] ?? {};
-  if (sp.watched) return { progress: p, gain: 0 };
-  return update(p, id, { ...sp, watched: true }, XP_WATCHED);
+  if (sp.watched && !sp.fails) return { progress: p, gain: 0 };
+  // watching the scene to the end also lifts a quiz lockout
+  return update(p, id, { ...sp, watched: true, fails: 0 }, sp.watched ? 0 : XP_WATCHED);
 }
 
 export function markCleared(p: ProgressV2, id: string): Result {
@@ -93,10 +117,19 @@ export function markCleared(p: ProgressV2, id: string): Result {
   return update(p, id, { ...sp, cleared: true }, XP_CLEARED);
 }
 
-export function recordQuiz(p: ProgressV2, id: string, correct: number): Result {
+export type RoundInfo = { round: number; total: number; roundCount: number; at: string };
+
+export function recordQuiz(p: ProgressV2, id: string, correct: number, r?: RoundInfo): Result {
   const sp = p.stops[id] ?? {};
   const gain = Math.max(0, correct - (sp.best ?? 0)) * XP_PER_CORRECT;
-  return update(p, id, { ...sp, best: Math.max(correct, sp.best ?? 0) }, gain);
+  const next: StopProgress = { ...sp, best: Math.max(correct, sp.best ?? 0) };
+  if (r) {
+    // any wrong answer fails the round; a perfect round clears the streak
+    next.fails = correct === r.total ? 0 : (sp.fails ?? 0) + 1;
+    next.nextRound = (r.round + 1) % r.roundCount;
+    next.log = [...(sp.log ?? []), { at: r.at, round: r.round, score: correct, total: r.total }].slice(-LOG_LIMIT);
+  }
+  return update(p, id, next, gain);
 }
 
 export function starsFor(sp: StopProgress | undefined, quizTotal: number): number {

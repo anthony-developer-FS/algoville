@@ -10,7 +10,7 @@ import { Reveal } from '../components/Reveal';
 import { SpeedPanel } from '../components/SpeedPanel';
 import { Lesson } from '../lessons';
 import { PRIMERS } from '../primers';
-import { useProgress } from '../progress';
+import { MAX_FAILS, useProgress } from '../progress';
 import { C, NATIVE_DRIVER, S } from '../theme';
 import { Quiz } from './Quiz';
 
@@ -40,8 +40,11 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
 
   useEffect(() => {
     if (p.atEnd) {
+      const wasLocked = (progress.stops[lesson.id]?.fails ?? 0) >= MAX_FAILS;
       const gain = markWatched(lesson.id);
-      if (gain) setToast(`+${gain} XP for finishing the scene`);
+      const unlocked = wasLocked ? 'Fresh questions unlocked!' : '';
+      if (gain) setToast(`+${gain} XP for finishing the scene. ${unlocked}`.trim());
+      else if (unlocked) setToast(`${unlocked} Take the challenge again.`);
     }
   }, [p.atEnd]);
   useEffect(() => {
@@ -105,7 +108,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
           </Reveal>
 
           {mode === 'quiz' ? (
-            <Quiz lesson={lesson} onBack={onBack} onReplay={() => setMode('learn')} />
+            <Quiz lesson={lesson} onBack={onBack} onReplay={watchAgain} />
           ) : mode === 'play' && Game ? (
             <>
               <Game key={play.key} firstTime={play.firstTime} onCleared={onCleared} onWatchAgain={watchAgain} />
@@ -119,7 +122,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                           {lesson.place}
                         </T>
                         <View style={{ flexDirection: 'row' }}>
-                          <Stars count={starsFor(lesson.id, lesson.quiz.length)} />
+                          <Stars count={starsFor(lesson.id, lesson.rounds[0].length)} />
                         </View>
                       </View>
                       <InkButton onPress={startQuiz} bg={C.tomato} label="Take the check" innerStyle={{ minHeight: 56 }}>
@@ -265,7 +268,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                     </InkButton>
                   ) : (
                     <T v="small" style={{ textAlign: 'center', marginTop: 10 }}>
-                      After you clear it: a {lesson.quiz.length}-question check for the third star.
+                      After you clear it: a {lesson.rounds[0].length}-question check for the third star.
                     </T>
                   )}
                 </Reveal>
