@@ -19,6 +19,7 @@ import { GuessNumberGame, PeekCounterGame, SortedOrNotGame } from './games/locke
 import { ServingOrderGame, TopOfPileGame } from './games/stack/PracticeGames';
 import { FrontOfLineGame, StackOrQueueGame } from './games/queue/PracticeGames';
 import { FollowHooksGame, HookFixerGame } from './games/linked/PracticeGames';
+import { TrainGame } from './games/train/TrainGame';
 import { OnePassGame, SwapCounterGame } from './games/bubble/PracticeGames';
 import { FewestRoadsGame, RippleOrderGame } from './games/graph/PracticeGames';
 
@@ -282,6 +283,68 @@ export const LESSONS: Lesson[] = [
     stageH: 270,
     build: buildLinkedListSteps,
     Scene: LinkedListScene,
+    Game: TrainGame,
+    playBlurb: 'Be the conductor: walk the hooks from the engine, then hook cars in and out without losing any. Three jobs with no mistakes clears it.',
+    pages: {
+      title: 'Linked lists in four pages',
+      list: [
+        {
+          title: '1. Cars and hooks',
+          body: [
+            'Each car is a node. It holds its cargo (the value) and one hook (the next pointer) to the car behind it. That is all a car knows.',
+            'The engine is the head: the one car you always keep hold of. The last car hooks to nothing, which code calls null.',
+          ],
+          table: [
+            ['Car', 'Holds', 'Hooks to'],
+            ['🚂 Engine (head)', '', '🍎 Apples'],
+            ['🍎 Apples', 'apples', '✉️ Mail'],
+            ['✉️ Mail', 'mail', '🧸 Toys'],
+            ['🧸 Toys', 'toys', 'nothing (null)'],
+          ],
+          takeaway: 'Unlike an array, the cars are not side by side in memory. Only the hooks keep them in order.',
+        },
+        {
+          title: '2. Walking the train',
+          body: [
+            'There is no way to jump to the third car. The conductor starts at the head and follows one hook at a time, until the hook is null.',
+          ],
+          code: [
+            'car = head // start at the engine',
+            'while (car != null) { // until the end',
+            '  visit(car) // look at its cargo',
+            '  car = car.next // follow the hook',
+            '}',
+          ],
+          takeaway: 'Reaching car number k takes k hooks. Finding a car is O(n).',
+        },
+        {
+          title: '3. Hooking a car in',
+          body: [
+            'To add Corn after Apples, the order matters. First Corn hooks to the car behind Apples. Only then does Apples let go and hook to Corn.',
+            'Do it the other way round and the moment Apples lets go, nothing is holding the rest of the train. It rolls away and is lost.',
+          ],
+          code: [
+            'corn.next = apples.next // 1. hook on first',
+            'apples.next = corn // 2. then unhook',
+          ],
+          takeaway: 'Hook on first, then unhook. Two hooks change, and no other car moves: O(1) once you are there.',
+        },
+        {
+          title: '4. Taking a car out, and the trade-off',
+          body: [
+            'To take Mail out, stop at the car in front of it. That car skips over Mail and hooks straight to the car behind. Mail rolls off.',
+            'You stop one car early because hooks only point backward: once you are standing at Mail, nothing tells you which car is in front.',
+          ],
+          table: [
+            ['Job', 'Array', 'Linked list'],
+            ['Jump to car k', 'O(1)', 'O(n): walk k hooks'],
+            ['Add or remove at the front', 'O(n): shift all', 'O(1)'],
+            ['Add after a car you are at', 'O(n): shift the rest', 'O(1): two hooks'],
+          ],
+          takeaway: 'Ready? The train game and two practice games below put it to work.',
+        },
+      ],
+    },
     explain: [
       'A linked list is a chain of nodes. Each node holds a value and a pointer to the next node. The first node is the head.',
       'Adding or removing a car just means changing hooks, so nothing else has to shift. The catch: to reach a car, you have to walk from the head.',
