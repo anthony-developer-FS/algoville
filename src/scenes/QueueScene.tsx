@@ -41,7 +41,7 @@ export function buildQueueSteps(): Step<S>[] {
   return steps;
 }
 
-function Person({ color, name, hot }: { color: string; name: string; hot: boolean }) {
+export function Person({ color, name, hot }: { color: string; name: string; hot: boolean }) {
   return (
     <View style={{ alignItems: 'center', width: 54 }}>
       <View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: '#F7D2B0', borderWidth: 3, borderColor: C.ink, zIndex: 2, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 }}>
