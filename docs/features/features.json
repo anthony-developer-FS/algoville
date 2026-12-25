@@ -2024,6 +2024,11 @@
           "date": "2026-12-02",
           "status": "built",
           "note": "Sprint 1, PR #3"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2 tech debt: useTapToPlace gets reset() so a picked-up item never carries into a new round; unused ChoiceBar disabled prop removed"
         }
       ]
     },
@@ -2283,6 +2288,11 @@
           "date": "2026-12-02",
           "status": "built",
           "note": "Sprint 1, PR #3"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2 tech debt: the first save read retries before falling back to memory-only play, and no XP is promised before the save has loaded. Release note: \"cleared\" starts empty for the 5 stops that gain games (docs/releases/next-release-notes.md)"
         }
       ],
       "flows": [
@@ -2535,6 +2545,11 @@
           "date": "2026-12-02",
           "status": "built",
           "note": "Sprint 1, PR #3"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2 tech debt: white text on pool and small white text on tomato replaced with readable ink (WCAG AA), via one textOn(bg) helper"
         }
       ]
     },
@@ -2585,6 +2600,11 @@
           "date": "2026-12-02",
           "status": "built",
           "note": "Sprint 1, PR #3"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2 tech debt: VoiceOver now announces the cleared card on iOS"
         }
       ]
     },
@@ -2696,6 +2716,11 @@
           "date": "2026-12-02",
           "status": "built",
           "note": "Sprint 1, PR #3"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2 tech debt: React Native Testing Library added, with tests for useGame (double tap, practice never clears, hints only in practice), tap-to-place reset, the lesson clear path (XP once) and the save loading guard"
         }
       ]
     },

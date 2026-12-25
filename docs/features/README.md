@@ -88,7 +88,7 @@ Each sprint PR should include the `features.json` changes for the features it to
 
 ## How to make a release report
 
-A release is a merge from `develop` into `main` (which also publishes the web version). In that release PR:
+A release is a merge from `develop` into `main` (which also publishes the web version). First read [`../releases/next-release-notes.md`](../releases/next-release-notes.md) and carry each note into the release's `summary` or `highlights`, then clear that file. Then, in that release PR:
 
 1. For every feature that is `built` and included in the release, append `{ "date": "<release date>", "status": "shipped", "note": "Release <version>" }`. Do the same for any `parts`.
 2. Add the release to `releases` in `features.json`:

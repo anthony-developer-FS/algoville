@@ -254,7 +254,7 @@ _Shared rules and parts that every mini-game is built on._
   <sub>Last change 2026-12-02: Sprint 1, PR #3. Shows a tip, never the answer · Source: Full-town design §6.2</sub>
 - [x] **GAME-04 · Interaction kit** — 🔷 **Built** · Target: Sprint 1
   Reusable parts every game builds on: big tap targets with idle, selected, hinted and disabled states, a choice bar of large buttons, and tap-to-place (tap an item, then tap a slot).
-  <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Sprint 1 plan Task 5</sub>
+  <sub>Last change 2026-12-25: Sprint 2 tech debt: useTapToPlace gets reset() so a picked-up item never carries into a new round; unused ChoiceBar disabled prop removed · Source: Sprint 1 plan Task 5</sub>
 - [x] **GAME-05 · Drag and drop** — 🔷 **Built** · Target: Sprint 2
   Real dragging for games like the Racetrack and Card Table, using the gesture library Expo recommends. Must work on web, and always has the tap-to-place alternative.
   <sub>Last change 2026-12-25: Sprint 2, Racetrack. Built on React Native's PanResponder (no new native library, works in Expo Go and on web), always paired with tap-to-place · Source: Full-town design §9; Sprint 1 plan builder's calls</sub>
@@ -297,7 +297,7 @@ _Stars, XP, levels and the save file on the player's device._
   <sub>Last change 2026-11-30: Release 0.1 · Source: src/progress.tsx</sub>
 - [x] **PROG-04 · Save format v2 and migration** — 🔷 **Built** · Target: Sprint 1
   A new save format that also records cleared games. Old saves carry over watched status, best scores and XP, and keep their old star count so no player ever sees fewer stars. Corrupt saves never crash the app or delete the old save.
-  <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §6.3; Sprint 1 plan Task 2</sub>
+  <sub>Last change 2026-12-25: Sprint 2 tech debt: the first save read retries before falling back to memory-only play, and no XP is promised before the save has loaded. Release note: "cleared" starts empty for the 5 stops that gain games (docs/releases/next-release-notes.md) · Source: Full-town design §6.3; Sprint 1 plan Task 2</sub>
 - [x] **PROG-05 · Stars for watch, clear and quiz** — 🔷 **Built** · Target: Sprint 1
   New stars: one for watching the scene (+20 XP), one for clearing the game with no mistakes (+30 XP), one for a perfect quiz (+10 XP per new correct answer).
   <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §6.3</sub>
@@ -340,13 +340,13 @@ _Making every stop playable by everyone._
   <sub>Last change 2026-12-25: Sprint 2: first drag game (Racetrack) also plays by tapping the job, then the runner, and by keyboard on web · Source: Full-town design §3</sub>
 - [x] **A11Y-03 · Color is never the only signal** — 🔷 **Built** · Target: Sprint 1
   Game states also differ by icon, outline or label, so color-blind players can play every game.
-  <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §3</sub>
+  <sub>Last change 2026-12-25: Sprint 2 tech debt: white text on pool and small white text on tomato replaced with readable ink (WCAG AA), via one textOn(bg) helper · Source: Full-town design §3</sub>
 - [x] **A11Y-04 · Large tap targets** — 🔷 **Built** · Target: Sprint 1
   Every tap target is at least 44 by 44 points.
   <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §3</sub>
 - [x] **A11Y-05 · Spoken instructions and results** — 🔷 **Built** · Target: Sprint 1
   Every game announces the current instruction and the result of each move through an accessibility live region.
-  <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §3</sub>
+  <sub>Last change 2026-12-25: Sprint 2 tech debt: VoiceOver now announces the cleared card on iOS · Source: Full-town design §3</sub>
 - [ ] **A11Y-06 · Full screen-reader play** — ⚪ **Planned** · Target: Polish sprint (5A or 6B)
   Every game fully playable with a screen reader.
   <sub>Last change 2026-12-01: Full-town design approved · Source: Full-town design §3</sub>
@@ -366,7 +366,7 @@ _Where Algoville runs, how it is built, tested and released._
   <sub>Last change 2026-12-01: On develop, not yet released to main · Source: Full-town design §10; DEVELOPING.md</sub>
 - [x] **SHIP-04 · Unit tests for game rules and saves** — 🔷 **Built** · Target: Sprint 1
   Jest tests for every pure rule: round generation, move checking, the session machine, progress, migration, catalog, access and Big O math. Run locally before every PR.
-  <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Sprint 1 plan Task 1</sub>
+  <sub>Last change 2026-12-25: Sprint 2 tech debt: React Native Testing Library added, with tests for useGame (double tap, practice never clears, hints only in practice), tap-to-place reset, the lesson clear path (XP once) and the save loading guard · Source: Sprint 1 plan Task 1</sub>
 - [x] **SHIP-05 · Native compile check every sprint** — 🔷 **Built** · Target: Every sprint from Sprint 1
   Each sprint confirms the Android and iOS bundles still compile, so native never falls behind the web.
   <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §10</sub>
