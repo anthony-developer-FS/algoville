@@ -2,7 +2,7 @@ import React from 'react';
 import Svg, { Path, Polygon, Rect } from 'react-native-svg';
 import { C } from '../theme';
 
-export type IconName = 'play' | 'pause' | 'next' | 'prev' | 'restart' | 'back' | 'star' | 'starEmpty' | 'check' | 'cross';
+export type IconName = 'play' | 'pause' | 'next' | 'prev' | 'restart' | 'back' | 'star' | 'starEmpty' | 'check' | 'cross' | 'code';
 
 export function Icon({ name, size = 22, color = C.ink }: { name: IconName; size?: number; color?: string }) {
   const sw = 2.6;
@@ -44,6 +44,9 @@ export function Icon({ name, size = 22, color = C.ink }: { name: IconName; size?
         />
       )}
       {name === 'check' && <Path d="M4 13 L10 18 L20 6" stroke={C.ink} strokeWidth={3.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+      {name === 'code' && (
+        <Path d="M8 6 L2.5 12 L8 18 M16 6 L21.5 12 L16 18 M13.5 4 L10.5 20" stroke={color} strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      )}
       {name === 'cross' && <Path d="M6 6 L18 18 M18 6 L6 18" stroke={C.ink} strokeWidth={3.5} strokeLinecap="round" />}
     </Svg>
   );

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, ScrollView, StyleSheet, View } from 'react-native';
 import { Bit } from '../components/Bit';
+import { CodeSample } from '../components/CodeSample';
 import { Icon } from '../components/Icon';
 import { Chip, InkButton, InkCard, T } from '../components/Ink';
 import { Controls, PaceProvider, ReadingFuse, usePlayer } from '../components/Player';
@@ -169,6 +170,10 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                     </T>
                   </View>
                 </InkCard>
+              </Reveal>
+
+              <Reveal delay={490}>
+                <CodeSample lessonId={lesson.id} accent={lesson.accent} />
               </Reveal>
 
               <Reveal delay={540}>

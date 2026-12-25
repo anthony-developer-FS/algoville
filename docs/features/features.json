@@ -427,6 +427,35 @@
       ]
     },
     {
+      "id": "LESSON-06",
+      "area": "LESSON",
+      "name": "Show the code panel",
+      "description": "A \"Show the code\" button on every stop opens a short, runnable program that replays that stop's scene (same plates, customers or lockers) and what it prints. Java opens first, with Python and JavaScript tabs, and the app remembers the last language picked.",
+      "target": "Sprint 1",
+      "spec": "src/components/CodeSample.tsx, src/samples.ts",
+      "note": "Requested by John in the project chat (2026-12-25), who chose Java as the default. Run `npm run samples` to check every program still prints what the panel shows.",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Requested by John; PR open against develop"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Reading the code for a stop",
+          "steps": [
+            "Watch the scene",
+            "Tap Show the code",
+            "Read the Java version",
+            "Switch to Python or JavaScript",
+            "Compare with what it prints"
+          ]
+        }
+      ]
+    },
+    {
       "id": "STOP-00",
       "area": "STOP",
       "name": "Big O Racetrack",
