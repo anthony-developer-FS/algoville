@@ -186,6 +186,39 @@ export const PRIMERS: Record<string, Primer> = {
     ],
   },
 
+  'hash-hotel': {
+    what: [
+      'A hash table stores items in numbered slots. A hash function turns each key, like a name, into a slot number, so adding or finding an item goes straight to one slot instead of searching.',
+      'When two keys land in the same slot, that slot keeps a short list of both (chaining). With a good hash function and enough slots, every list stays short: O(1) on average.',
+    ],
+    words: [
+      ['hash function', 'The machine: turns a key into a number. Same key, same number, every time.'],
+      ['bucket / slot', 'One room: a numbered place in the table, from 0.'],
+      ['mod (%)', 'Divide and keep the remainder. hash % slots always lands on a real slot.'],
+      ['collision', 'Two different keys that land in the same slot.'],
+      ['chaining', 'Each slot keeps a list, so colliding keys share the slot.'],
+      ['load factor', 'Items ÷ slots: how long the lists are on average. Too high, and the table grows and rehashes.'],
+    ],
+    use: [
+      'You look things up by a key again and again: a username, a word, a product code, "have I seen this before?".',
+      'You don\'t care about order, only about "is it there?" and "what goes with it?", fast.',
+    ],
+    skip: 'You need the items in order, smallest to biggest or A to Z. A hash table scatters them on purpose. Keep a sorted list or a binary search tree (Library) instead.',
+    code: [
+      'Map<String, Integer> rooms = new HashMap<>();',
+      'rooms.put("Ada", 1);                  // add: O(1) on average',
+      'rooms.put("Flo", 3);',
+      'rooms.containsKey("Flo");              // true, one look',
+      'rooms.containsKey("Gil");              // false, still one look',
+    ],
+    codeNote: 'Every language ships one: HashMap and HashSet in Java, dict and set in Python, Map, Set and plain objects in JavaScript. Their hash functions are far better at spreading keys than adding up letters, and they grow the table for you.',
+    traps: [
+      'Searching other slots. If the key isn\'t in its own slot, it isn\'t in the table. That one look is the whole point.',
+      'Using the quotient instead of the remainder. 33 ÷ 5 = 6 remainder 3: the slot is 3, not 6.',
+      'Expecting order. Looping over a hash table gives the keys in whatever order the slots hold them, not the order you added them or A to Z.',
+    ],
+  },
+
   stack: {
     what: [
       'A stack is a collection where you can only add or remove things at one end, called the top.',

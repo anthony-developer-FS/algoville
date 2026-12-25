@@ -37,6 +37,9 @@ import { SeatSpotterGame, TicketMachineGame } from './games/theater/PracticeGame
 import { buildLinearSearchSteps, LinearSearchScene } from './scenes/LinearSearchScene';
 import { MAIL_ACCENT, MAIL_STAGE, MailGame } from './games/mail/MailGame';
 import { CheckCounterGame, StopOrGoGame } from './games/mail/PracticeGames';
+import { buildHashSteps, HashScene } from './scenes/HashScene';
+import { HOTEL_ACCENT, HOTEL_STAGE, HotelGame } from './games/hotel/HotelGame';
+import { BunkBedsGame, RoomMachineGame } from './games/hotel/PracticeGames';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -643,6 +646,116 @@ export const LESSONS: Lesson[] = [
         { q: 'A search of 500 boxes takes at most 500 checks. What about 1,000 boxes?', options: ['501', '1,000', '1,000,000'], answer: 1, why: 'One check per box: double the boxes, double the worst case. O(n).' },
         { q: 'The boxes are sorted by name. Which search is usually faster?', options: ['Linear search', 'Binary search: peek in the middle, drop half', 'They are always the same'], answer: 1, why: 'Sorted data lets binary search (Locker Hall) throw away half each time: O(log n).' },
         { q: 'Linear search returns -1. What does that mean?', options: ['The item was in box -1', 'The item is not in the list', 'The list is empty, always'], answer: 1, why: '-1 is not a real position, so code uses it to say "checked everything, not here".' },
+      ],
+    ],
+  },
+  {
+    id: 'hash-hotel',
+    place: 'Hash Hotel',
+    icon: '🏨',
+    topic: 'Hash table',
+    hook: 'A machine turns your name into your room number. No searching the halls.',
+    accent: HOTEL_ACCENT,
+    stage: HOTEL_STAGE,
+    stageH: 350,
+    build: buildHashSteps,
+    Scene: HashScene,
+    Game: HotelGame,
+    playBlurb: 'Work the front desk: run the machine to check guests in, put collisions on the bunk bed, then answer "is X staying here?" by opening one room. One clean round clears it.',
+    pages: {
+      title: 'Hash tables in four pages',
+      list: [
+        {
+          title: '1. A machine for rooms',
+          body: [
+            'On Mail Street, finding a letter meant opening box after box. A hash table skips the search. A little machine, the hash function, turns each name into a slot number, so you go straight there.',
+            'Hash Hotel\'s machine works in two steps. First, letters to a number: A = 1, B = 2 … Z = 26, all added up. Second, that number mod the rooms: divide by how many rooms there are and keep the remainder.',
+          ],
+          table: [
+            ['Guest', 'Letters', 'Sum', 'mod 5', 'Room'],
+            ['Ada', '1 + 4 + 1', '6', '6 ÷ 5 = 1 r 1', '1'],
+            ['Bo', '2 + 15', '17', '17 ÷ 5 = 3 r 2', '2'],
+            ['Kit', '11 + 9 + 20', '40', '40 ÷ 5 = 8 r 0', '0'],
+          ],
+          takeaway: 'Same name in, same room out, every time. The remainder always fits: 0 up to rooms − 1.',
+        },
+        {
+          title: '2. Collisions and bunk beds',
+          body: [
+            'Different names can land on the same room. Cy adds up to 28 and Flo to 33, and with 5 rooms both leave a remainder of 3. That is a collision, and every hash table has them.',
+            'Hash Hotel handles it with bunk beds: each room keeps a little list, and the new guest joins the list in their own room. This is called chaining. Moving Flo to some empty room would break the machine\'s promise, and nobody could find Flo again.',
+          ],
+          table: [
+            ['Room', '0', '1', '2', '3', '4'],
+            ['Guests', 'Kit', 'Ada', 'Bo', 'Cy → Flo', ''],
+          ],
+          takeaway: 'A collision is not an error. The guest shares the right room; they never wander.',
+        },
+        {
+          title: '3. One look',
+          body: [
+            'To find a guest, run the machine and open that one room. Check its short list and you are done. Is Gil staying here? 28 mod 5 = 3, room 3 has Cy and Flo, so no. One room proves it.',
+            'That is why hash tables are fast: about one step, O(1) on average, however many guests there are. The catch: if the machine is bad, or the rooms get crowded, the lists grow long. Real tables add rooms and re-run the machine for everyone (rehashing) to keep lists short.',
+          ],
+          table: [
+            ['Question', 'Rooms opened', 'Answer'],
+            ['Is Flo here?', 'room 3', 'yes, top bunk'],
+            ['Is Gil here?', 'room 3', 'no'],
+            ['Is Bo here?', 'room 2', 'yes'],
+          ],
+          takeaway: 'Never search other rooms. If the guest is not in their room, they are not in the hotel.',
+        },
+        {
+          title: '4. A hash table in code',
+          body: ['An array of lists, one per room. The hash function picks the list; adding and finding only touch that one list.'],
+          code: [
+            'rooms = array of 5 empty lists',
+            'room(name) = sum of letters mod 5 // the machine',
+            'add(name): rooms[room(name)].append(name) // collisions chain',
+            'has(name): return name in rooms[room(name)] // one room',
+          ],
+          takeaway: 'Ready? The hotel game and two practice games below put it to work.',
+        },
+      ],
+    },
+    explain: [
+      'A hash table stores items in an array of slots. A hash function turns each key, like a name, into a slot number, so adding or finding an item goes straight to one slot.',
+      'When two keys land on the same slot (a collision), the slot keeps a short list of both: chaining. With a good hash function and enough slots, the lists stay short, so add, find and remove take O(1) on average.',
+    ],
+    mapping: [
+      ['The hotel', 'Hash table'],
+      ['Room numbers', 'Slots (buckets), from 0'],
+      ['Front-desk machine', 'Hash function'],
+      ['Letters added up, mod the rooms', 'hash(key) % number of slots'],
+      ['Bunk beds in one room', 'Chaining: a list per slot'],
+      ['"Is X staying here?"', 'Lookup: contains(key)'],
+    ],
+    costs: [
+      ['check in a guest (average)', 'O(1)'],
+      ['find a guest (average)', 'O(1)'],
+      ['everyone in one room (worst)', 'O(n)'],
+      ['add rooms and rehash everyone', 'O(n), but rare'],
+    ],
+    practice: [
+      { id: 'room-machine', name: 'Room Machine', icon: '🧮', blurb: 'Run the front-desk machine by hand: add up the letters, mod the rooms, and spot who will collide.', Game: RoomMachineGame },
+      { id: 'bunk-beds', name: 'Bunk Beds', icon: '🛏️', blurb: 'Collisions and lookups: where does the second guest sleep, and how many rooms do you open?', Game: BunkBedsGame },
+    ],
+    seenIn: 'Your phone\'s contacts finding a name instantly, a dictionary in Python, a Map in JavaScript, a HashMap in Java, a browser remembering which links you visited, and every login system checking a username.',
+    rounds: [
+      [
+        { q: 'What does the front-desk machine do?', options: ['Turns a name into a room number', 'Sorts the guests by name', 'Opens every room until it finds you'], answer: 0, why: 'That is the hash function: name in, room number out. No searching.' },
+        { q: 'A name adds up to 17 and the hotel has 5 rooms. Which room?', options: ['Room 3', 'Room 2', 'Room 17'], answer: 1, why: '17 ÷ 5 = 3 remainder 2. The remainder is the room. 3 is only how many times 5 goes in.' },
+        { q: 'Two guests get the same room number. What is that called?', options: ['A collision', 'A crash', 'A sort'], answer: 0, why: 'Different keys, same slot: a collision. Every hash table has them.' },
+      ],
+      [
+        { q: 'Flo\'s room already has Cy in it. Where does Flo go?', options: ['The next empty room', 'Flo\'s own room, on the bunk bed', 'Flo is turned away'], answer: 1, why: 'The machine always says the same room. Flo joins that room\'s list (chaining), or nobody could find Flo in one look.' },
+        { q: 'Gil\'s room is room 3, and room 3 has no Gil. Is Gil staying here?', options: ['No', 'Maybe: check the other rooms', 'Yes, in another room'], answer: 0, why: 'If Gil were here, the machine says Gil would be in room 3. One room proves it.' },
+        { q: 'With short lists in every room, how long does a lookup take?', options: ['O(n): every room', 'O(1) on average', 'O(log n)'], answer: 1, why: 'Run the machine, open one room, read a couple of names: about the same work for 10 guests or 10 million.' },
+      ],
+      [
+        { q: 'A bad machine sends every guest to room 0. What happens to lookups?', options: ['Still O(1)', 'They become O(n): one long list', 'They stop working'], answer: 1, why: 'Room 0\'s list holds everyone, so finding a guest means reading down it, like Mail Street.' },
+        { q: '40 guests in 8 rooms, spread evenly. How long is each room\'s list?', options: ['5', '8', '40'], answer: 0, why: '40 ÷ 8 = 5. Guests ÷ rooms is the load factor; keep it small and lookups stay quick.' },
+        { q: 'The rooms are getting crowded. What do real hash tables do?', options: ['Add more rooms and re-run the machine for everyone', 'Stop letting guests in', 'Sort every room'], answer: 0, why: 'That is rehashing. It costs O(n) once in a while, but it keeps every list short.' },
       ],
     ],
   },

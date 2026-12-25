@@ -11,7 +11,7 @@ function rowsOf(items: string[], width = items.length): string[][] {
   return rows;
 }
 
-/** Pieces on a practice board: a pile (top first), a line (front first), a chain of cars (head first), numbered slots or a grid of rows and seats. */
+/** Pieces on a practice board: a pile (top first), a line (front first), a chain of cars (head first), numbered slots, a grid of rows and seats or hotel rooms with bunks. */
 export function TileStrip({ tiles }: { tiles: Tiles }) {
   const { items, dir, ends } = tiles;
   const said =
@@ -21,6 +21,8 @@ export function TileStrip({ tiles }: { tiles: Tiles }) {
         ? `A chain: ${items.join(' hooked to ')}`
         : dir === 'slots'
           ? `Slots: ${items.map((x, i) => `${i}, ${x || 'empty'}`).join('; ')}`
+        : dir === 'rooms'
+          ? `Rooms: ${items.map((x, i) => `room ${i}, ${x ? x.split(',').join(' then ') : 'empty'}`).join('; ')}`
         : dir === 'grid'
           ? `A grid of ${rowsOf(items, tiles.width).length} rows. ${rowsOf(items, tiles.width).map((r, k) => `Row ${k}: ${r.map((x, i) => `seat ${i}, ${x || 'empty'}`).join('; ')}`).join('. ')}`
         : `A line${ends ? `, ${ends[0]} first` : ''}: ${items.join(', ')}`;
@@ -41,7 +43,26 @@ export function TileStrip({ tiles }: { tiles: Tiles }) {
 
   return (
     <View accessible accessibilityLabel={said} style={{ alignItems: 'center', gap: 4 }}>
-      {dir === 'grid' ? (
+      {dir === 'rooms' ? (
+        <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: 4 }}>
+          {items.map((x, k) => (
+            <View key={k} style={{ alignItems: 'center', gap: 2 }}>
+              <View style={{ width: 40, minHeight: 46, paddingVertical: 3, backgroundColor: x ? '#F6E7C8' : C.dim, borderWidth: 2, borderColor: C.ink, borderTopLeftRadius: 16, borderTopRightRadius: 16, borderRadius: 4, alignItems: 'center', justifyContent: 'flex-end', gap: 2 }}>
+                {(x ? x.split(',') : []).reverse().map((g, i) => (
+                  <View key={i} style={{ width: 28, height: 22, borderRadius: 11, backgroundColor: C.paper, borderWidth: 2, borderColor: C.ink, alignItems: 'center', justifyContent: 'center' }}>
+                    <T v="bodyBold" style={{ fontSize: 14, lineHeight: 18 }}>
+                      {g}
+                    </T>
+                  </View>
+                ))}
+              </View>
+              <T v="small" color={C.shade} style={{ fontFamily: F.mono }}>
+                {k}
+              </T>
+            </View>
+          ))}
+        </View>
+      ) : dir === 'grid' ? (
         <View style={{ gap: 3 }}>
           {rowsOf(items, tiles.width).map((r, k) => (
             <View key={k} style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
