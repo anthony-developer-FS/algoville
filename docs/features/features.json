@@ -1239,7 +1239,7 @@
       "kind": "DS",
       "hood": "3. Station Square",
       "free": false,
-      "description": "The last plate on the pile is the first served. Play (coming): a ticket shows the order customers want flavors; plates arrive one at a time and the player chooses stack it or serve top. Mistake: reaching under the top, or serving a flavor nobody ordered yet.",
+      "description": "The last plate on the pile is the first served. Play: plates come out of the kitchen in a fixed order and a ticket shows the order customers want them; each turn the player chooses stack it (push) or serve top (pop), or taps a plate in the pile. Mistake: reaching under the top, serving a flavor that isn't next on the ticket, or burying the plate the next customer wants. Also a four-page walkthrough and two practice games: Serving Order and Top of the Pile.",
       "target": "Scene: Release 0.1 · Game: Sprint 2",
       "spec": "Full-town design §8",
       "parts": [
@@ -1253,7 +1253,11 @@
         },
         {
           "name": "Game",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
         },
         {
           "name": "Practice games",
@@ -1265,6 +1269,40 @@
           "date": "2026-11-30",
           "status": "shipped",
           "note": "Release 0.1: scene and quiz"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 2: Pancake Diner game and walkthrough pages on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2: Game and four walkthrough pages. Marked built in its own PR, per the project rule"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Pancake Diner today",
+          "steps": [
+            "Watch the cook push plates",
+            "A customer pops the top plate",
+            "Last in, first out",
+            "Read the four pages",
+            "Challenge"
+          ]
+        },
+        {
+          "kind": "user",
+          "title": "Pancake Diner play round",
+          "steps": [
+            "Read the next order on the ticket",
+            "Is the top plate that order?",
+            "Yes: serve top",
+            "No: stack the next plate",
+            "Every customer served: cleared"
+          ]
         }
       ]
     },
