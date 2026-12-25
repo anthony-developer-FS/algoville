@@ -1,77 +1,78 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import React, { createContext, ReactNode, useContext, useEffect, useRef, useState } from 'react';
+import { LESSONS } from './lessons';
+import * as M from './progress/model';
 
-/** One finished quiz attempt, kept so a player's history survives a lockout. */
-export type QuizAttempt = { at: string; round: number; score: number; total: number };
-type LessonProgress = {
-  watched?: boolean;
-  best?: number;
-  /** failed attempts in a row since the last pass or the last full replay of the scene */
-  fails?: number;
-  /** index of the question round to serve next */
-  nextRound?: number;
-  /** most recent attempts, oldest first */
-  log?: QuizAttempt[];
-};
-type Progress = { xp: number; lessons: Record<string, LessonProgress> };
-const KEY = 'algoville.progress.v1';
-const empty: Progress = { xp: 0, lessons: {} };
+export type { ProgressV2, StopProgress } from './progress/model';
 
 type Ctx = {
-  progress: Progress;
+  progress: M.ProgressV2;
   markWatched: (id: string) => number;
+  markCleared: (id: string) => number;
+  /** Records a finished round. `fails` is the failed rounds in a row, which locks the quiz at MAX_FAILS. */
   recordQuiz: (id: string, round: number, correct: number, total: number, roundCount: number) => { gain: number; fails: number };
-  starsFor: (id: string, total: number) => number;
+  starsFor: (id: string, quizTotal: number) => number;
 };
 
 const ProgressCtx = createContext<Ctx | null>(null);
 export const XP_PER_LEVEL = 100;
-/** failed attempts in a row before the player is sent back to the lesson */
-export const MAX_FAILS = 3;
-const LOG_LIMIT = 12;
+export { MAX_FAILS } from './progress/model';
+
+const quizTotals = (): Record<string, number> =>
+  Object.fromEntries(LESSONS.map((l) => [l.id, l.rounds[0].length]));
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
-  const [progress, setProgress] = useState<Progress>(empty);
+  const [progress, setProgress] = useState<M.ProgressV2>(M.emptyProgress());
+  // Latest value, so back-to-back events never read stale state.
+  const ref = useRef(progress);
+  // Nothing is written until the saved progress has loaded. Writing earlier would store a nearly
+  // empty v2, and then the v1 save would never be migrated. Events that fire before then show
+  // right away and are kept in `early`, then replayed on top of the loaded save.
+  const loaded = useRef(false);
+  const early = useRef<M.ProgressEvent[]>([]);
+
+  const persist = (p: M.ProgressV2) => {
+    if (!loaded.current) return;
+    AsyncStorage.setItem(M.KEY_V2, JSON.stringify(p)).catch(() => {});
+  };
+
   useEffect(() => {
-    AsyncStorage.getItem(KEY)
-      .then((raw) => raw && setProgress(JSON.parse(raw)))
+    Promise.all([AsyncStorage.getItem(M.KEY_V2), AsyncStorage.getItem(M.KEY_V1)])
+      .then(([v2, v1]) => {
+        const r = M.loadProgress(v2, v1, quizTotals());
+        const p = M.replayEarly(r.progress, early.current);
+        early.current = [];
+        loaded.current = true;
+        ref.current = p;
+        setProgress(p);
+        if (r.migrated || p !== r.progress) persist(p);
+      })
+      // A failed read leaves `loaded` false: this session plays from memory and never overwrites the save.
       .catch(() => {});
   }, []);
-  const save = (p: Progress) => {
-    setProgress(p);
-    AsyncStorage.setItem(KEY, JSON.stringify(p)).catch(() => {});
+
+  const apply = (fn: M.ProgressEvent) => {
+    if (!loaded.current) early.current.push(fn);
+    const r = fn(ref.current);
+    if (r.progress !== ref.current) {
+      ref.current = r.progress;
+      setProgress(r.progress);
+      persist(r.progress);
+    }
+    return r.gain;
   };
 
-  const markWatched = (id: string) => {
-    const lp = progress.lessons[id] ?? {};
-    if (lp.watched && !lp.fails) return 0;
-    // watching the scene to the end also lifts a quiz lockout
-    const gain = lp.watched ? 0 : 20;
-    save({ xp: progress.xp + gain, lessons: { ...progress.lessons, [id]: { ...lp, watched: true, fails: 0 } } });
-    return gain;
+  const value: Ctx = {
+    progress,
+    markWatched: (id) => apply((p) => M.markWatched(p, id)),
+    markCleared: (id) => apply((p) => M.markCleared(p, id)),
+    recordQuiz: (id, round, correct, total, roundCount) => {
+      const gain = apply((p) => M.recordQuiz(p, id, correct, { round, total, roundCount, at: new Date().toISOString() }));
+      return { gain, fails: ref.current.stops[id]?.fails ?? 0 };
+    },
+    starsFor: (id, quizTotal) => M.starsFor(progress.stops[id], quizTotal),
   };
-  const recordQuiz = (id: string, round: number, correct: number, total: number, roundCount: number) => {
-    const lp = progress.lessons[id] ?? {};
-    const gain = Math.max(0, correct - (lp.best ?? 0)) * 10;
-    // any wrong answer fails the round; a perfect round clears the streak
-    const fails = correct === total ? 0 : (lp.fails ?? 0) + 1;
-    const log = [...(lp.log ?? []), { at: new Date().toISOString(), round, score: correct, total }].slice(-LOG_LIMIT);
-    save({
-      xp: progress.xp + gain,
-      lessons: {
-        ...progress.lessons,
-        [id]: { ...lp, best: Math.max(correct, lp.best ?? 0), fails, nextRound: (round + 1) % roundCount, log },
-      },
-    });
-    return { gain, fails };
-  };
-  const starsFor = (id: string, total: number) => {
-    const lp = progress.lessons[id];
-    if (!lp) return 0;
-    return (lp.watched ? 1 : 0) + ((lp.best ?? 0) >= total - 1 ? 1 : 0) + ((lp.best ?? 0) === total ? 1 : 0);
-  };
-
-  return <ProgressCtx.Provider value={{ progress, markWatched, recordQuiz, starsFor }}>{children}</ProgressCtx.Provider>;
+  return <ProgressCtx.Provider value={value}>{children}</ProgressCtx.Provider>;
 }
 
 export function useProgress() {

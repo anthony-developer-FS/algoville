@@ -169,6 +169,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ],
       "flows": [
@@ -202,6 +207,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },
@@ -222,6 +232,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },
@@ -242,6 +257,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },
@@ -409,6 +429,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ],
       "flows": [
@@ -458,15 +483,42 @@
     {
       "id": "LESSON-07",
       "area": "LESSON",
+      "name": "Bit's notebook",
+      "description": "A tabbed notebook under How it works that explains the stop's topic in plain words for people new to code: the big idea, words you'll hear, when to use it, a few lines of Java, and common beginner mistakes.",
+      "target": "Next release",
+      "spec": "src/primers.ts",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Requested by John in the project thread"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Reading the notebook",
+          "steps": [
+            "Watch the scene",
+            "Scroll to Bit's notebook",
+            "Flip through five tabs",
+            "Take the challenge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LESSON-08",
+      "area": "LESSON",
       "name": "Fresh question rounds on retry",
-      "description": "Each stop's challenge has three rounds of questions. Retrying serves the next round, so players never get the same questions right after being shown the answers. After three failed tries in a row the attempts are kept and the player is asked to watch the scene again, which unlocks fresh questions.",
+      "description": "Each stop's challenge has three rounds of questions. Retrying serves the next round, so players never get the same questions right after being shown the answers. After three failed tries in a row the tries are kept and the player is asked to watch the scene again, which unlocks fresh questions.",
       "target": "Next release",
       "spec": "src/screens/Quiz.tsx",
       "history": [
         {
           "date": "2026-12-25",
           "status": "in-progress",
-          "note": "Requested by John: 3 rounds per stop, refresher after the 3rd failed try"
+          "note": "Requested by John: 3 rounds per stop, refresher after the 3rd failed try. PR #10"
         }
       ],
       "flows": [
@@ -671,7 +723,7 @@
         },
         {
           "name": "Speed panel",
-          "status": "designed"
+          "status": "built"
         },
         {
           "name": "Game",
@@ -683,6 +735,11 @@
           "date": "2026-11-30",
           "status": "shipped",
           "note": "Release 0.1: scene and quiz"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "shipped",
+          "note": "Sprint 1, PR #3: Speed panel built"
         }
       ],
       "flows": [
@@ -754,11 +811,11 @@
         },
         {
           "name": "Speed panel",
-          "status": "designed"
+          "status": "built"
         },
         {
           "name": "Game",
-          "status": "designed"
+          "status": "built"
         }
       ],
       "history": [
@@ -766,6 +823,11 @@
           "date": "2026-11-30",
           "status": "shipped",
           "note": "Release 0.1: scene and quiz"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "shipped",
+          "note": "Sprint 1, PR #3: Game and Speed panel built"
         }
       ],
       "flows": [
@@ -1706,6 +1768,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ],
       "flows": [
@@ -1750,6 +1817,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },
@@ -1770,6 +1842,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3. Shows a tip, never the answer"
         }
       ]
     },
@@ -1790,6 +1867,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },
@@ -1825,6 +1907,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 plan approved"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },
@@ -1860,6 +1947,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3. Photo Day and Locker Hall"
         }
       ]
     },
@@ -1880,6 +1972,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ],
       "flows": [
@@ -1971,6 +2068,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 plan approved"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ],
       "flows": [
@@ -2004,6 +2106,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },
@@ -2024,6 +2131,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 plan approved"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3. Gate is off"
         }
       ]
     },
@@ -2044,6 +2156,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3. Padlock state built, hidden while the gate is off"
         }
       ]
     },
@@ -2198,6 +2315,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },
@@ -2218,6 +2340,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },
@@ -2238,6 +2365,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },
@@ -2344,6 +2476,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 plan approved"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },
@@ -2364,6 +2501,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 plan approved"
+        },
+        {
+          "date": "2026-12-02",
+          "status": "built",
+          "note": "Sprint 1, PR #3"
         }
       ]
     },

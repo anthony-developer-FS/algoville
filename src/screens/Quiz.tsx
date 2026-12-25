@@ -10,7 +10,7 @@ import { C, NATIVE_DRIVER } from '../theme';
 
 export function Quiz({ lesson, onBack, onReplay }: { lesson: Lesson; onBack: () => void; onReplay: () => void }) {
   const { progress, recordQuiz, starsFor } = useProgress();
-  const lp = progress.lessons[lesson.id];
+  const lp = progress.stops[lesson.id];
   const roundCount = lesson.rounds.length;
   const [round, setRound] = useState(() => (lp?.nextRound ?? 0) % roundCount);
   const [attempt, setAttempt] = useState(0);
@@ -154,7 +154,7 @@ export function Quiz({ lesson, onBack, onReplay }: { lesson: Lesson; onBack: () 
 /** Shown after MAX_FAILS failed rounds in a row: keeps the record and points the player back to the lesson. */
 function Refresher({ lesson, onBack, onReplay }: { lesson: Lesson; onBack: () => void; onReplay: () => void }) {
   const { progress } = useProgress();
-  const tries = (progress.lessons[lesson.id]?.log ?? []).slice(-MAX_FAILS);
+  const tries = (progress.stops[lesson.id]?.log ?? []).slice(-MAX_FAILS);
   return (
     <Reveal>
       <InkCard>
