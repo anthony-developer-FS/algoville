@@ -26,10 +26,11 @@ No coding experience needed.
 
 **Bit** is a small red blob with an antenna who lives in Algoville. Bit narrates every scene, one step at a time, and cheers you on during the challenges.
 
-## The six stops
+## The stops so far
 
 | | Stop | What you'll learn | The everyday picture |
 | :-: | --- | --- | --- |
+| 🥚 | **Egg Market** | Arrays | An egg carton with numbered slots, counted from 0. Grab any egg in one reach, but squeezing a new one in means sliding eggs over from the end. |
 | 🥞 | **Pancake Diner** | Stacks | Plates pile up on the counter, and the last plate added is the first one served. |
 | ☕ | **Corner Café** | Queues | A coffee line where whoever arrived first gets served first. Nobody cuts in. |
 | 🚂 | **Train Yard** | Linked lists | Train cars that only know which car is hooked behind them. Add or remove a car by changing a hook. |
