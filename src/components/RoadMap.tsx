@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { HOODS, isBuilt, nextSuggested, stopsIn } from '../catalog';
 import type { Hood, HoodId, PlannedStop } from '../catalog';
 import { useAccess } from '../access';
-import { LESSONS } from '../lessons';
+import { BUILT_IDS, LESSONS } from '../lessons';
 import { useProgress } from '../progress';
 import { layoutRoad } from '../roadLayout';
 import type { Placed, RoadItem } from '../roadLayout';
@@ -34,7 +34,7 @@ export function RoadMap({
 }) {
   const { isUnlocked } = useAccess();
   const isDone = useDone();
-  const nextId = nextSuggested((id) => isDone(id) || !isUnlocked(id))?.id;
+  const nextId = nextSuggested((id) => isDone(id) || !isUnlocked(id), BUILT_IDS)?.id;
   if (w <= 0) return null;
   const { placed, height, path } = layoutRoad(items, w, BADGE);
   // The entrance stagger stops growing after the first screenful, so far stops don't wait.
@@ -161,7 +161,7 @@ function HoodSign({ hood, locked, width: w, onOpen }: { hood: Hood; locked: bool
   const { starsFor } = useProgress();
   const isDone = useDone();
   const all = stopsIn(hood.id);
-  const built = all.filter((x) => isBuilt(x.id));
+  const built = all.filter((x) => isBuilt(x.id, BUILT_IDS));
   const stars = built.reduce((n, x) => n + starsFor(x.id, LESSONS.find((l) => l.id === x.id)?.rounds[0].length ?? 0), 0);
   const cleared = built.filter((x) => isDone(x.id)).length;
   const signW = Math.min(w - 40, 400);

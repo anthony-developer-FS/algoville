@@ -47,7 +47,7 @@ function Bar({ fraction, color, reduce }: { fraction: number; color: string; red
   );
 }
 
-export function SpeedPanel({ speed, accent }: { speed: SpeedInfo; accent: string }) {
+export function SpeedPanel({ speed }: { speed: SpeedInfo }) {
   const [n, setN] = useState(10);
   const [narrow, setNarrow] = useState(false);
   const reduce = useReducedMotion();

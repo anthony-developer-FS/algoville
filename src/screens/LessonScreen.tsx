@@ -309,7 +309,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
 
               {lesson.speed && (
                 <Reveal delay={500}>
-                  <SpeedPanel speed={lesson.speed} accent={lesson.accent} />
+                  <SpeedPanel speed={lesson.speed} />
                 </Reveal>
               )}
 

@@ -1,5 +1,4 @@
 import { C } from './theme';
-import { LESSONS } from './lessons';
 
 export type HoodId = 'racetrack' | 'downtown' | 'sorting' | 'station' | 'trees' | 'graphs' | 'puzzle' | 'bonus';
 export type Hood = { id: HoodId; name: string; blurb: string; color: string; bonus?: boolean };
@@ -74,12 +73,16 @@ export function stopsIn(hood: HoodId): PlannedStop[] {
   return STOPS.filter((x) => x.hood === hood);
 }
 
-export function isBuilt(id: string): boolean {
-  return LESSONS.some((l) => l.id === id);
+// The catalog stays pure: it never imports the lessons (and with them every scene and game).
+// Callers pass the ids of the stops that are built, `BUILT_IDS` from `lessons.ts`.
+export type BuiltIds = ReadonlySet<string>;
+
+export function isBuilt(id: string, built: BuiltIds): boolean {
+  return built.has(id);
 }
 
-export function nextSuggested(isDone: (id: string) => boolean): PlannedStop | null {
-  return STOPS.find((x) => x.hood !== 'bonus' && isBuilt(x.id) && !isDone(x.id)) ?? null;
+export function nextSuggested(isDone: (id: string) => boolean, built: BuiltIds): PlannedStop | null {
+  return STOPS.find((x) => x.hood !== 'bonus' && built.has(x.id) && !isDone(x.id)) ?? null;
 }
 
 export function bonusOpen(isDone: (id: string) => boolean): boolean {
