@@ -120,6 +120,39 @@ export const PRIMERS: Record<string, Primer> = {
     ],
   },
 
+  theater: {
+    what: [
+      'A 2D grid is a table of rows and columns, like the seats in a theater. You reach one spot with two numbers: the row first, then the column, both counting from 0.',
+      'Underneath, it is one long array laid out row after row, so spot (row, col) is at row × width + col. Any spot is one jump away.',
+    ],
+    words: [
+      ['2D array / grid', 'An array of rows, where every row is an array of the same length.'],
+      ['row', 'The first index: which line of seats, counting back from 0.'],
+      ['column', 'The second index: how far along the row, counting from 0 on the left.'],
+      ['width', 'How many columns each row has: seats per row.'],
+      ['row-major order', 'Storing a grid in memory row by row, so number = row × width + column.'],
+      ['nested loops', 'A loop over the rows with a loop over the columns inside it, visiting every spot once.'],
+    ],
+    use: [
+      'Anything that is naturally a table: a game board, a spreadsheet, a seating chart, the pixels of an image, a tile map.',
+      'You need to jump straight to a spot by its row and column, or look at a spot\'s neighbors above, below and beside it.',
+    ],
+    skip: 'Most of the table is empty, like a huge map with a few landmarks. A hash table keyed by (row, col) (Hash Hotel) wastes far less space.',
+    code: [
+      'String[][] seats = new String[3][4];  // 3 rows of 4 seats',
+      'seats[1][2] = "Ada";                  // row 1, seat 2: O(1)',
+      'int rows = seats.length;              // 3',
+      'int width = seats[0].length;          // 4',
+      'int row = 9 / width, seat = 9 % width; // ticket 9: row 2, seat 1',
+    ],
+    codeNote: 'Java and Python build a grid as a list of rows, so grid[r][c] means row r first. Many libraries and image formats store a grid as one flat array and use row × width + col directly.',
+    traps: [
+      'Swapping the indexes. grid[c][r] is a different spot, and on a grid that isn\'t square it can run off the edge.',
+      'Dividing by the number of rows instead of the width when turning a single number into (row, col).',
+      'Counting from 1. The last row of a grid with n rows is row n − 1, and the last seat in a row is width − 1.',
+    ],
+  },
+
   stack: {
     what: [
       'A stack is a collection where you can only add or remove things at one end, called the top.',

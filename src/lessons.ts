@@ -31,6 +31,9 @@ import { SlideCounterGame, SlotSpotterGame } from './games/eggs/PracticeGames';
 import { buildDynamicArraySteps, DynamicArrayScene } from './scenes/DynamicArrayScene';
 import { BusGame } from './games/bus/BusGame';
 import { CopyCounterGame, NextBusGame } from './games/bus/PracticeGames';
+import { buildGridSteps, GridScene } from './scenes/GridScene';
+import { TheaterGame } from './games/theater/TheaterGame';
+import { SeatSpotterGame, TicketMachineGame } from './games/theater/PracticeGames';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -404,6 +407,118 @@ export const LESSONS: Lesson[] = [
         { q: 'Starting from 1 seat and doubling, how many seats after 3 swaps?', options: ['4', '8', '6'], answer: 1, why: '1 → 2 → 4 → 8.' },
         { q: 'With doubling, about how many copies does it take to board 1,000 riders?', options: ['About 1,000', 'About 500,000', 'About 1,000,000'], answer: 0, why: 'Swaps at 1, 2, 4 … 512 add up to 1,023 copies: about one per rider. That is amortized O(1).' },
         { q: 'A rider tries to board while two riders are still moving to the new bus. Is that OK?', options: ['Yes, any seat will do', 'No: finish the swap first', 'Yes, on the old bus'], answer: 1, why: 'Boarding before the swap is finished is the classic slip. Move everyone over, then board.' },
+      ],
+    ],
+  },
+  {
+    id: 'theater',
+    place: 'Theater',
+    icon: '🎭',
+    topic: '2D grid',
+    hook: 'Row first, then seat. Or one number that counts them all.',
+    accent: '#8E1B3A',
+    stage: '#FBE9EC',
+    stageH: 380,
+    build: buildGridSteps,
+    Scene: GridScene,
+    Game: TheaterGame,
+    playBlurb: 'Work the door: seat each guest by their ticket, first by row and seat, then by a single number. One clean round clears it.',
+    pages: {
+      title: '2D grids in four pages',
+      list: [
+        {
+          title: '1. Rows and seats',
+          body: [
+            'The egg carton was one row of slots. A theater has many rows, and every row has the same number of seats. That is a 2D grid: a table of rows and columns.',
+            'To name one seat you need two numbers: which row, then which seat in that row. Both count from 0. Row 0 is by the stage; seat 0 is on the left.',
+          ],
+          table: [
+            ['', 'seat 0', 'seat 1', 'seat 2', 'seat 3'],
+            ['row 0', '·', '·', '·', 'Cy'],
+            ['row 1', '·', '·', 'Ada', '·'],
+            ['row 2', 'Bo', '·', '·', '·'],
+          ],
+          takeaway: 'seats[1][2] is Ada: row 1, then seat 2. One jump, O(1).',
+        },
+        {
+          title: '2. Row first, then seat',
+          body: [
+            'The order of the two numbers matters. seats[0][3] is the front row, far right. seats[3][0] would be a fourth row, which this hall doesn\'t have.',
+            'Swapping the two is the most common grid slip. In code, grid[r][c] picks row r first; the c only means something inside that row.',
+          ],
+          table: [
+            ['Ticket', 'Means', 'Not'],
+            ['row 0, seat 3', 'front row, far right', 'row 3, seat 0'],
+            ['row 2, seat 1', 'back row, second seat', 'row 1, seat 2'],
+          ],
+          takeaway: 'Read it like a sentence: which row, then how far along.',
+        },
+        {
+          title: '3. One long line',
+          body: [
+            'Memory is not a table. It is one long line of slots. So a grid is stored row after row: all of row 0, then all of row 1, and so on. This is called row-major order.',
+            'To find a seat\'s spot in the line, skip the full rows before it, then step in: number = row × width + seat. To go back, divide by the width: the whole part is the row and the remainder is the seat.',
+          ],
+          table: [
+            ['Seat', 'Sum', 'Number'],
+            ['row 1, seat 2', '1 × 4 + 2', '6'],
+            ['row 2, seat 1', '2 × 4 + 1', '9'],
+            ['number 9', '9 ÷ 4 = 2 r 1', 'row 2, seat 1'],
+          ],
+          takeaway: 'Use the width (seats per row), never the number of rows.',
+        },
+        {
+          title: '4. A grid in code',
+          body: ['A grid is an array of rows, and each row is an array of seats. Two loops, one inside the other, visit every seat: rows × width steps.'],
+          code: [
+            'seats = new String[3][4] // 3 rows of 4 seats',
+            'seats[1][2] = "Ada" // row 1, seat 2: O(1)',
+            'for r in 0 .. rows - 1: // each row',
+            '  for c in 0 .. width - 1: // each seat in it',
+            '    look at seats[r][c] // rows × width in all',
+            'row = 9 / 4; seat = 9 % 4 // number 9 is row 2, seat 1',
+          ],
+          takeaway: 'Ready? The theater game and two practice games below put it to work.',
+        },
+      ],
+    },
+    explain: [
+      'A 2D grid is a table of rows and columns, like the seats in a theater. You name a spot with two numbers, the row first and then the column, both counting from 0.',
+      'Underneath, the grid is one long array, row after row. Spot (row, col) lives at row × width + col, so reaching any spot is one jump: O(1). Visiting every spot takes rows × width steps.',
+    ],
+    mapping: [
+      ['Theater hall', '2D array (grid)'],
+      ['Row number', 'First index, row'],
+      ['Seat number in the row', 'Second index, column'],
+      ['Seats per row', 'Width (number of columns)'],
+      ['Single-number ticket', 'Position in memory: row × width + col'],
+    ],
+    costs: [
+      ['read or write seats[r][c]', 'O(1)'],
+      ['number to row and seat (÷ and %)', 'O(1)'],
+      ['visit every seat', 'O(rows × width)'],
+      ['find a guest with no ticket', 'O(rows × width)'],
+    ],
+    practice: [
+      { id: 'seat-spotter', name: 'Seat Spotter', icon: '🪑', blurb: 'Read a seating chart: who sits where, by row and seat, without swapping them.', Game: SeatSpotterGame },
+      { id: 'ticket-machine', name: 'Ticket Machine', icon: '🎟️', blurb: 'Turn a single ticket number into a row and seat, and back again.', Game: TicketMachineGame },
+    ],
+    seenIn: 'Spreadsheets, game boards like chess and tic-tac-toe, the pixels of every photo on your phone, maps made of tiles and seat pickers for cinemas and flights.',
+    rounds: [
+      [
+        { q: 'A ticket says row 2, seat 3. Which number comes first when you look it up?', options: ['The row: find row 2, then seat 3', 'The seat: find seat 3, then row 2', 'Either, it doesn\'t matter'], answer: 0, why: 'Row first, then seat. grid[2][3] and grid[3][2] are different seats.' },
+        { q: 'A hall has 5 rows of 8 seats. How many seats in all?', options: ['13', '40', '58'], answer: 1, why: 'Every one of the 5 rows has 8 seats: 5 × 8 = 40.' },
+        { q: 'Rows count from 0. Which row is right by the stage?', options: ['Row 1', 'Row 0', 'The last row'], answer: 1, why: 'Like the egg carton, the first row is row 0.' },
+      ],
+      [
+        { q: 'Each row has 4 seats, numbered row by row from 0. What number is row 1, seat 2?', options: ['6', '3', '9'], answer: 0, why: 'Skip one full row of 4, then go 2 in: 1 × 4 + 2 = 6.' },
+        { q: 'Each row has 6 seats. Ticket 15 is in which row and seat?', options: ['Row 3, seat 2', 'Row 2, seat 3', 'Row 1, seat 5'], answer: 1, why: '15 ÷ 6 = 2 remainder 3: row 2, seat 3. Row 3, seat 2 is the swap.' },
+        { q: 'How long does it take to reach seats[3][5] in a big grid?', options: ['One jump, O(1)', 'One step per seat before it, O(n)', 'It depends on who is sitting there'], answer: 0, why: 'The spot is worked out with row × width + seat, then it is one jump, just like an array.' },
+      ],
+      [
+        { q: 'A hall has 4 rows of 6 seats. Ticket 14: someone divides by 4. What goes wrong?', options: ['Nothing, 4 is fine', 'They get the wrong seat: divide by the 6 seats in a row', 'They get the right row but wrong seat number'], answer: 1, why: 'Rows are 6 seats long, so 14 ÷ 6 = 2 remainder 2: row 2, seat 2. Dividing by the number of rows gives row 3, seat 2.' },
+        { q: 'Two loops visit every seat in 10 rows of 20. How many seats get looked at?', options: ['30', '200', '20'], answer: 1, why: 'The inner loop runs 20 times for each of the 10 rows: 10 × 20 = 200.' },
+        { q: 'In memory, a grid is stored as…', options: ['One long line, row after row', 'A real table with rows and columns', 'One line, column after column, always'], answer: 0, why: 'Memory is one long line. Most languages lay the grid out row by row: row-major order.' },
       ],
     ],
   },

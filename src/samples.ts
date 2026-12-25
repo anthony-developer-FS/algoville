@@ -296,6 +296,113 @@ Riders: 5, seats: 8, copies: 6`,
     },
   },
 
+  theater: {
+    file: 'Theater',
+    blurb: 'The Theater scene in code: seat Ada, Bo and Cy by row and seat, turn ticket 9 into a row and seat for Dot, then walk every seat.',
+    java: {
+      code: `public class Theater {
+    static final int ROWS = 3, WIDTH = 4;
+    static String[][] seats = new String[ROWS][WIDTH];   // 3 rows of 4 seats
+
+    public static void main(String[] args) {
+        seats[1][2] = "Ada";            // row first, then seat: O(1)
+        seats[2][0] = "Bo";
+        seats[0][3] = "Cy";
+
+        int ticket = 9;                 // one number, counted row by row
+        int row = ticket / WIDTH;       // divide by the seats in a row
+        int seat = ticket % WIDTH;      // the remainder is the seat
+        seats[row][seat] = "Dot";
+        System.out.println("Ticket " + ticket + " is row " + row + ", seat " + seat);
+
+        int checked = 0, guests = 0;
+        for (int r = 0; r < ROWS; r++) {          // every row
+            StringBuilder line = new StringBuilder("row " + r + ":");
+            for (int c = 0; c < WIDTH; c++) {     // every seat in it
+                checked++;
+                if (seats[r][c] != null) guests++;
+                line.append(" ").append(seats[r][c] == null ? "-" : seats[r][c]);
+            }
+            System.out.println(line);
+        }
+        System.out.println("Ada's number: 1 * " + WIDTH + " + 2 = " + (1 * WIDTH + 2));
+        System.out.println("Seats checked: " + checked + ", guests: " + guests);
+    }
+}`,
+      output: `Ticket 9 is row 2, seat 1
+row 0: - - - Cy
+row 1: - - Ada -
+row 2: Bo Dot - -
+Ada's number: 1 * 4 + 2 = 6
+Seats checked: 12, guests: 4`,
+    },
+    python: {
+      code: `ROWS, WIDTH = 3, 4
+seats = [[None] * WIDTH for _ in range(ROWS)]   # 3 rows of 4 seats
+
+seats[1][2] = "Ada"         # row first, then seat: O(1)
+seats[2][0] = "Bo"
+seats[0][3] = "Cy"
+
+ticket = 9                  # one number, counted row by row
+row = ticket // WIDTH       # divide by the seats in a row
+seat = ticket % WIDTH       # the remainder is the seat
+seats[row][seat] = "Dot"
+print(f"Ticket {ticket} is row {row}, seat {seat}")
+
+checked = guests = 0
+for r in range(ROWS):               # every row
+    line = f"row {r}:"
+    for c in range(WIDTH):          # every seat in it
+        checked += 1
+        if seats[r][c] is not None:
+            guests += 1
+        line += " " + (seats[r][c] or "-")
+    print(line)
+print(f"Ada's number: 1 * {WIDTH} + 2 = {1 * WIDTH + 2}")
+print(f"Seats checked: {checked}, guests: {guests}")`,
+      output: `Ticket 9 is row 2, seat 1
+row 0: - - - Cy
+row 1: - - Ada -
+row 2: Bo Dot - -
+Ada's number: 1 * 4 + 2 = 6
+Seats checked: 12, guests: 4`,
+    },
+    javascript: {
+      code: `const ROWS = 3, WIDTH = 4;
+const seats = Array.from({ length: ROWS }, () => new Array(WIDTH).fill(null));  // 3 rows of 4 seats
+
+seats[1][2] = "Ada";              // row first, then seat: O(1)
+seats[2][0] = "Bo";
+seats[0][3] = "Cy";
+
+const ticket = 9;                 // one number, counted row by row
+const row = Math.floor(ticket / WIDTH);  // divide by the seats in a row
+const seat = ticket % WIDTH;      // the remainder is the seat
+seats[row][seat] = "Dot";
+console.log("Ticket " + ticket + " is row " + row + ", seat " + seat);
+
+let checked = 0, guests = 0;
+for (let r = 0; r < ROWS; r++) {          // every row
+  let line = "row " + r + ":";
+  for (let c = 0; c < WIDTH; c++) {       // every seat in it
+    checked++;
+    if (seats[r][c] !== null) guests++;
+    line += " " + (seats[r][c] ?? "-");
+  }
+  console.log(line);
+}
+console.log("Ada's number: 1 * " + WIDTH + " + 2 = " + (1 * WIDTH + 2));
+console.log("Seats checked: " + checked + ", guests: " + guests);`,
+      output: `Ticket 9 is row 2, seat 1
+row 0: - - - Cy
+row 1: - - Ada -
+row 2: Bo Dot - -
+Ada's number: 1 * 4 + 2 = 6
+Seats checked: 12, guests: 4`,
+    },
+  },
+
   stack: {
     file: 'PancakeDiner',
     blurb: 'The diner scene in code: three plates go on, customers take from the top.',
