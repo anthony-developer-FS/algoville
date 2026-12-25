@@ -585,6 +585,26 @@
       ]
     },
     {
+      "id": "LESSON-09",
+      "area": "LESSON",
+      "name": "Topic walkthrough pages",
+      "description": "A short page-by-page walkthrough after the scene for topics that need more explaining: one idea per page, with a table, a few lines of code or a sticky-note takeaway. The Big O Racetrack has four pages: what n is, counting steps, spotting Big O in code, and dropping the small stuff.",
+      "target": "Sprint 2",
+      "spec": "John's request in the Racetrack thread, 2026-12-25",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "status": "planned",
+          "note": "Asked for by John in the Racetrack thread (taken as the grill-me decision)"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2, Racetrack PR"
+        }
+      ]
+    },
+    {
       "id": "STOP-00",
       "area": "STOP",
       "name": "Big O Racetrack",
@@ -592,17 +612,29 @@
       "kind": "Intro",
       "hood": "0. Big O Racetrack",
       "free": true,
-      "description": "Four runners race a track n items long: Flash O(1) teleports, Halver O(log n) jumps half the distance, Walker O(n) takes a step per item, Doubler O(n²) runs back after every item. Play: drag each everyday task onto the runner whose speed matches, then predict the finishing order for a new n.",
+      "description": "Four runners race a track n items long: Flash O(1) teleports, Halver O(log n) jumps half of what is left, Walker O(n) takes a step per item, Doubler O(n²) runs back after every item. Races at n = 8, then n = 1,000. Play: drag (or tap) each everyday job onto the runner whose speed matches, then call the finishing order for a big n.",
       "target": "Sprint 2",
       "spec": "Full-town design §7.1",
       "parts": [
         {
           "name": "Scene",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Game",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Quiz",
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -610,6 +642,29 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 2: scene and game on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2: Scene, Game, notebook page and code sample. Marked built in its own PR, per the project rule"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Racetrack play round",
+          "steps": [
+            "Drag a job onto a runner",
+            "Checked at once",
+            "All jobs placed",
+            "Call the finishing order",
+            "Cleared"
+          ]
         }
       ]
     },
@@ -1935,6 +1990,11 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2, Racetrack. Built on React Native's PanResponder (no new native library, works in Expo Go and on web), always paired with tap-to-place"
         }
       ]
     },
@@ -1975,6 +2035,26 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        }
+      ]
+    },
+    {
+      "id": "GAME-08",
+      "area": "GAME",
+      "name": "Extra practice games",
+      "description": "Stops can offer a \"More practice\" list of quick games that differ from the main game. They don't change stars or clear the stop. The Racetrack has three: Doubling Detective (what happens to the steps when n doubles), Code Spotter (read code, pick its runner) and Shrink the Label (O(3n + 2) is O(n)).",
+      "target": "Sprint 2",
+      "spec": "John's request in the Racetrack thread, 2026-12-25",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "status": "planned",
+          "note": "Asked for by John in the Racetrack thread (taken as the grill-me decision)"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2, Racetrack PR"
         }
       ]
     },
@@ -2343,6 +2423,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2: first drag game (Racetrack) also plays by tapping the job, then the runner, and by keyboard on web"
         }
       ]
     },

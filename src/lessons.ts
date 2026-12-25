@@ -8,8 +8,12 @@ import { buildSortSteps, SortScene } from './scenes/SortScene';
 import { buildBinarySearchSteps, BinarySearchScene } from './scenes/BinarySearchScene';
 import { buildGraphSteps, GraphScene } from './scenes/GraphScene';
 import { BubbleGame } from './games/bubble/BubbleGame';
+import { buildRacetrackSteps, RacetrackScene } from './scenes/RacetrackScene';
+import { RacetrackGame } from './games/racetrack/RacetrackGame';
 import type { GameProps } from './game/types';
 import type { SpeedInfo } from './components/SpeedPanel';
+import type { ExplainPage } from './components/Explainer';
+import { CodeSpotterGame, DoublingGame, ShrinkLabelGame } from './games/racetrack/PracticeGames';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -36,9 +40,132 @@ export type Lesson = {
   playBlurb?: string;
   /** Big O breakdown and mini race, for the stops that teach an algorithm. */
   speed?: SpeedInfo;
+  /** A short page-by-page walkthrough after the scene, for topics that need a little more explaining. */
+  pages?: { title: string; list: ExplainPage[] };
+  /** Extra practice games, each different from the main game. They don't clear the stop. */
+  practice?: Practice[];
 };
 
+export type Practice = { id: string; name: string; icon: string; blurb: string; Game: React.ComponentType<GameProps> };
+
 export const LESSONS: Lesson[] = [
+  {
+    id: 'racetrack',
+    place: 'Big O Racetrack',
+    icon: '🏁',
+    topic: 'Big O',
+    hook: 'Some ways of working stay fast even when the job gets huge.',
+    accent: C.tomato,
+    stage: '#FBEBD5',
+    stageH: 300,
+    build: buildRacetrackSteps,
+    Scene: RacetrackScene,
+    explain: [
+      'Big O describes how much work a job takes as the input grows. The input size is called n: the number of eggs, mailboxes, kids or lockers.',
+      'It is not about seconds on one computer. It is about the shape of the growth. Double n, and O(1) work stays the same, O(log n) work adds one step, O(n) work doubles, and O(n²) work quadruples.',
+      'That is why a smart idea matters most on big inputs. On 8 items every runner finishes quickly. On a million, the slow ones never catch up.',
+    ],
+    mapping: [
+      ['The track length', 'n, the input size'],
+      ['A runner', 'An algorithm'],
+      ['Steps to the finish', 'Running time'],
+      ['Flash teleports', 'O(1), constant'],
+      ['Halver jumps half of what is left', 'O(log n), logarithmic'],
+      ['Walker steps once per item', 'O(n), linear'],
+      ['Doubler runs back after every item', 'O(n²), quadratic'],
+    ],
+    costs: [
+      ['Flash', 'O(1)'],
+      ['Halver', 'O(log n)'],
+      ['Walker', 'O(n)'],
+      ['Doubler', 'O(n²)'],
+    ],
+    seenIn: 'Every stop in town. Each sort and search stop has a "How fast is it?" panel where these runners race again.',
+    rounds: [
+      [
+        { q: 'The track grows from 1,000 items to 2,000. How many more steps does Walker, O(n), need?', options: ['The same number', 'About twice as many', 'Four times as many'], answer: 1, why: 'Walker takes one step per item, so twice the items means twice the steps.' },
+        { q: 'Which job is an O(1) job, like Flash?', options: ['Grab egg 7 from the carton', 'Check every mailbox', 'Compare every pair of kids'], answer: 0, why: 'You reach straight into slot 7. The size of the carton does not matter.' },
+        { q: 'On a track 1,000 items long, about how many jumps does Halver need?', options: ['About 10', 'About 500', 'About 1,000'], answer: 0, why: 'Halving 1,000 again and again reaches 1 after about 10 halvings, because 2¹⁰ is 1,024.' },
+      ],
+      [
+        { q: 'With only 8 items, which is true?', options: ['Doubler never finishes', 'Every runner finishes before long', 'Walker beats Flash'], answer: 1, why: 'Doubler needs 64 steps on 8 items. Small inputs hide the difference. Big ones show it.' },
+        { q: 'Everyone at a party shakes hands with everyone else. Which runner is that?', options: ['Halver, O(log n)', 'Walker, O(n)', 'Doubler, O(n²)'], answer: 2, why: 'Each of the n guests shakes about n hands, so the work grows like n × n.' },
+        { q: 'n doubles. Whose work does not change at all?', options: ['Flash, O(1)', 'Halver, O(log n)', 'Walker, O(n)'], answer: 0, why: 'O(1) means the same amount of work however big n gets. Halver needs one more jump.' },
+      ],
+      [
+        { q: 'Finding a word in a sorted dictionary by opening it in the middle each time is like...', options: ['Flash', 'Halver', 'Doubler'], answer: 1, why: 'Every look throws away half of the pages that are left: O(log n).' },
+        { q: 'What does the n in O(n) stand for?', options: ['The number of seconds', 'The size of the input', 'The number of runners'], answer: 1, why: 'n is how many items the job works on: eggs, kids, mailboxes or lockers.' },
+        { q: 'At one step a second, Doubler takes about 12 days on 1,000 items. How long does Walker take?', options: ['About 17 minutes', 'About 6 days', 'About 1 second'], answer: 0, why: 'Walker needs 1,000 steps: 1,000 seconds is about 17 minutes.' },
+      ],
+    ],
+    Game: RacetrackGame,
+    pages: {
+      title: 'Big O in four pages',
+      list: [
+        {
+          title: '1. What is n?',
+          body: [
+            'n is the size of the job: how many eggs in the carton, kids in the line, or lockers in the hall.',
+            'Big O answers one question: when n gets bigger, how much more work is there?',
+          ],
+          table: [
+            ['Job', 'n is…'],
+            ['Grab egg 7', 'the eggs in the carton'],
+            ['Check every mailbox', 'the mailboxes on the street'],
+            ['Compare every pair of kids', 'the kids in the class'],
+          ],
+          takeaway: 'Big O is about the size of the input, not the speed of the computer.',
+        },
+        {
+          title: '2. Count steps, not seconds',
+          body: [
+            'A fast computer and a slow one take different seconds for the same job. So instead we count steps, and watch what happens when n doubles.',
+          ],
+          table: [
+            ['Runner', 'n = 10', 'n = 20', 'n = 40'],
+            ['Flash O(1)', '1', '1', '1'],
+            ['Halver O(log n)', '4', '5', '6'],
+            ['Walker O(n)', '10', '20', '40'],
+            ['Doubler O(n²)', '100', '400', '1,600'],
+          ],
+          takeaway: 'Double n: Flash stays put, Halver adds 1, Walker doubles, Doubler quadruples.',
+        },
+        {
+          title: '3. Spot it in code',
+          body: ['You can often read Big O straight off the loops.'],
+          code: [
+            'x = eggs[7] // no loop: O(1)',
+            'while (n > 1) n = n / 2 // halving: O(log n)',
+            'for (egg of eggs) count++ // one loop: O(n)',
+            'for (a of kids) // loop in a loop: O(n²)',
+            '  for (b of kids) cmp(a, b)',
+          ],
+          takeaway: 'Two loops one after another add up (n + n): still O(n). A loop inside a loop multiplies (n × n).',
+        },
+        {
+          title: '4. Drop the small stuff',
+          body: [
+            'Big O keeps only the part that grows fastest, and drops numbers in front. When n is a million, the + 100 or the × 2 barely matters next to the shape of the growth.',
+            'And it usually describes the worst case: the most work the job could take.',
+          ],
+          table: [
+            ['Full count', 'Big O'],
+            ['2n + 5', 'O(n)'],
+            ['n² + n', 'O(n²)'],
+            ['3 log n + 10', 'O(log n)'],
+            ['7', 'O(1)'],
+          ],
+          takeaway: 'Ready? The runner game and three practice games below put all four pages to work.',
+        },
+      ],
+    },
+    practice: [
+      { id: 'doubling', name: 'Doubling Detective', icon: '🔎', blurb: 'n doubles. How many steps now?', Game: DoublingGame },
+      { id: 'code', name: 'Code Spotter', icon: '💻', blurb: 'Read a few lines of code and pick its runner.', Game: CodeSpotterGame },
+      { id: 'shrink', name: 'Shrink the Label', icon: '✂️', blurb: 'Turn O(3n + 2) into the runner it really is.', Game: ShrinkLabelGame },
+    ],
+    playBlurb: 'Give every everyday job its runner, then call the finishing order. One clean round clears it.',
+  },
   {
     id: 'stack',
     place: 'Pancake Diner',

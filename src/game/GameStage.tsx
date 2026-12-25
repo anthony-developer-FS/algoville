@@ -17,11 +17,13 @@ type Props = {
   onNextRound(): void;
   onPractice(): void;
   onWatchAgain(): void;
+  /** The line under a mistake. Practice games say they don't clear the stop. */
+  goal?: string;
   children: ReactNode;
 };
 
 /** The shared game shell: status chips, instruction, the board, and the mistake / help / cleared cards. */
-export function GameStage({ session, instruction, say, accent, stage, height, onNextRound, onPractice, onWatchAgain, children }: Props) {
+export function GameStage({ session, instruction, say, accent, stage, height, onNextRound, onPractice, onWatchAgain, goal, children }: Props) {
   const help = helpOffered(session);
 
   // Live regions speak on Android and web, but not on iOS, so VoiceOver gets the same lines here.
@@ -65,7 +67,7 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
               </View>
               {session.why ? <T v="bodyBold">{session.why}</T> : null}
               <T v="body" color={C.shade}>
-                Nothing is lost. You need one round with no mistakes to clear this stop.
+                {goal ?? 'Nothing is lost. You need one round with no mistakes to clear this stop.'}
               </T>
               {help && (
                 <View style={{ gap: 8 }}>
