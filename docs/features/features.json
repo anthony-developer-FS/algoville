@@ -592,17 +592,21 @@
       "kind": "Intro",
       "hood": "0. Big O Racetrack",
       "free": true,
-      "description": "Four runners race a track n items long: Flash O(1) teleports, Halver O(log n) jumps half the distance, Walker O(n) takes a step per item, Doubler O(n²) runs back after every item. Play: drag each everyday task onto the runner whose speed matches, then predict the finishing order for a new n.",
+      "description": "Four runners race a track n items long: Flash O(1) teleports, Halver O(log n) jumps half of what is left, Walker O(n) takes a step per item, Doubler O(n²) runs back after every item. Races at n = 8, then n = 1,000. Play: drag (or tap) each everyday job onto the runner whose speed matches, then call the finishing order for a big n.",
       "target": "Sprint 2",
       "spec": "Full-town design §7.1",
       "parts": [
         {
           "name": "Scene",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Game",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Quiz",
+          "status": "built"
         }
       ],
       "history": [
@@ -610,6 +614,29 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 2: scene and game on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2: Scene, Game, notebook page and code sample. Marked built in its own PR, per the project rule"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Racetrack play round",
+          "steps": [
+            "Drag a job onto a runner",
+            "Checked at once",
+            "All jobs placed",
+            "Call the finishing order",
+            "Cleared"
+          ]
         }
       ]
     },
@@ -1935,6 +1962,11 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2, Racetrack. Built on React Native's PanResponder (no new native library, works in Expo Go and on web), always paired with tap-to-place"
         }
       ]
     },
@@ -2343,6 +2375,11 @@
           "date": "2026-12-01",
           "status": "designed",
           "note": "Sprint 1 mockups approved by John"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2: first drag game (Racetrack) also plays by tapping the job, then the runner, and by keyboard on web"
         }
       ]
     },

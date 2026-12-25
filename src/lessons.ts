@@ -8,6 +8,8 @@ import { buildSortSteps, SortScene } from './scenes/SortScene';
 import { buildBinarySearchSteps, BinarySearchScene } from './scenes/BinarySearchScene';
 import { buildGraphSteps, GraphScene } from './scenes/GraphScene';
 import { BubbleGame } from './games/bubble/BubbleGame';
+import { buildRacetrackSteps, RacetrackScene } from './scenes/RacetrackScene';
+import { RacetrackGame } from './games/racetrack/RacetrackGame';
 import type { GameProps } from './game/types';
 import type { SpeedInfo } from './components/SpeedPanel';
 
@@ -39,6 +41,58 @@ export type Lesson = {
 };
 
 export const LESSONS: Lesson[] = [
+  {
+    id: 'racetrack',
+    place: 'Big O Racetrack',
+    icon: '🏁',
+    topic: 'Big O',
+    hook: 'Some ways of working stay fast even when the job gets huge.',
+    accent: C.tomato,
+    stage: '#FBEBD5',
+    stageH: 300,
+    build: buildRacetrackSteps,
+    Scene: RacetrackScene,
+    explain: [
+      'Big O describes how much work a job takes as the input grows. The input size is called n: the number of eggs, mailboxes, kids or lockers.',
+      'It is not about seconds on one computer. It is about the shape of the growth. Double n, and O(1) work stays the same, O(log n) work adds one step, O(n) work doubles, and O(n²) work quadruples.',
+      'That is why a smart idea matters most on big inputs. On 8 items every runner finishes quickly. On a million, the slow ones never catch up.',
+    ],
+    mapping: [
+      ['The track length', 'n, the input size'],
+      ['A runner', 'An algorithm'],
+      ['Steps to the finish', 'Running time'],
+      ['Flash teleports', 'O(1), constant'],
+      ['Halver jumps half of what is left', 'O(log n), logarithmic'],
+      ['Walker steps once per item', 'O(n), linear'],
+      ['Doubler runs back after every item', 'O(n²), quadratic'],
+    ],
+    costs: [
+      ['Flash', 'O(1)'],
+      ['Halver', 'O(log n)'],
+      ['Walker', 'O(n)'],
+      ['Doubler', 'O(n²)'],
+    ],
+    seenIn: 'Every stop in town. Each sort and search stop has a "How fast is it?" panel where these runners race again.',
+    rounds: [
+      [
+        { q: 'The track grows from 1,000 items to 2,000. How many more steps does Walker, O(n), need?', options: ['The same number', 'About twice as many', 'Four times as many'], answer: 1, why: 'Walker takes one step per item, so twice the items means twice the steps.' },
+        { q: 'Which job is an O(1) job, like Flash?', options: ['Grab egg 7 from the carton', 'Check every mailbox', 'Compare every pair of kids'], answer: 0, why: 'You reach straight into slot 7. The size of the carton does not matter.' },
+        { q: 'On a track 1,000 items long, about how many jumps does Halver need?', options: ['About 10', 'About 500', 'About 1,000'], answer: 0, why: 'Halving 1,000 again and again reaches 1 after about 10 halvings, because 2¹⁰ is 1,024.' },
+      ],
+      [
+        { q: 'With only 8 items, which is true?', options: ['Doubler never finishes', 'Every runner finishes before long', 'Walker beats Flash'], answer: 1, why: 'Doubler needs 64 steps on 8 items. Small inputs hide the difference. Big ones show it.' },
+        { q: 'Everyone at a party shakes hands with everyone else. Which runner is that?', options: ['Halver, O(log n)', 'Walker, O(n)', 'Doubler, O(n²)'], answer: 2, why: 'Each of the n guests shakes about n hands, so the work grows like n × n.' },
+        { q: 'n doubles. Whose work does not change at all?', options: ['Flash, O(1)', 'Halver, O(log n)', 'Walker, O(n)'], answer: 0, why: 'O(1) means the same amount of work however big n gets. Halver needs one more jump.' },
+      ],
+      [
+        { q: 'Finding a word in a sorted dictionary by opening it in the middle each time is like...', options: ['Flash', 'Halver', 'Doubler'], answer: 1, why: 'Every look throws away half of the pages that are left: O(log n).' },
+        { q: 'What does the n in O(n) stand for?', options: ['The number of seconds', 'The size of the input', 'The number of runners'], answer: 1, why: 'n is how many items the job works on: eggs, kids, mailboxes or lockers.' },
+        { q: 'At one step a second, Doubler takes about 12 days on 1,000 items. How long does Walker take?', options: ['About 17 minutes', 'About 6 days', 'About 1 second'], answer: 0, why: 'Walker needs 1,000 steps: 1,000 seconds is about 17 minutes.' },
+      ],
+    ],
+    Game: RacetrackGame,
+    playBlurb: 'Give every everyday job its runner, then call the finishing order. One clean round clears it.',
+  },
   {
     id: 'stack',
     place: 'Pancake Diner',

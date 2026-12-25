@@ -22,6 +22,37 @@ export type Primer = {
 };
 
 export const PRIMERS: Record<string, Primer> = {
+  racetrack: {
+    what: [
+      'Big O is a way to say how the work of a job grows as the input gets bigger. It ignores the exact seconds and keeps the shape of the growth.',
+      'The input size is called n. Doubling n leaves O(1) work the same, adds one step to O(log n), doubles O(n) and quadruples O(n²).',
+    ],
+    words: [
+      ['n', 'How many items the job works on: eggs, kids, mailboxes.'],
+      ['O(1), constant', 'The same work for 10 items or 10 million. Flash.'],
+      ['O(log n), logarithmic', 'Halve what is left each step. 1,000 items take about 10. Halver.'],
+      ['O(n), linear', 'One step per item. Twice the items, twice the work. Walker.'],
+      ['O(n²), quadratic', 'Every item meets every other item. Twice the items, four times the work. Doubler.'],
+      ['worst case', 'The most work the job can take for a given n. Big O usually means this.'],
+    ],
+    use: [
+      'Choosing between two ways to solve the same problem before writing it.',
+      'Guessing whether code that is fine on 100 items will still be fine on a million.',
+      'Spotting a loop inside a loop over the same items: that is often O(n²).',
+    ],
+    skip: 'Tiny inputs. On 8 items every runner finishes quickly, so pick the simplest code there.',
+    code: [
+      'int x = eggs[7];                 // O(1): one jump',
+      'for (int egg : eggs) count++;     // O(n): every item once',
+      'for (int a : kids)',
+      '    for (int b : kids) compare(a, b);  // O(n²): every pair',
+    ],
+    codeNote: 'A rule of thumb: one loop over the items is O(n), a loop inside a loop over the same items is O(n²).',
+    traps: [
+      'Thinking Big O is seconds. It is how the work grows, so a slow computer running O(n) still beats a fast one running O(n²) once n is big.',
+      'Keeping small parts. O(n + 5) and O(2n) are both just O(n): only the fastest-growing part counts.',
+    ],
+  },
   stack: {
     what: [
       'A stack is a collection where you can only add or remove things at one end, called the top.',

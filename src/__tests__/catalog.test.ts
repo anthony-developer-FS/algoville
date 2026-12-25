@@ -23,8 +23,13 @@ test('every lesson is in the catalog', () => {
   expect(isBuilt('hash-hotel')).toBe(false);
 });
 
+test('the Racetrack is suggested first (spec §5.2)', () => {
+  expect(nextSuggested(() => false)?.id).toBe('racetrack');
+  expect(isBuilt('racetrack')).toBe(true);
+});
+
 test('nextSuggested skips done and unbuilt stops', () => {
-  const done = new Set(['binary', 'sort']);
+  const done = new Set(['racetrack', 'binary', 'sort']);
   expect(nextSuggested((id) => done.has(id))?.id).toBe('linked');
   expect(nextSuggested(() => true)).toBeNull();
 });
