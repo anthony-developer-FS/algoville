@@ -249,6 +249,12 @@ Branch flow (John's proposal):
 
 Before any screen or flow is built, John sees and approves mockups of the screens and the app and user workflows. Each sprint starts with a design review step. Code for UI starts only after approval. Changes requested at that review go into the mockups first.
 
+Sprint 1 screens and flow ([mockups](https://claude.ai/artifact/CDQYNDzgGCofZyUBkYrBAR)) were approved by John on 2026-12-01, with no changes requested.
+
+### New features (John, 2026-12-01)
+
+Any feature added anywhere in the app from now on starts with a grill-me session with John, so its goals are clear before design. The approved sprint 1 scope above is not re-grilled.
+
 Every sprint ends with a playable build that can be released to `main`, and a short note of what changed. Each sprint also checks native: `npx expo export --platform android,ios` must compile. From the paid-access sprint on, the new stops are tried in a **development build** on a phone, because purchases don't work in Expo Go.
 
 ### One road, two launch exits

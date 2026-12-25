@@ -1,0 +1,36 @@
+import { HOODS, STOPS, stopsIn, isBuilt, nextSuggested, bonusOpen } from '../catalog';
+import { LESSONS } from '../lessons';
+
+const main = () => STOPS.filter((s) => s.hood !== 'bonus' && s.kind !== 'intro');
+
+test('catalog has 15 ds and 15 algo in the main town', () => {
+  expect(main().filter((s) => s.kind === 'ds')).toHaveLength(15);
+  expect(main().filter((s) => s.kind === 'algo')).toHaveLength(15);
+  expect(stopsIn('bonus')).toHaveLength(4);
+  expect(HOODS).toHaveLength(8);
+});
+
+test('ids are unique and existing lesson ids are kept', () => {
+  const ids = STOPS.map((s) => s.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  for (const id of ['stack', 'queue', 'linked', 'sort', 'binary', 'graph']) expect(ids).toContain(id);
+});
+
+test('every lesson is in the catalog', () => {
+  const ids = STOPS.map((s) => s.id);
+  for (const l of LESSONS) expect(ids).toContain(l.id);
+  expect(isBuilt('stack')).toBe(true);
+  expect(isBuilt('hash-hotel')).toBe(false);
+});
+
+test('nextSuggested skips done and unbuilt stops', () => {
+  const done = new Set(['binary', 'sort']);
+  expect(nextSuggested((id) => done.has(id))?.id).toBe('linked');
+  expect(nextSuggested(() => true)).toBeNull();
+});
+
+test('bonus opens only after all 30', () => {
+  const ids = main().map((s) => s.id);
+  expect(bonusOpen((id) => ids.slice(0, 29).includes(id))).toBe(false);
+  expect(bonusOpen((id) => ids.includes(id))).toBe(true);
+});
