@@ -7,8 +7,8 @@ import type { GameProps, GameRules } from '../../game/types';
 import { useGame } from '../../game/useGame';
 import { C, F } from '../../theme';
 import type { PickState } from './rules';
+import { TileStrip } from './TileStrip';
 
-const BOARD_H = 210;
 
 /** A quick-fire practice game: a question on the board, big answer buttons underneath. */
 export function PickGame({
@@ -17,10 +17,11 @@ export function PickGame({
   accent,
   stage,
   firstTip,
+  height = 210,
   onCleared,
   onWatchAgain,
   firstTime,
-}: GameProps & { rules: GameRules<PickState, string>; size: number; accent: string; stage: string; firstTip: string }) {
+}: GameProps & { rules: GameRules<PickState, string>; size: number; accent: string; stage: string; firstTip: string; height?: number }) {
   const { state, session, move, nextRound, startPractice, hint, guided, lastSay } = useGame(rules, size, { firstTime });
   const [tapped, setTapped] = useState<string | null>(null);
   const cleared = session.phase === 'cleared';
@@ -45,7 +46,7 @@ export function PickGame({
         say={state.done ? `${state.qs.length} out of ${state.qs.length}, no mistakes.` : say}
         accent={accent}
         stage={stage}
-        height={BOARD_H}
+        height={height}
         onNextRound={nextRound}
         onPractice={startPractice}
         onWatchAgain={onWatchAgain}
@@ -73,9 +74,19 @@ export function PickGame({
               </View>
             ) : q.big ? (
               <View style={{ backgroundColor: C.paper, borderWidth: 3, borderColor: C.ink, borderRadius: 16, paddingHorizontal: 18, paddingVertical: 10, transform: [{ rotate: '-1.5deg' }] }}>
-                <T v="display" style={{ fontSize: 30, lineHeight: 38, textAlign: 'center' }}>
+                <T v={q.big.length > 24 ? 'bodyBold' : 'display'} style={q.big.length > 24 ? { fontSize: 18, lineHeight: 25, textAlign: 'center' } : { fontSize: 30, lineHeight: 38, textAlign: 'center' }}>
                   {q.big}
                 </T>
+              </View>
+            ) : null}
+            {q.tiles ? <TileStrip tiles={q.tiles} /> : null}
+            {q.note ? (
+              <View style={{ marginTop: 8, backgroundColor: C.ink, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 }} accessible accessibilityLabel={q.note.join('. ')}>
+                {q.note.map((line, k) => (
+                  <T key={k} style={{ fontFamily: F.mono, fontSize: 13, lineHeight: 18 }} color={C.paper}>
+                    {line}
+                  </T>
+                ))}
               </View>
             ) : null}
           </View>

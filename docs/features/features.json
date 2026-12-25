@@ -948,6 +948,10 @@
         {
           "name": "Game",
           "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -1180,6 +1184,10 @@
         {
           "name": "Game",
           "status": "planned"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -1246,6 +1254,10 @@
         {
           "name": "Game",
           "status": "planned"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -1279,6 +1291,10 @@
         {
           "name": "Game",
           "status": "planned"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -1576,6 +1592,10 @@
         {
           "name": "Game",
           "status": "planned"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -2084,6 +2104,39 @@
           "date": "2026-12-25",
           "status": "built",
           "note": "Sprint 2, Racetrack PR"
+        }
+      ]
+    },
+    {
+      "id": "GAME-09",
+      "area": "GAME",
+      "name": "Practice games on every topic",
+      "description": "Every built stop gets a \"More practice\" list, not just the Racetrack, with two quick games that differ from the stop's main game. Pancake Diner: Serving Order and Top of the Pile. Corner Café: Front of the Line and Stack or Queue?. Train Yard: Follow the Hooks and Hook Fixer. Photo Day: After One Pass and Swap Counter. City Map: Ripple Order and Fewest Roads. A wrong move gets a one-line reason and a fresh round; they never change stars.",
+      "target": "Sprint 2",
+      "spec": "John's request in the project chat, 2026-12-25",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "status": "planned",
+          "note": "Asked for by John in the project chat (taken as the grill-me decision)"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2, practice games PR"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "A practice game",
+          "steps": [
+            "Open a stop",
+            "Pick a practice game",
+            "Tap answers or tiles in order",
+            "Wrong move: reason, fresh round",
+            "Practice cleared"
+          ]
         }
       ]
     },

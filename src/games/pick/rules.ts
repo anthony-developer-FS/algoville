@@ -8,11 +8,17 @@ export type PickQ = {
   code?: string[];
   /** Optional big text shown on the board, e.g. "O(3n + 2)". */
   big?: string;
+  /** Optional row of pieces drawn on the board: a pile (top first), a line (front first) or a chain (head first). */
+  tiles?: Tiles;
+  /** Optional short lines under the tiles, e.g. the moves to apply. */
+  note?: string[];
   options: { id: string; label: string }[];
   answer: string;
   why: string;
   right: string;
 };
+
+export type Tiles = { items: string[]; dir: 'pile' | 'line' | 'chain'; ends?: [string, string] };
 
 export type PickState = { qs: PickQ[]; i: number; done: boolean };
 

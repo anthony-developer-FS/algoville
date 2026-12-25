@@ -70,6 +70,8 @@ npx expo export --platform web
 npx expo export --platform android --platform ios --output-dir /tmp/native-check
 ```
 
+Then scan the PR's diff for security issues with the Claude Security skill (`/claude-security scan changes`), fix what it finds before the PR is merged, and report the scan result in the PR description. The scan needs Claude Code's workflows, which `.claude/settings.json` turns on (`enableWorkflows`).
+
 ## Design notes
 
 - Type: Bagel Fat One for display, Atkinson Hyperlegible for reading (designed for legibility), Victor Mono for code (its cursive italic marks comments; ligatures are off so learners see the characters they type).
@@ -93,6 +95,6 @@ Work flows one way: **feature branch → `develop` → `main` → `deploy`**.
 
 - Never push or open PRs straight to `main` or `deploy`; they only move forward by promotion PRs (`develop` → `main`, `main` → `deploy`).
 - GitHub Actions run only on pushes to `main` (`.github/workflows/pages.yml`), to save free-plan build minutes. Please don't add workflows that run on `develop`, `deploy`, every branch, or pull requests.
-- Run tests, the type check and the exports locally before opening a PR.
+- Run tests, the type check, the exports and the Claude Security scan of the PR's diff locally before opening a PR. The security scan runs in Claude Code, not in GitHub Actions.
 - The Pages workflow can also be run by hand from the Actions tab.
 - If Pages isn't on yet, turn it on in the repo under **Settings → Pages → Source: GitHub Actions**.

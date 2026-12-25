@@ -83,6 +83,30 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
     setPlay((g) => ({ ...g, clearedGain: gain }));
   };
 
+  // The "More practice" list, shown under the play button or the challenge button.
+  const practiceList = lesson.practice ? (
+    <View style={{ marginTop: 22, gap: 10 }}>
+      <T v="title" accessibilityRole="header">
+        More practice
+      </T>
+      <T v="small" color={C.shade}>
+        {lesson.practice.length === 3 ? 'Three' : lesson.practice.length === 2 ? 'Two' : 'More'} different games on the same idea. They don't change your stars, they just make it stick.
+      </T>
+      {lesson.practice.map((x) => (
+        <InkButton key={x.id} onPress={() => startPlay(x.id)} label={`Practice: ${x.name}. ${x.blurb}`} innerStyle={{ padding: 12, justifyContent: 'flex-start', gap: 12 }}>
+          <T style={{ fontSize: 28, lineHeight: 34 }}>{x.icon}</T>
+          <View style={{ flex: 1 }}>
+            <T v="title" style={{ fontSize: 18, lineHeight: 22 }}>
+              {x.name}
+            </T>
+            <T v="body">{x.blurb}</T>
+          </View>
+          {practiced.includes(x.id) ? <Icon name="check" size={22} /> : <T v="title">→</T>}
+        </InkButton>
+      ))}
+    </View>
+  ) : null;
+
   return (
     <View style={{ flex: 1 }}>
       <ScrollView ref={scroll} contentContainerStyle={styles.scroll}>
@@ -313,28 +337,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                       After you clear it: a {lesson.rounds[0].length}-question check for the third star.
                     </T>
                   )}
-                  {lesson.practice && (
-                    <View style={{ marginTop: 22, gap: 10 }}>
-                      <T v="title" accessibilityRole="header">
-                        More practice
-                      </T>
-                      <T v="small" color={C.shade}>
-                        Three different games on the same idea. They don't change your stars, they just make it stick.
-                      </T>
-                      {lesson.practice.map((x) => (
-                        <InkButton key={x.id} onPress={() => startPlay(x.id)} label={`Practice: ${x.name}. ${x.blurb}`} innerStyle={{ padding: 12, justifyContent: 'flex-start', gap: 12 }}>
-                          <T style={{ fontSize: 28, lineHeight: 34 }}>{x.icon}</T>
-                          <View style={{ flex: 1 }}>
-                            <T v="title" style={{ fontSize: 18, lineHeight: 22 }}>
-                              {x.name}
-                            </T>
-                            <T v="body">{x.blurb}</T>
-                          </View>
-                          {practiced.includes(x.id) ? <Icon name="check" size={22} /> : <T v="title">→</T>}
-                        </InkButton>
-                      ))}
-                    </View>
-                  )}
+                  {practiceList}
                 </Reveal>
               ) : (
                 <Reveal delay={540}>
@@ -343,6 +346,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                       Take the challenge
                     </T>
                   </InkButton>
+                  {practiceList}
                 </Reveal>
               )}
             </>
