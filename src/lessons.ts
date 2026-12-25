@@ -25,6 +25,21 @@ import { TrainGame } from './games/train/TrainGame';
 import { OnePassGame, SwapCounterGame } from './games/bubble/PracticeGames';
 import { FewestRoadsGame, RippleOrderGame } from './games/graph/PracticeGames';
 import { CityMapGame } from './games/citymap/CityMapGame';
+import { buildArraySteps, ArrayScene } from './scenes/ArrayScene';
+import { EggGame } from './games/eggs/EggGame';
+import { SlideCounterGame, SlotSpotterGame } from './games/eggs/PracticeGames';
+import { buildDynamicArraySteps, DynamicArrayScene } from './scenes/DynamicArrayScene';
+import { BusGame } from './games/bus/BusGame';
+import { CopyCounterGame, NextBusGame } from './games/bus/PracticeGames';
+import { buildGridSteps, GridScene } from './scenes/GridScene';
+import { TheaterGame } from './games/theater/TheaterGame';
+import { SeatSpotterGame, TicketMachineGame } from './games/theater/PracticeGames';
+import { buildLinearSearchSteps, LinearSearchScene } from './scenes/LinearSearchScene';
+import { MAIL_ACCENT, MAIL_STAGE, MailGame } from './games/mail/MailGame';
+import { CheckCounterGame, StopOrGoGame } from './games/mail/PracticeGames';
+import { buildHashSteps, HashScene } from './scenes/HashScene';
+import { HOTEL_ACCENT, HOTEL_STAGE, HotelGame } from './games/hotel/HotelGame';
+import { BunkBedsGame, RoomMachineGame } from './games/hotel/PracticeGames';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -176,6 +191,573 @@ export const LESSONS: Lesson[] = [
       { id: 'shrink', name: 'Shrink the Label', icon: '✂️', blurb: 'Turn O(3n + 2) into the runner it really is.', Game: ShrinkLabelGame },
     ],
     playBlurb: 'Give every everyday job its runner, then call the finishing order. One clean round clears it.',
+  },
+  {
+    id: 'egg-market',
+    place: 'Egg Market',
+    icon: '🥚',
+    topic: 'Array',
+    hook: 'Numbered slots in a row: reach any egg in one move.',
+    accent: '#B5651D',
+    stage: '#FFF4DC',
+    stageH: 260,
+    build: buildArraySteps,
+    Scene: ArrayScene,
+    Game: EggGame,
+    playBlurb: 'Run the egg stall: grab eggs by slot number, then squeeze a new egg in by sliding eggs from the end. One clean round clears it.',
+    pages: {
+      title: 'Arrays in four pages',
+      list: [
+        {
+          title: '1. Numbered slots',
+          body: [
+            'An array is a row of slots, all the same size, side by side. Each slot has a number called its index.',
+            'The first index is 0, not 1. So a carton of 6 slots is numbered 0 to 5, and the last index is always one less than the size.',
+          ],
+          table: [
+            ['Slot (index)', '0', '1', '2', '3'],
+            ['Egg', 'Brown', 'White', 'Blue', 'Gold'],
+          ],
+          takeaway: 'eggs[2] means "the egg in slot 2", which is the third egg. Blue.',
+        },
+        {
+          title: '2. One reach',
+          body: [
+            'Because every slot is the same size and they sit in a row, the computer can work out where slot 7 is with one sum: start of the carton + 7 × slot size. No walking along.',
+            'That is why reading or replacing any slot is O(1): just as quick in a carton of 6 as in a carton of a million.',
+          ],
+          table: [
+            ['Job', 'Steps for 6 eggs', 'Steps for 1,000,000'],
+            ['Read eggs[i]', '1', '1'],
+            ['Replace eggs[i]', '1', '1'],
+            ['Find the Gold egg (no idea where)', 'up to 6', 'up to 1,000,000'],
+          ],
+          takeaway: 'Knowing the index is the superpower. Knowing only what you want still means looking slot by slot.',
+        },
+        {
+          title: '3. Squeezing in',
+          body: [
+            'Slots can\'t stretch. To put a new egg into slot 1, every egg from slot 1 on slides one slot right first.',
+            'Always start from the end, sliding each egg into the empty slot next to it. Start from the front and you crush the egg next door.',
+          ],
+          table: [
+            ['Step', 'Carton (slots 0 to 5)', 'Slides'],
+            ['start', 'Brown White Blue Gold _ _', '0'],
+            ['Gold 3 → 4', 'Brown White Blue _ Gold _', '1'],
+            ['Blue 2 → 3', 'Brown White _ Blue Gold _', '2'],
+            ['White 1 → 2', 'Brown _ White Blue Gold _', '3'],
+            ['Pink into 1', 'Brown Pink White Blue Gold _', '3'],
+          ],
+          takeaway: 'Squeezing in costs one slide per egg after the slot: up to n slides, O(n). Adding at the end costs nothing.',
+        },
+        {
+          title: '4. An array in code',
+          body: ['Square brackets with an index read or write one slot. Making room means a loop that walks backwards from the end.'],
+          code: [
+            'eggs = ["Brown", "White", "Blue", "Gold", null, null]',
+            'x = eggs[2] // read slot 2: "Blue", O(1)',
+            'eggs[0] = "Cream" // replace slot 0, O(1)',
+            'for (i = 3; i >= 1; i--) // from the end...',
+            '  eggs[i + 1] = eggs[i] // ...slide each egg right',
+            'eggs[1] = "Pink" // the gap is ready',
+          ],
+          takeaway: 'Ready? The egg stall game and two practice games below put it to work.',
+        },
+      ],
+    },
+    explain: [
+      'An array is a row of numbered slots. The numbers are called indexes, and they start at 0.',
+      'Jumping to any index takes one step, however big the array. But putting something in the middle means sliding everything after it over by one.',
+    ],
+    mapping: [
+      ['Egg carton', 'Array'],
+      ['Slot number', 'Index (starts at 0)'],
+      ['Reaching into slot 2', 'eggs[2]'],
+      ['Sliding eggs to make room', 'Shifting elements'],
+    ],
+    costs: [
+      ['read or replace eggs[i]', 'O(1)'],
+      ['add at the end (with room)', 'O(1)'],
+      ['squeeze into the middle', 'O(n)'],
+      ['find an egg, index unknown', 'O(n)'],
+    ],
+    practice: [
+      { id: 'spot', name: 'Slot Spotter', icon: '🔢', blurb: 'Read eggs[3] off the carton, or say which slot an egg is in.', Game: SlotSpotterGame },
+      { id: 'slides', name: 'Slide Counter', icon: '↔️', blurb: 'Add or take out an egg. How many eggs have to slide?', Game: SlideCounterGame },
+    ],
+    seenIn: 'Almost everywhere: a list of high scores, the pixels in a photo, the letters in a word, and the rows of a spreadsheet.',
+    rounds: [
+      [
+        { q: 'A carton has eggs in slots 0, 1, 2 and 3. Which slot holds the first egg?', options: ['Slot 0', 'Slot 1', 'Slot 4'], answer: 0, why: 'Array indexes start at 0, so the first egg is eggs[0].' },
+        { q: 'How long does reading eggs[500] take in a carton of 1,000 eggs?', options: ['One step, same as eggs[0]', '500 steps', '1,000 steps'], answer: 0, why: 'The computer works out where slot 500 is with one sum and jumps straight there: O(1).' },
+        { q: 'You squeeze a new egg into slot 0 of a carton holding 5 eggs. How many eggs slide?', options: ['0', '1', '5'], answer: 2, why: 'Every egg from slot 0 on slides one slot right to make room: all 5.' },
+      ],
+      [
+        { q: 'An array has 10 slots. What is the index of the last one?', options: ['10', '9', '11'], answer: 1, why: 'Counting starts at 0, so 10 slots are numbered 0 to 9.' },
+        { q: 'To make room in slot 1, which egg slides first?', options: ['The egg in slot 1', 'The last egg', 'Any egg'], answer: 1, why: 'Start from the end and slide each egg into the empty slot next to it. Sliding slot 1 first would crush the egg in slot 2.' },
+        { q: 'Where is it cheapest to add an egg, if there is room?', options: ['At the front', 'In the middle', 'At the end'], answer: 2, why: 'Nothing sits after the end, so no egg has to slide: O(1).' },
+      ],
+      [
+        { q: 'eggs = [Brown, White, Blue]. What is eggs[1]?', options: ['Brown', 'White', 'Blue'], answer: 1, why: 'Index 1 is the second slot, because index 0 is the first.' },
+        { q: 'You want the Gold egg but don\'t know its slot. How long can finding it take?', options: ['One step', 'Up to n steps', 'Always exactly 2 steps'], answer: 1, why: 'Without the index you check slot after slot. That is O(n): searching, not reaching.' },
+        { q: 'What happens with eggs[6] in a carton of 6 slots?', options: ['You get the last egg', 'An error: there is no slot 6', 'You get the first egg'], answer: 1, why: 'The slots are 0 to 5. Asking for slot 6 is "index out of bounds", a classic bug.' },
+      ],
+    ],
+  },
+  {
+    id: 'bus-depot',
+    place: 'Bus Depot',
+    icon: '🚌',
+    topic: 'Dynamic array',
+    hook: 'When the bus is full, swap for one twice the size.',
+    accent: '#1D5F8A',
+    stage: '#E4F0F6',
+    stageH: 320,
+    build: buildDynamicArraySteps,
+    Scene: DynamicArrayScene,
+    Game: BusGame,
+    playBlurb: 'Run the depot: board riders, and when every seat is taken, pick the next bus and move everyone over. One clean round clears it.',
+    pages: {
+      title: 'Dynamic arrays in four pages',
+      list: [
+        {
+          title: '1. A bus that fills up',
+          body: [
+            'An array has a fixed number of slots, like seats on a bus. But often you don\'t know how many riders are coming.',
+            'A dynamic array keeps two numbers: the capacity (how many seats the bus has) and the size (how many riders are aboard). While size is less than capacity, a new rider just takes the next seat.',
+          ],
+          table: [
+            ['Seat', '0', '1', '2', '3'],
+            ['Rider', 'Ava', 'Ben', 'Cleo', '(free)'],
+          ],
+          takeaway: 'Size 3, capacity 4. Boarding at the end is one move while there is a free seat.',
+        },
+        {
+          title: '2. The swap',
+          body: [
+            'When every seat is taken, the seats can\'t stretch. So a new, bigger bus pulls up, and every rider moves over to the same seat number, one at a time.',
+            'Each move is a copy. A swap with n riders aboard costs n copies, so that one boarding is O(n). Only then does the new rider get on.',
+          ],
+          table: [
+            ['Step', 'Old bus (2)', 'New bus (4)', 'Copies'],
+            ['full', 'Ava Ben', '_ _ _ _', '0'],
+            ['Ava moves', '_ Ben', 'Ava _ _ _', '1'],
+            ['Ben moves', '_ _', 'Ava Ben _ _', '2'],
+            ['Cleo boards', '(gone)', 'Ava Ben Cleo _', '2'],
+          ],
+          takeaway: 'Board before the swap and there is no seat. Swap first, then board.',
+        },
+        {
+          title: '3. Why double?',
+          body: [
+            'If the new bus had just one more seat, it would be full again after the very next rider, and everyone would move again. Every boarding would copy the whole bus.',
+            'Doubling makes swaps rare. Each swap copies everyone, but then that many riders board free. Spread out, it is less than two copies per rider: O(1) on average, called amortized O(1).',
+          ],
+          table: [
+            ['Riders', 'Copies, one seat bigger', 'Copies, double'],
+            ['5', '9', '6'],
+            ['100', '4,949', '126'],
+            ['1,000', '499,499', '1,022'],
+          ],
+          takeaway: 'Grow by a multiple, never by a fixed amount. (Starting from 2 seats.)',
+        },
+        {
+          title: '4. A dynamic array in code',
+          body: ['Python\'s list and Java\'s ArrayList are dynamic arrays: they grow for you. Under the hood, adding looks like this.'],
+          code: [
+            'if size == capacity: // the bus is full',
+            '  bigger = new array(capacity * 2) // double it',
+            '  for i in 0 .. size - 1: bigger[i] = seats[i] // copy',
+            '  seats = bigger; capacity = capacity * 2',
+            'seats[size] = rider // board at the end',
+            'size = size + 1',
+          ],
+          takeaway: 'Ready? The depot game and two practice games below put it to work.',
+        },
+      ],
+    },
+    explain: [
+      'A dynamic array is an array that can grow. It has a capacity (seats on the bus) and a size (riders aboard).',
+      'Adding at the end takes one step while there is room. When it is full, it moves everything into a new array twice as big. That copy is slow, but it happens so rarely that adding is O(1) on average.',
+    ],
+    mapping: [
+      ['Bus', 'Array underneath'],
+      ['Seats on the bus', 'Capacity'],
+      ['Riders aboard', 'Size'],
+      ['Swapping to a bigger bus', 'Resizing (copy into a new array)'],
+      ['Twice the seats', 'Doubling the capacity'],
+    ],
+    costs: [
+      ['add at the end, with room', 'O(1)'],
+      ['add that triggers a swap', 'O(n)'],
+      ['add at the end, on average', 'O(1) amortized'],
+      ['read or replace seat i', 'O(1)'],
+    ],
+    practice: [
+      { id: 'next-bus', name: 'Next Bus', icon: '🚏', blurb: 'A rider is waiting. Board now, or swap first? And how big is the next bus?', Game: NextBusGame },
+      { id: 'copies', name: 'Copy Counter', icon: '🧮', blurb: 'Count the copies a swap takes, and see why doubling beats one seat at a time.', Game: CopyCounterGame },
+    ],
+    seenIn: 'Every growing list in an app: Python lists, Java ArrayLists, JavaScript arrays, your chat history and a shopping cart.',
+    rounds: [
+      [
+        { q: 'A bus has 4 seats and 4 riders. A new rider arrives. What happens first?', options: ['The rider squeezes in', 'Swap to a bigger bus and move everyone', 'The rider waits forever'], answer: 1, why: 'Every seat is taken and seats can\'t stretch, so the bus swaps first. Then the rider boards.' },
+        { q: 'The 4-seat bus is full. How many seats should the next bus have?', options: ['5', '8', '4'], answer: 1, why: 'Double it. A 5-seat bus would be full again after one more rider, and everyone would move again.' },
+        { q: 'Swapping a full 8-seat bus for a 16-seat bus takes how many copies?', options: ['1', '8', '16'], answer: 1, why: 'Each of the 8 riders moves over once. The empty seats on the new bus need no copying.' },
+      ],
+      [
+        { q: 'A bus has 8 seats and 5 riders. What is its size?', options: ['5', '8', '3'], answer: 0, why: 'Size is how many riders are aboard. 8 is the capacity: the seats.' },
+        { q: 'How long does boarding take when there is a free seat?', options: ['One move, O(1)', 'One move per rider aboard, O(n)', 'It depends on the bus color'], answer: 0, why: 'The rider takes the next free seat at the end. Nobody else moves.' },
+        { q: 'Why not grow by just one seat each time?', options: ['It wastes seats', 'Every new rider would trigger a full copy', 'Buses only come in even sizes'], answer: 1, why: 'One seat bigger is full again right away, so each boarding copies everyone: about n²/2 copies in all.' },
+      ],
+      [
+        { q: 'Starting from 1 seat and doubling, how many seats after 3 swaps?', options: ['4', '8', '6'], answer: 1, why: '1 → 2 → 4 → 8.' },
+        { q: 'With doubling, about how many copies does it take to board 1,000 riders?', options: ['About 1,000', 'About 500,000', 'About 1,000,000'], answer: 0, why: 'Swaps at 1, 2, 4 … 512 add up to 1,023 copies: about one per rider. That is amortized O(1).' },
+        { q: 'A rider tries to board while two riders are still moving to the new bus. Is that OK?', options: ['Yes, any seat will do', 'No: finish the swap first', 'Yes, on the old bus'], answer: 1, why: 'Boarding before the swap is finished is the classic slip. Move everyone over, then board.' },
+      ],
+    ],
+  },
+  {
+    id: 'theater',
+    place: 'Theater',
+    icon: '🎭',
+    topic: '2D grid',
+    hook: 'Row first, then seat. Or one number that counts them all.',
+    accent: '#8E1B3A',
+    stage: '#FBE9EC',
+    stageH: 380,
+    build: buildGridSteps,
+    Scene: GridScene,
+    Game: TheaterGame,
+    playBlurb: 'Work the door: seat each guest by their ticket, first by row and seat, then by a single number. One clean round clears it.',
+    pages: {
+      title: '2D grids in four pages',
+      list: [
+        {
+          title: '1. Rows and seats',
+          body: [
+            'The egg carton was one row of slots. A theater has many rows, and every row has the same number of seats. That is a 2D grid: a table of rows and columns.',
+            'To name one seat you need two numbers: which row, then which seat in that row. Both count from 0. Row 0 is by the stage; seat 0 is on the left.',
+          ],
+          table: [
+            ['', 'seat 0', 'seat 1', 'seat 2', 'seat 3'],
+            ['row 0', '·', '·', '·', 'Cy'],
+            ['row 1', '·', '·', 'Ada', '·'],
+            ['row 2', 'Bo', '·', '·', '·'],
+          ],
+          takeaway: 'seats[1][2] is Ada: row 1, then seat 2. One jump, O(1).',
+        },
+        {
+          title: '2. Row first, then seat',
+          body: [
+            'The order of the two numbers matters. seats[0][3] is the front row, far right. seats[3][0] would be a fourth row, which this hall doesn\'t have.',
+            'Swapping the two is the most common grid slip. In code, grid[r][c] picks row r first; the c only means something inside that row.',
+          ],
+          table: [
+            ['Ticket', 'Means', 'Not'],
+            ['row 0, seat 3', 'front row, far right', 'row 3, seat 0'],
+            ['row 2, seat 1', 'back row, second seat', 'row 1, seat 2'],
+          ],
+          takeaway: 'Read it like a sentence: which row, then how far along.',
+        },
+        {
+          title: '3. One long line',
+          body: [
+            'Memory is not a table. It is one long line of slots. So a grid is stored row after row: all of row 0, then all of row 1, and so on. This is called row-major order.',
+            'To find a seat\'s spot in the line, skip the full rows before it, then step in: number = row × width + seat. To go back, divide by the width: the whole part is the row and the remainder is the seat.',
+          ],
+          table: [
+            ['Seat', 'Sum', 'Number'],
+            ['row 1, seat 2', '1 × 4 + 2', '6'],
+            ['row 2, seat 1', '2 × 4 + 1', '9'],
+            ['number 9', '9 ÷ 4 = 2 r 1', 'row 2, seat 1'],
+          ],
+          takeaway: 'Use the width (seats per row), never the number of rows.',
+        },
+        {
+          title: '4. A grid in code',
+          body: ['A grid is an array of rows, and each row is an array of seats. Two loops, one inside the other, visit every seat: rows × width steps.'],
+          code: [
+            'seats = new String[3][4] // 3 rows of 4 seats',
+            'seats[1][2] = "Ada" // row 1, seat 2: O(1)',
+            'for r in 0 .. rows - 1: // each row',
+            '  for c in 0 .. width - 1: // each seat in it',
+            '    look at seats[r][c] // rows × width in all',
+            'row = 9 / 4; seat = 9 % 4 // number 9 is row 2, seat 1',
+          ],
+          takeaway: 'Ready? The theater game and two practice games below put it to work.',
+        },
+      ],
+    },
+    explain: [
+      'A 2D grid is a table of rows and columns, like the seats in a theater. You name a spot with two numbers, the row first and then the column, both counting from 0.',
+      'Underneath, the grid is one long array, row after row. Spot (row, col) lives at row × width + col, so reaching any spot is one jump: O(1). Visiting every spot takes rows × width steps.',
+    ],
+    mapping: [
+      ['Theater hall', '2D array (grid)'],
+      ['Row number', 'First index, row'],
+      ['Seat number in the row', 'Second index, column'],
+      ['Seats per row', 'Width (number of columns)'],
+      ['Single-number ticket', 'Position in memory: row × width + col'],
+    ],
+    costs: [
+      ['read or write seats[r][c]', 'O(1)'],
+      ['number to row and seat (÷ and %)', 'O(1)'],
+      ['visit every seat', 'O(rows × width)'],
+      ['find a guest with no ticket', 'O(rows × width)'],
+    ],
+    practice: [
+      { id: 'seat-spotter', name: 'Seat Spotter', icon: '🪑', blurb: 'Read a seating chart: who sits where, by row and seat, without swapping them.', Game: SeatSpotterGame },
+      { id: 'ticket-machine', name: 'Ticket Machine', icon: '🎟️', blurb: 'Turn a single ticket number into a row and seat, and back again.', Game: TicketMachineGame },
+    ],
+    seenIn: 'Spreadsheets, game boards like chess and tic-tac-toe, the pixels of every photo on your phone, maps made of tiles and seat pickers for cinemas and flights.',
+    rounds: [
+      [
+        { q: 'A ticket says row 2, seat 3. Which number comes first when you look it up?', options: ['The row: find row 2, then seat 3', 'The seat: find seat 3, then row 2', 'Either, it doesn\'t matter'], answer: 0, why: 'Row first, then seat. grid[2][3] and grid[3][2] are different seats.' },
+        { q: 'A hall has 5 rows of 8 seats. How many seats in all?', options: ['13', '40', '58'], answer: 1, why: 'Every one of the 5 rows has 8 seats: 5 × 8 = 40.' },
+        { q: 'Rows count from 0. Which row is right by the stage?', options: ['Row 1', 'Row 0', 'The last row'], answer: 1, why: 'Like the egg carton, the first row is row 0.' },
+      ],
+      [
+        { q: 'Each row has 4 seats, numbered row by row from 0. What number is row 1, seat 2?', options: ['6', '3', '9'], answer: 0, why: 'Skip one full row of 4, then go 2 in: 1 × 4 + 2 = 6.' },
+        { q: 'Each row has 6 seats. Ticket 15 is in which row and seat?', options: ['Row 3, seat 2', 'Row 2, seat 3', 'Row 1, seat 5'], answer: 1, why: '15 ÷ 6 = 2 remainder 3: row 2, seat 3. Row 3, seat 2 is the swap.' },
+        { q: 'How long does it take to reach seats[3][5] in a big grid?', options: ['One jump, O(1)', 'One step per seat before it, O(n)', 'It depends on who is sitting there'], answer: 0, why: 'The spot is worked out with row × width + seat, then it is one jump, just like an array.' },
+      ],
+      [
+        { q: 'A hall has 4 rows of 6 seats. Ticket 14: someone divides by 4. What goes wrong?', options: ['Nothing, 4 is fine', 'They get the wrong seat: divide by the 6 seats in a row', 'They get the right row but wrong seat number'], answer: 1, why: 'Rows are 6 seats long, so 14 ÷ 6 = 2 remainder 2: row 2, seat 2. Dividing by the number of rows gives row 3, seat 2.' },
+        { q: 'Two loops visit every seat in 10 rows of 20. How many seats get looked at?', options: ['30', '200', '20'], answer: 1, why: 'The inner loop runs 20 times for each of the 10 rows: 10 × 20 = 200.' },
+        { q: 'In memory, a grid is stored as…', options: ['One long line, row after row', 'A real table with rows and columns', 'One line, column after column, always'], answer: 0, why: 'Memory is one long line. Most languages lay the grid out row by row: row-major order.' },
+      ],
+    ],
+  },
+  {
+    id: 'mail-street',
+    place: 'Mail Street',
+    icon: '📬',
+    topic: 'Linear search',
+    hook: 'No order? Then check every box, one by one, until you find it.',
+    accent: MAIL_ACCENT,
+    stage: MAIL_STAGE,
+    stageH: 330,
+    build: buildLinearSearchSteps,
+    Scene: LinearSearchScene,
+    Game: MailGame,
+    playBlurb: 'Be the mail carrier: open the boxes in order, stop at the letter, or check them all and say "not here". One clean round clears it.',
+    speed: {
+      best: { growth: 'o1', plain: 'Lucky: the letter is in box 0, so one check.' },
+      average: { growth: 'n', plain: 'The letter could be anywhere, so about half the boxes.' },
+      worst: { growth: 'n', plain: 'In the last box, or not there at all: every box gets checked.' },
+      space: 'O(1) extra: just remember which box you are on.',
+      example: '1,000,000 mailboxes: up to 1,000,000 checks.',
+      race: [
+        { label: 'Linear search', growth: 'n' },
+        { label: 'Binary search (sorted boxes)', growth: 'logn' },
+      ],
+    },
+    pages: {
+      title: 'Linear search in four pages',
+      list: [
+        {
+          title: '1. One box at a time',
+          body: [
+            'Linear search is the simplest search there is: start at the first item, check it, then the next, and keep going until you find what you want.',
+            'It works on any list, in any order. That is its superpower. When the items are jumbled, nothing about one box tells you where the letter is, so checking them in turn is the only honest way.',
+          ],
+          table: [
+            ['Box', '0', '1', '2', '3', '4', '5', '6'],
+            ['Letter', 'Bo', 'Ezra', 'Ada', 'Dot', 'Gil', 'Cy', 'Flo'],
+            ['Looking for Dot', 'no', 'no', 'no', 'yes!', '', '', ''],
+          ],
+          takeaway: "Dot's letter is in box 3, so finding it takes 4 checks: boxes 0, 1, 2 and 3.",
+        },
+        {
+          title: '2. Two ways to finish',
+          body: [
+            'A search ends in one of two ways. Either you find the item and stop right there, or you reach the end of the list without it and answer "not here".',
+            'Both ways have a trap. Keep opening boxes after the find and you waste work. Say "not here" before the last box and you might be wrong: the letter could be in a box you never opened.',
+          ],
+          table: [
+            ['What happened', 'Do', 'Not'],
+            ['Box holds the letter', 'Stop: found it', 'Open the next box'],
+            ['Box holds someone else\'s', 'Open the next box', 'Skip ahead'],
+            ['Last box, still no letter', 'Say "not here"', 'Give up halfway'],
+          ],
+          takeaway: 'Stop at the find. Only say "not here" after the very last box.',
+        },
+        {
+          title: '3. Lucky, average, unlucky',
+          body: [
+            'How long it takes depends on where the item is. In box 0 it is one check. In the last box, or missing, it is every box. On average, about half.',
+            'Big O looks at the worst case and how it grows: double the street, double the checks. That is O(n), Walker from the Racetrack.',
+          ],
+          table: [
+            ['Boxes', 'Best', 'Average', 'Worst'],
+            ['7', '1', 'about 4', '7'],
+            ['1,000', '1', 'about 500', '1,000'],
+            ['1,000,000', '1', 'about 500,000', '1,000,000'],
+          ],
+          takeaway: 'Missing items always cost the most: you have to check everything to be sure.',
+        },
+        {
+          title: '4. Linear search in code',
+          body: ['One loop over the list. Return the position as soon as it matches; if the loop ends, return -1, the usual way to say "not here".'],
+          code: [
+            'for i in 0 .. n - 1: // box 0, box 1, ...',
+            '  if boxes[i] == want: // look at this one',
+            '    return i // found it: stop now',
+            'return -1 // checked them all: not here',
+          ],
+          takeaway: 'Ready? The mail game and two practice games below put it to work.',
+        },
+      ],
+    },
+    explain: [
+      'Linear search checks the items of a list one by one, in order, until it finds the one it wants or runs out of items.',
+      'It works on any list, sorted or not. The cost is one check per item in the worst case: O(n). When the list is sorted, binary search (Locker Hall) can skip most of it.',
+    ],
+    mapping: [
+      ['Mailboxes on the street', 'Array (list)'],
+      ['Box number', 'Index, from 0'],
+      ['Opening a box', 'Comparing one item: boxes[i] == want'],
+      ['Found it! Stop', 'return i'],
+      ['Not on this street', 'return -1'],
+    ],
+    costs: [
+      ['letter in box 0 (best)', 'O(1)'],
+      ['letter somewhere (average)', 'O(n)'],
+      ['last box or missing (worst)', 'O(n)'],
+      ['extra space', 'O(1)'],
+    ],
+    practice: [
+      { id: 'check-counter', name: 'Check Counter', icon: '🔢', blurb: 'How many boxes does the carrier open: to find a letter, to prove it missing, at best and at worst?', Game: CheckCounterGame },
+      { id: 'stop-or-go', name: 'Stop or Keep Going?', icon: '✉️', blurb: 'Some boxes are open. Stop, open the next one, or say "not here"?', Game: StopOrGoGame },
+    ],
+    seenIn: 'Ctrl+F on a web page, scrolling your contacts for a name, checking a short to-do list, finding a song in a playlist you never sorted, and inside many programs whenever a list is small or jumbled.',
+    rounds: [
+      [
+        { q: 'The letters are in no order. Which box does linear search open first?', options: ['Box 0, the first one', 'The middle box', 'A random box'], answer: 0, why: 'It starts at the beginning and goes in order, so no box gets skipped.' },
+        { q: 'Dot\'s letter is in box 3. How many boxes get opened?', options: ['3', '4', 'All of them'], answer: 1, why: 'Boxes 0, 1, 2 and 3: four checks. Counting starts at 0, so it\'s one more than the box number.' },
+        { q: 'Box 2 holds the letter you want. What do you do?', options: ['Stop: found it', 'Open the rest to be sure', 'Go back to box 0'], answer: 0, why: 'The job is done. Every box after the find is wasted work.' },
+      ],
+      [
+        { q: 'A street has 10 boxes and the letter isn\'t there. How many checks before you can say "not here"?', options: ['5', '9', '10'], answer: 2, why: 'Until the last box is open, the letter could still be in it. All 10.' },
+        { q: 'What is the worst case for linear search on n items?', options: ['O(1)', 'O(log n)', 'O(n)'], answer: 2, why: 'In the last box or missing: one check per item, so it grows in step with n.' },
+        { q: 'Why can\'t you skip boxes on Mail Street?', options: ['The letters are in no order, so any skipped box could hold it', 'Skipping is against the rules of the road', 'You can, it saves time'], answer: 0, why: 'With no order, one box tells you nothing about the others.' },
+      ],
+      [
+        { q: 'A search of 500 boxes takes at most 500 checks. What about 1,000 boxes?', options: ['501', '1,000', '1,000,000'], answer: 1, why: 'One check per box: double the boxes, double the worst case. O(n).' },
+        { q: 'The boxes are sorted by name. Which search is usually faster?', options: ['Linear search', 'Binary search: peek in the middle, drop half', 'They are always the same'], answer: 1, why: 'Sorted data lets binary search (Locker Hall) throw away half each time: O(log n).' },
+        { q: 'Linear search returns -1. What does that mean?', options: ['The item was in box -1', 'The item is not in the list', 'The list is empty, always'], answer: 1, why: '-1 is not a real position, so code uses it to say "checked everything, not here".' },
+      ],
+    ],
+  },
+  {
+    id: 'hash-hotel',
+    place: 'Hash Hotel',
+    icon: '🏨',
+    topic: 'Hash table',
+    hook: 'A machine turns your name into your room number. No searching the halls.',
+    accent: HOTEL_ACCENT,
+    stage: HOTEL_STAGE,
+    stageH: 350,
+    build: buildHashSteps,
+    Scene: HashScene,
+    Game: HotelGame,
+    playBlurb: 'Work the front desk: run the machine to check guests in, put collisions on the bunk bed, then answer "is X staying here?" by opening one room. One clean round clears it.',
+    pages: {
+      title: 'Hash tables in four pages',
+      list: [
+        {
+          title: '1. A machine for rooms',
+          body: [
+            'On Mail Street, finding a letter meant opening box after box. A hash table skips the search. A little machine, the hash function, turns each name into a slot number, so you go straight there.',
+            'Hash Hotel\'s machine works in two steps. First, letters to a number: A = 1, B = 2 … Z = 26, all added up. Second, that number mod the rooms: divide by how many rooms there are and keep the remainder.',
+          ],
+          table: [
+            ['Guest', 'Letters', 'Sum', 'mod 5', 'Room'],
+            ['Ada', '1 + 4 + 1', '6', '6 ÷ 5 = 1 r 1', '1'],
+            ['Bo', '2 + 15', '17', '17 ÷ 5 = 3 r 2', '2'],
+            ['Kit', '11 + 9 + 20', '40', '40 ÷ 5 = 8 r 0', '0'],
+          ],
+          takeaway: 'Same name in, same room out, every time. The remainder always fits: 0 up to rooms − 1.',
+        },
+        {
+          title: '2. Collisions and bunk beds',
+          body: [
+            'Different names can land on the same room. Cy adds up to 28 and Flo to 33, and with 5 rooms both leave a remainder of 3. That is a collision, and every hash table has them.',
+            'Hash Hotel handles it with bunk beds: each room keeps a little list, and the new guest joins the list in their own room. This is called chaining. Moving Flo to some empty room would break the machine\'s promise, and nobody could find Flo again.',
+          ],
+          table: [
+            ['Room', '0', '1', '2', '3', '4'],
+            ['Guests', 'Kit', 'Ada', 'Bo', 'Cy → Flo', ''],
+          ],
+          takeaway: 'A collision is not an error. The guest shares the right room; they never wander.',
+        },
+        {
+          title: '3. One look',
+          body: [
+            'To find a guest, run the machine and open that one room. Check its short list and you are done. Is Gil staying here? 28 mod 5 = 3, room 3 has Cy and Flo, so no. One room proves it.',
+            'That is why hash tables are fast: about one step, O(1) on average, however many guests there are. The catch: if the machine is bad, or the rooms get crowded, the lists grow long. Real tables add rooms and re-run the machine for everyone (rehashing) to keep lists short.',
+          ],
+          table: [
+            ['Question', 'Rooms opened', 'Answer'],
+            ['Is Flo here?', 'room 3', 'yes, top bunk'],
+            ['Is Gil here?', 'room 3', 'no'],
+            ['Is Bo here?', 'room 2', 'yes'],
+          ],
+          takeaway: 'Never search other rooms. If the guest is not in their room, they are not in the hotel.',
+        },
+        {
+          title: '4. A hash table in code',
+          body: ['An array of lists, one per room. The hash function picks the list; adding and finding only touch that one list.'],
+          code: [
+            'rooms = array of 5 empty lists',
+            'room(name) = sum of letters mod 5 // the machine',
+            'add(name): rooms[room(name)].append(name) // collisions chain',
+            'has(name): return name in rooms[room(name)] // one room',
+          ],
+          takeaway: 'Ready? The hotel game and two practice games below put it to work.',
+        },
+      ],
+    },
+    explain: [
+      'A hash table stores items in an array of slots. A hash function turns each key, like a name, into a slot number, so adding or finding an item goes straight to one slot.',
+      'When two keys land on the same slot (a collision), the slot keeps a short list of both: chaining. With a good hash function and enough slots, the lists stay short, so add, find and remove take O(1) on average.',
+    ],
+    mapping: [
+      ['The hotel', 'Hash table'],
+      ['Room numbers', 'Slots (buckets), from 0'],
+      ['Front-desk machine', 'Hash function'],
+      ['Letters added up, mod the rooms', 'hash(key) % number of slots'],
+      ['Bunk beds in one room', 'Chaining: a list per slot'],
+      ['"Is X staying here?"', 'Lookup: contains(key)'],
+    ],
+    costs: [
+      ['check in a guest (average)', 'O(1)'],
+      ['find a guest (average)', 'O(1)'],
+      ['everyone in one room (worst)', 'O(n)'],
+      ['add rooms and rehash everyone', 'O(n), but rare'],
+    ],
+    practice: [
+      { id: 'room-machine', name: 'Room Machine', icon: '🧮', blurb: 'Run the front-desk machine by hand: add up the letters, mod the rooms, and spot who will collide.', Game: RoomMachineGame },
+      { id: 'bunk-beds', name: 'Bunk Beds', icon: '🛏️', blurb: 'Collisions and lookups: where does the second guest sleep, and how many rooms do you open?', Game: BunkBedsGame },
+    ],
+    seenIn: 'Your phone\'s contacts finding a name instantly, a dictionary in Python, a Map in JavaScript, a HashMap in Java, a browser remembering which links you visited, and every login system checking a username.',
+    rounds: [
+      [
+        { q: 'What does the front-desk machine do?', options: ['Turns a name into a room number', 'Sorts the guests by name', 'Opens every room until it finds you'], answer: 0, why: 'That is the hash function: name in, room number out. No searching.' },
+        { q: 'A name adds up to 17 and the hotel has 5 rooms. Which room?', options: ['Room 3', 'Room 2', 'Room 17'], answer: 1, why: '17 ÷ 5 = 3 remainder 2. The remainder is the room. 3 is only how many times 5 goes in.' },
+        { q: 'Two guests get the same room number. What is that called?', options: ['A collision', 'A crash', 'A sort'], answer: 0, why: 'Different keys, same slot: a collision. Every hash table has them.' },
+      ],
+      [
+        { q: 'Flo\'s room already has Cy in it. Where does Flo go?', options: ['The next empty room', 'Flo\'s own room, on the bunk bed', 'Flo is turned away'], answer: 1, why: 'The machine always says the same room. Flo joins that room\'s list (chaining), or nobody could find Flo in one look.' },
+        { q: 'Gil\'s room is room 3, and room 3 has no Gil. Is Gil staying here?', options: ['No', 'Maybe: check the other rooms', 'Yes, in another room'], answer: 0, why: 'If Gil were here, the machine says Gil would be in room 3. One room proves it.' },
+        { q: 'With short lists in every room, how long does a lookup take?', options: ['O(n): every room', 'O(1) on average', 'O(log n)'], answer: 1, why: 'Run the machine, open one room, read a couple of names: about the same work for 10 guests or 10 million.' },
+      ],
+      [
+        { q: 'A bad machine sends every guest to room 0. What happens to lookups?', options: ['Still O(1)', 'They become O(n): one long list', 'They stop working'], answer: 1, why: 'Room 0\'s list holds everyone, so finding a guest means reading down it, like Mail Street.' },
+        { q: '40 guests in 8 rooms, spread evenly. How long is each room\'s list?', options: ['5', '8', '40'], answer: 0, why: '40 ÷ 8 = 5. Guests ÷ rooms is the load factor; keep it small and lookups stay quick.' },
+        { q: 'The rooms are getting crowded. What do real hash tables do?', options: ['Add more rooms and re-run the machine for everyone', 'Stop letting guests in', 'Sort every room'], answer: 0, why: 'That is rehashing. It costs O(n) once in a while, but it keeps every list short.' },
+      ],
+    ],
   },
   {
     id: 'stack',

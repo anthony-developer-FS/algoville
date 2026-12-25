@@ -20,7 +20,8 @@ test('every lesson is in the catalog', () => {
   const ids = STOPS.map((s) => s.id);
   for (const l of LESSONS) expect(ids).toContain(l.id);
   expect(isBuilt('stack', BUILT_IDS)).toBe(true);
-  expect(isBuilt('hash-hotel', BUILT_IDS)).toBe(false);
+  expect(isBuilt('hash-hotel', BUILT_IDS)).toBe(true);
+  expect(isBuilt('fruit-stand', BUILT_IDS)).toBe(false);
 });
 
 test('the Racetrack is suggested first (spec §5.2)', () => {
@@ -29,7 +30,12 @@ test('the Racetrack is suggested first (spec §5.2)', () => {
 });
 
 test('nextSuggested skips done and unbuilt stops', () => {
-  const done = new Set(['racetrack', 'binary', 'sort']);
+  expect(nextSuggested((id) => id === 'racetrack', BUILT_IDS)?.id).toBe('egg-market');
+  expect(nextSuggested((id) => id === 'racetrack' || id === 'egg-market', BUILT_IDS)?.id).toBe('bus-depot');
+  expect(nextSuggested((id) => ['racetrack', 'egg-market', 'bus-depot'].includes(id), BUILT_IDS)?.id).toBe('theater');
+  expect(nextSuggested((id) => ['racetrack', 'egg-market', 'bus-depot', 'theater'].includes(id), BUILT_IDS)?.id).toBe('mail-street');
+  expect(nextSuggested((id) => ['racetrack', 'egg-market', 'bus-depot', 'theater', 'mail-street', 'binary'].includes(id), BUILT_IDS)?.id).toBe('hash-hotel');
+  const done = new Set(['racetrack', 'egg-market', 'bus-depot', 'theater', 'mail-street', 'binary', 'hash-hotel', 'sort']);
   expect(nextSuggested((id) => done.has(id), BUILT_IDS)?.id).toBe('linked');
   expect(nextSuggested(() => true, BUILT_IDS)).toBeNull();
 });

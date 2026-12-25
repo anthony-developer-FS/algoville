@@ -124,6 +124,540 @@ for (const n of [8, 1000]) {
 n = 1000: Flash 1, Halver 10, Walker 1000, Doubler 1000000`,
     },
   },
+  'egg-market': {
+    file: 'EggMarket',
+    blurb: 'Egg Market in code: grab eggs[2], then squeeze Pink into slot 1 by sliding eggs from the end.',
+    java: {
+      code: `import java.util.Arrays;
+
+public class EggMarket {
+    public static void main(String[] args) {
+        String[] eggs = {"Brown", "White", "Blue", "Gold", null, null};
+        System.out.println("eggs[2] is " + eggs[2]);  // one reach, O(1)
+        System.out.println("eggs[0] is " + eggs[0]);
+
+        int count = 4;                         // eggs in the carton
+        int slides = 0;
+        for (int i = count - 1; i >= 1; i--) { // start from the end
+            eggs[i + 1] = eggs[i];             // slide one slot right
+            slides++;
+        }
+        eggs[1] = "Pink";                      // slot 1 is free now
+        count++;
+
+        System.out.println("Slides: " + slides);
+        System.out.println(Arrays.toString(eggs));
+        System.out.println("eggs[3] is now " + eggs[3]);
+    }
+}`,
+      output: `eggs[2] is Blue
+eggs[0] is Brown
+Slides: 3
+[Brown, Pink, White, Blue, Gold, null]
+eggs[3] is now Blue`,
+    },
+    python: {
+      code: `eggs = ["Brown", "White", "Blue", "Gold", None, None]
+print("eggs[2] is", eggs[2])        # one reach, O(1)
+print("eggs[0] is", eggs[0])
+
+count = 4                           # eggs in the carton
+slides = 0
+for i in range(count - 1, 0, -1):   # start from the end
+    eggs[i + 1] = eggs[i]           # slide one slot right
+    slides += 1
+eggs[1] = "Pink"                    # slot 1 is free now
+count += 1
+
+print("Slides:", slides)
+print(eggs)
+print("eggs[3] is now", eggs[3])`,
+      output: `eggs[2] is Blue
+eggs[0] is Brown
+Slides: 3
+['Brown', 'Pink', 'White', 'Blue', 'Gold', None]
+eggs[3] is now Blue`,
+    },
+    javascript: {
+      code: `const eggs = ["Brown", "White", "Blue", "Gold", null, null];
+console.log("eggs[2] is " + eggs[2]);   // one reach, O(1)
+console.log("eggs[0] is " + eggs[0]);
+
+let count = 4;                          // eggs in the carton
+let slides = 0;
+for (let i = count - 1; i >= 1; i--) {  // start from the end
+  eggs[i + 1] = eggs[i];                // slide one slot right
+  slides++;
+}
+eggs[1] = "Pink";                       // slot 1 is free now
+count++;
+
+console.log("Slides: " + slides);
+console.log(JSON.stringify(eggs));
+console.log("eggs[3] is now " + eggs[3]);`,
+      output: `eggs[2] is Blue
+eggs[0] is Brown
+Slides: 3
+["Brown","Pink","White","Blue","Gold",null]
+eggs[3] is now Blue`,
+    },
+  },
+
+  'bus-depot': {
+    file: 'BusDepot',
+    blurb: 'Bus Depot in code: board five riders onto a 2-seat bus, doubling and copying everyone over when it fills.',
+    java: {
+      code: `import java.util.Arrays;
+
+public class BusDepot {
+    static String[] seats = new String[2];  // the bus: 2 seats
+    static int riders = 0;                  // seats taken
+    static int copies = 0;
+
+    static void board(String name) {
+        if (riders == seats.length) {                 // full: swap first
+            String[] bigger = new String[seats.length * 2];
+            for (int i = 0; i < riders; i++) {
+                bigger[i] = seats[i];                 // one copy per rider
+                copies++;
+            }
+            seats = bigger;
+            System.out.println("Swap to " + seats.length + " seats");
+        }
+        seats[riders] = name;                         // board at the end, O(1)
+        riders++;
+    }
+
+    public static void main(String[] args) {
+        for (String name : new String[] {"Ava", "Ben", "Cleo", "Dev", "Eli"}) {
+            board(name);
+        }
+        System.out.println(Arrays.toString(seats));
+        System.out.println("Riders: " + riders + ", seats: " + seats.length + ", copies: " + copies);
+    }
+}`,
+      output: `Swap to 4 seats
+Swap to 8 seats
+[Ava, Ben, Cleo, Dev, Eli, null, null, null]
+Riders: 5, seats: 8, copies: 6`,
+    },
+    python: {
+      code: `seats = [None] * 2      # the bus: 2 seats
+riders = 0              # seats taken
+copies = 0
+
+def board(name):
+    global seats, riders, copies
+    if riders == len(seats):              # full: swap first
+        bigger = [None] * (len(seats) * 2)
+        for i in range(riders):
+            bigger[i] = seats[i]          # one copy per rider
+            copies += 1
+        seats = bigger
+        print("Swap to", len(seats), "seats")
+    seats[riders] = name                  # board at the end, O(1)
+    riders += 1
+
+for name in ["Ava", "Ben", "Cleo", "Dev", "Eli"]:
+    board(name)
+print(seats)
+print(f"Riders: {riders}, seats: {len(seats)}, copies: {copies}")`,
+      output: `Swap to 4 seats
+Swap to 8 seats
+['Ava', 'Ben', 'Cleo', 'Dev', 'Eli', None, None, None]
+Riders: 5, seats: 8, copies: 6`,
+    },
+    javascript: {
+      code: `let seats = new Array(2).fill(null);  // the bus: 2 seats
+let riders = 0;                       // seats taken
+let copies = 0;
+
+function board(name) {
+  if (riders === seats.length) {                  // full: swap first
+    const bigger = new Array(seats.length * 2).fill(null);
+    for (let i = 0; i < riders; i++) {
+      bigger[i] = seats[i];                       // one copy per rider
+      copies++;
+    }
+    seats = bigger;
+    console.log("Swap to " + seats.length + " seats");
+  }
+  seats[riders] = name;                           // board at the end, O(1)
+  riders++;
+}
+
+for (const name of ["Ava", "Ben", "Cleo", "Dev", "Eli"]) board(name);
+console.log(JSON.stringify(seats));
+console.log("Riders: " + riders + ", seats: " + seats.length + ", copies: " + copies);`,
+      output: `Swap to 4 seats
+Swap to 8 seats
+["Ava","Ben","Cleo","Dev","Eli",null,null,null]
+Riders: 5, seats: 8, copies: 6`,
+    },
+  },
+
+  theater: {
+    file: 'Theater',
+    blurb: 'The Theater scene in code: seat Ada, Bo and Cy by row and seat, turn ticket 9 into a row and seat for Dot, then walk every seat.',
+    java: {
+      code: `public class Theater {
+    static final int ROWS = 3, WIDTH = 4;
+    static String[][] seats = new String[ROWS][WIDTH];   // 3 rows of 4 seats
+
+    public static void main(String[] args) {
+        seats[1][2] = "Ada";            // row first, then seat: O(1)
+        seats[2][0] = "Bo";
+        seats[0][3] = "Cy";
+
+        int ticket = 9;                 // one number, counted row by row
+        int row = ticket / WIDTH;       // divide by the seats in a row
+        int seat = ticket % WIDTH;      // the remainder is the seat
+        seats[row][seat] = "Dot";
+        System.out.println("Ticket " + ticket + " is row " + row + ", seat " + seat);
+
+        int checked = 0, guests = 0;
+        for (int r = 0; r < ROWS; r++) {          // every row
+            StringBuilder line = new StringBuilder("row " + r + ":");
+            for (int c = 0; c < WIDTH; c++) {     // every seat in it
+                checked++;
+                if (seats[r][c] != null) guests++;
+                line.append(" ").append(seats[r][c] == null ? "-" : seats[r][c]);
+            }
+            System.out.println(line);
+        }
+        System.out.println("Ada's number: 1 * " + WIDTH + " + 2 = " + (1 * WIDTH + 2));
+        System.out.println("Seats checked: " + checked + ", guests: " + guests);
+    }
+}`,
+      output: `Ticket 9 is row 2, seat 1
+row 0: - - - Cy
+row 1: - - Ada -
+row 2: Bo Dot - -
+Ada's number: 1 * 4 + 2 = 6
+Seats checked: 12, guests: 4`,
+    },
+    python: {
+      code: `ROWS, WIDTH = 3, 4
+seats = [[None] * WIDTH for _ in range(ROWS)]   # 3 rows of 4 seats
+
+seats[1][2] = "Ada"         # row first, then seat: O(1)
+seats[2][0] = "Bo"
+seats[0][3] = "Cy"
+
+ticket = 9                  # one number, counted row by row
+row = ticket // WIDTH       # divide by the seats in a row
+seat = ticket % WIDTH       # the remainder is the seat
+seats[row][seat] = "Dot"
+print(f"Ticket {ticket} is row {row}, seat {seat}")
+
+checked = guests = 0
+for r in range(ROWS):               # every row
+    line = f"row {r}:"
+    for c in range(WIDTH):          # every seat in it
+        checked += 1
+        if seats[r][c] is not None:
+            guests += 1
+        line += " " + (seats[r][c] or "-")
+    print(line)
+print(f"Ada's number: 1 * {WIDTH} + 2 = {1 * WIDTH + 2}")
+print(f"Seats checked: {checked}, guests: {guests}")`,
+      output: `Ticket 9 is row 2, seat 1
+row 0: - - - Cy
+row 1: - - Ada -
+row 2: Bo Dot - -
+Ada's number: 1 * 4 + 2 = 6
+Seats checked: 12, guests: 4`,
+    },
+    javascript: {
+      code: `const ROWS = 3, WIDTH = 4;
+const seats = Array.from({ length: ROWS }, () => new Array(WIDTH).fill(null));  // 3 rows of 4 seats
+
+seats[1][2] = "Ada";              // row first, then seat: O(1)
+seats[2][0] = "Bo";
+seats[0][3] = "Cy";
+
+const ticket = 9;                 // one number, counted row by row
+const row = Math.floor(ticket / WIDTH);  // divide by the seats in a row
+const seat = ticket % WIDTH;      // the remainder is the seat
+seats[row][seat] = "Dot";
+console.log("Ticket " + ticket + " is row " + row + ", seat " + seat);
+
+let checked = 0, guests = 0;
+for (let r = 0; r < ROWS; r++) {          // every row
+  let line = "row " + r + ":";
+  for (let c = 0; c < WIDTH; c++) {       // every seat in it
+    checked++;
+    if (seats[r][c] !== null) guests++;
+    line += " " + (seats[r][c] ?? "-");
+  }
+  console.log(line);
+}
+console.log("Ada's number: 1 * " + WIDTH + " + 2 = " + (1 * WIDTH + 2));
+console.log("Seats checked: " + checked + ", guests: " + guests);`,
+      output: `Ticket 9 is row 2, seat 1
+row 0: - - - Cy
+row 1: - - Ada -
+row 2: Bo Dot - -
+Ada's number: 1 * 4 + 2 = 6
+Seats checked: 12, guests: 4`,
+    },
+  },
+
+  'mail-street': {
+    file: 'MailStreet',
+    blurb: 'The Mail Street scene in code: open the boxes in order to find Dot\'s letter, then search for Kit\'s, which isn\'t there.',
+    java: {
+      code: `public class MailStreet {
+    static String[] boxes = {"Bo", "Ezra", "Ada", "Dot", "Gil", "Cy", "Flo"};  // no order
+
+    // Linear search: box 0, box 1, ... until it matches or the street runs out
+    static int find(String want) {
+        System.out.println("Looking for " + want);
+        for (int i = 0; i < boxes.length; i++) {
+            System.out.println("  box " + i + ": " + boxes[i]);
+            if (boxes[i].equals(want)) return i;   // found it: stop now
+        }
+        return -1;                                  // checked them all: not here
+    }
+
+    static void report(String want) {
+        int i = find(want);
+        if (i >= 0) System.out.println(want + " is in box " + i + " after " + (i + 1) + " checks");
+        else System.out.println(want + " is not here after " + boxes.length + " checks");
+    }
+
+    public static void main(String[] args) {
+        report("Dot");
+        report("Kit");
+    }
+}`,
+      output: `Looking for Dot
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+Dot is in box 3 after 4 checks
+Looking for Kit
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+  box 4: Gil
+  box 5: Cy
+  box 6: Flo
+Kit is not here after 7 checks`,
+    },
+    python: {
+      code: `boxes = ["Bo", "Ezra", "Ada", "Dot", "Gil", "Cy", "Flo"]   # no order
+
+# Linear search: box 0, box 1, ... until it matches or the street runs out
+def find(want):
+    print(f"Looking for {want}")
+    for i, name in enumerate(boxes):
+        print(f"  box {i}: {name}")
+        if name == want:
+            return i          # found it: stop now
+    return -1                 # checked them all: not here
+
+def report(want):
+    i = find(want)
+    if i >= 0:
+        print(f"{want} is in box {i} after {i + 1} checks")
+    else:
+        print(f"{want} is not here after {len(boxes)} checks")
+
+report("Dot")
+report("Kit")`,
+      output: `Looking for Dot
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+Dot is in box 3 after 4 checks
+Looking for Kit
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+  box 4: Gil
+  box 5: Cy
+  box 6: Flo
+Kit is not here after 7 checks`,
+    },
+    javascript: {
+      code: `const boxes = ["Bo", "Ezra", "Ada", "Dot", "Gil", "Cy", "Flo"];  // no order
+
+// Linear search: box 0, box 1, ... until it matches or the street runs out
+function find(want) {
+  console.log("Looking for " + want);
+  for (let i = 0; i < boxes.length; i++) {
+    console.log("  box " + i + ": " + boxes[i]);
+    if (boxes[i] === want) return i;   // found it: stop now
+  }
+  return -1;                           // checked them all: not here
+}
+
+function report(want) {
+  const i = find(want);
+  if (i >= 0) console.log(want + " is in box " + i + " after " + (i + 1) + " checks");
+  else console.log(want + " is not here after " + boxes.length + " checks");
+}
+
+report("Dot");
+report("Kit");`,
+      output: `Looking for Dot
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+Dot is in box 3 after 4 checks
+Looking for Kit
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+  box 4: Gil
+  box 5: Cy
+  box 6: Flo
+Kit is not here after 7 checks`,
+    },
+  },
+
+  'hash-hotel': {
+    file: 'HashHotel',
+    blurb: 'The Hash Hotel scene in code: the front-desk machine checks in Ada, Bo, Cy, Kit and Flo (who collides with Cy), then answers "is Flo here?" and "is Gil here?" by opening one room.',
+    java: {
+      code: `import java.util.ArrayList;
+import java.util.List;
+
+public class HashHotel {
+    static final int ROOMS = 5;
+    static List<List<String>> rooms = new ArrayList<>();
+
+    // The front-desk machine: add up the letters (A = 1 ... Z = 26), then mod the rooms.
+    static int room(String name) {
+        int sum = 0;
+        for (char ch : name.toUpperCase().toCharArray()) sum += ch - 'A' + 1;
+        return sum % ROOMS;
+    }
+
+    static void checkIn(String name) {
+        int r = room(name);
+        rooms.get(r).add(name);            // a collision just joins the list: chaining
+        System.out.println(name + " -> room " + r);
+    }
+
+    static boolean isHere(String name) {
+        return rooms.get(room(name)).contains(name);  // open one room only
+    }
+
+    public static void main(String[] args) {
+        for (int r = 0; r < ROOMS; r++) rooms.add(new ArrayList<>());
+        for (String name : new String[] {"Ada", "Bo", "Cy", "Kit", "Flo"}) checkIn(name);
+
+        for (int r = 0; r < ROOMS; r++) {
+            List<String> beds = rooms.get(r);
+            System.out.println("room " + r + ": " + (beds.isEmpty() ? "-" : String.join(", ", beds)));
+        }
+        System.out.println("Is Flo here? " + isHere("Flo") + " (checked room " + room("Flo") + ")");
+        System.out.println("Is Gil here? " + isHere("Gil") + " (checked room " + room("Gil") + ")");
+    }
+}`,
+      output: `Ada -> room 1
+Bo -> room 2
+Cy -> room 3
+Kit -> room 0
+Flo -> room 3
+room 0: Kit
+room 1: Ada
+room 2: Bo
+room 3: Cy, Flo
+room 4: -
+Is Flo here? true (checked room 3)
+Is Gil here? false (checked room 3)`,
+    },
+    python: {
+      code: `ROOMS = 5
+rooms = [[] for _ in range(ROOMS)]
+
+
+def room(name):
+    """The front-desk machine: add up the letters (A = 1 ... Z = 26), then mod the rooms."""
+    total = sum(ord(ch) - ord("A") + 1 for ch in name.upper())
+    return total % ROOMS
+
+
+def check_in(name):
+    r = room(name)
+    rooms[r].append(name)           # a collision just joins the list: chaining
+    print(f"{name} -> room {r}")
+
+
+def is_here(name):
+    return name in rooms[room(name)]    # open one room only
+
+
+for name in ["Ada", "Bo", "Cy", "Kit", "Flo"]:
+    check_in(name)
+
+for r, beds in enumerate(rooms):
+    print(f"room {r}: {', '.join(beds) or '-'}")
+print(f"Is Flo here? {str(is_here('Flo')).lower()} (checked room {room('Flo')})")
+print(f"Is Gil here? {str(is_here('Gil')).lower()} (checked room {room('Gil')})")`,
+      output: `Ada -> room 1
+Bo -> room 2
+Cy -> room 3
+Kit -> room 0
+Flo -> room 3
+room 0: Kit
+room 1: Ada
+room 2: Bo
+room 3: Cy, Flo
+room 4: -
+Is Flo here? true (checked room 3)
+Is Gil here? false (checked room 3)`,
+    },
+    javascript: {
+      code: `const ROOMS = 5;
+const rooms = Array.from({ length: ROOMS }, () => []);
+
+// The front-desk machine: add up the letters (A = 1 ... Z = 26), then mod the rooms.
+function room(name) {
+  let sum = 0;
+  for (const ch of name.toUpperCase()) sum += ch.charCodeAt(0) - 64;
+  return sum % ROOMS;
+}
+
+function checkIn(name) {
+  const r = room(name);
+  rooms[r].push(name);              // a collision just joins the list: chaining
+  console.log(name + " -> room " + r);
+}
+
+function isHere(name) {
+  return rooms[room(name)].includes(name);  // open one room only
+}
+
+for (const name of ["Ada", "Bo", "Cy", "Kit", "Flo"]) checkIn(name);
+
+rooms.forEach((beds, r) => console.log("room " + r + ": " + (beds.join(", ") || "-")));
+console.log("Is Flo here? " + isHere("Flo") + " (checked room " + room("Flo") + ")");
+console.log("Is Gil here? " + isHere("Gil") + " (checked room " + room("Gil") + ")");`,
+      output: `Ada -> room 1
+Bo -> room 2
+Cy -> room 3
+Kit -> room 0
+Flo -> room 3
+room 0: Kit
+room 1: Ada
+room 2: Bo
+room 3: Cy, Flo
+room 4: -
+Is Flo here? true (checked room 3)
+Is Gil here? false (checked room 3)`,
+    },
+  },
+
   stack: {
     file: 'PancakeDiner',
     blurb: 'The diner scene in code: three plates go on, customers take from the top.',

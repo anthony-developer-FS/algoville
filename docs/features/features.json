@@ -676,21 +676,29 @@
       "kind": "DS",
       "hood": "1. Downtown",
       "free": true,
-      "description": "An egg carton with numbered slots. Play: fill orders like \"egg in slot 5\" instantly, then squeeze a new egg in by sliding eggs right from the end first. Mistake: the wrong index, or shifting in an order that would crush an egg.",
+      "description": "An egg carton with numbered slots, counted from 0. Play: fill orders like \"the egg in slot 5\" with one tap, then squeeze a new egg in by sliding eggs right, starting from the end. Mistake: the wrong index (counting from 1 is called out), or sliding an egg into one that has not moved yet, which would crush it. Also a four-page walkthrough and two practice games: Slot Spotter and Slide Counter.",
       "target": "Sprint 3",
       "spec": "Full-town design §8",
       "parts": [
         {
           "name": "Scene",
-          "status": "planned"
-        },
-        {
-          "name": "Game",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Quiz",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Game",
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -698,6 +706,40 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 3 (ALGO-38): Egg Market scene, game, quiz, walkthrough pages and practice games on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (ALGO-38): Scene, quiz, game, four walkthrough pages and two practice games, in the same PR as the change"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Egg Market scene",
+          "steps": [
+            "Meet the numbered carton",
+            "Reach straight into slot 2",
+            "Slide eggs right from the end",
+            "Drop the new egg in",
+            "O(1) reach, O(n) squeeze"
+          ]
+        },
+        {
+          "kind": "user",
+          "title": "Egg Market play round",
+          "steps": [
+            "Grab the egg in slot k",
+            "Squeeze a new egg into slot i",
+            "Slide the last egg first",
+            "Place it in the open slot",
+            "Grab an egg that moved"
+          ]
         }
       ]
     },
@@ -709,21 +751,29 @@
       "kind": "DS",
       "hood": "1. Downtown",
       "free": true,
-      "description": "A bus that swaps for a bigger bus when full. Play: board passengers, pick the next bus size when it fills, and move everyone over while a copy counter runs. Mistake: growing by one seat instead of doubling, or boarding before the swap.",
+      "description": "A bus with numbered seats that swaps for a bigger bus when full. Play: board riders, pick the next bus size when every seat is taken, and move everyone over while a copy counter runs. Mistake: growing by one seat instead of doubling, or boarding before the swap. Also a four-page walkthrough and two practice games: Next Bus and Copy Counter.",
       "target": "Sprint 3",
       "spec": "Full-town design §8",
       "parts": [
         {
           "name": "Scene",
-          "status": "planned"
-        },
-        {
-          "name": "Game",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Quiz",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Game",
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -731,6 +781,40 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 3 (ALGO-39): Bus Depot scene, game, quiz, walkthrough pages and practice games on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (ALGO-39): Scene, quiz, game, four walkthrough pages and two practice games, in the same PR as the change"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Bus Depot scene",
+          "steps": [
+            "Riders board a 2-seat bus",
+            "Bus fills: double to 4",
+            "Copy each rider over",
+            "Double again to 8",
+            "6 copies for 5 riders"
+          ]
+        },
+        {
+          "kind": "user",
+          "title": "Bus Depot play round",
+          "steps": [
+            "Bus is full, rider waiting",
+            "Pick the next bus size",
+            "Move riders over one by one",
+            "Board the waiting riders",
+            "Compare copies with +1 growth"
+          ]
         }
       ]
     },
@@ -742,21 +826,29 @@
       "kind": "DS",
       "hood": "1. Downtown",
       "free": true,
-      "description": "A seating chart by row and seat. Play: seat guests by ticket, then convert single-number tickets with rows × width + seat. Mistake: the wrong seat, with row and column swaps called out.",
+      "description": "A seating chart by row and seat. Play: seat guests by ticket (row first, then seat), then turn single-number tickets into a row and seat, where number = row × width + seat. Mistake: the wrong seat, with row and seat swaps, counting from 1 and dividing by the number of rows called out. Also a four-page walkthrough and two practice games: Seat Spotter and Ticket Machine.",
       "target": "Sprint 3",
       "spec": "Full-town design §8",
       "parts": [
         {
           "name": "Scene",
-          "status": "planned"
-        },
-        {
-          "name": "Game",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Quiz",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Game",
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -764,6 +856,40 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 3 (ALGO-40): Theater scene, game, quiz, walkthrough pages and practice games on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (ALGO-40): Scene, quiz, game, four walkthrough pages and two practice games, in the same PR as the change"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Theater scene",
+          "steps": [
+            "3 rows of 4 seats, counted from 0",
+            "Ada: row 1 first, then seat 2",
+            "Cy: row 0, seat 3, not row 3, seat 0",
+            "Ticket 9: 9 ÷ 4 = row 2, seat 1",
+            "The hall as one long line: row × width + seat"
+          ]
+        },
+        {
+          "kind": "user",
+          "title": "Theater play round",
+          "steps": [
+            "Guest shows a row-and-seat ticket",
+            "Tap the row, then the seat",
+            "Next guests show a single number",
+            "Divide by the width: row and remainder seat",
+            "Everyone seated in one jump each"
+          ]
         }
       ]
     },
@@ -775,25 +901,33 @@
       "kind": "AL",
       "hood": "1. Downtown",
       "free": true,
-      "description": "Checking mailboxes one by one. Play: open boxes in order, stop the moment the letter is found, or reach the end and declare \"not here\". Mistake: skipping a box, going past a find, or giving up early.",
+      "description": "Checking mailboxes one by one. Play: open boxes in order, stop the moment the letter is found, or reach the end and declare \"not here\". Mistake: skipping a box, going past a find, or giving up early. Includes the speed panel (best O(1), average and worst O(n), raced against binary search). Also a four-page walkthrough and two practice games: Check Counter and Stop or Keep Going?",
       "target": "Sprint 3",
       "spec": "Full-town design §8",
       "parts": [
         {
           "name": "Scene",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Speed panel",
-          "status": "planned"
-        },
-        {
-          "name": "Game",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Quiz",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Game",
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -801,6 +935,40 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 3 (ALGO-41): Mail Street scene, speed panel, game, quiz, walkthrough pages and practice games on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (ALGO-41): Scene, speed panel, quiz, game, four walkthrough pages and two practice games, in the same PR as the change"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Mail Street scene",
+          "steps": [
+            "7 mailboxes, numbered from 0, letters in no order",
+            "Looking for Dot: open box 0, 1, 2 in turn",
+            "Box 3 is Dot: stop, the rest stay shut (4 checks)",
+            "Looking for Kit: every box, then \"not here\" (7 checks)",
+            "Best 1 check, worst n: O(n)"
+          ]
+        },
+        {
+          "kind": "user",
+          "title": "Mail Street play round",
+          "steps": [
+            "Find a letter on a street of 8 boxes",
+            "Open boxes in order from box 0",
+            "Tap \"Found it!\" the moment the name shows",
+            "Second letter: open all 8, then \"Not on this street\"",
+            "Round ends with both check counts"
+          ]
         }
       ]
     },
@@ -896,21 +1064,29 @@
       "kind": "DS",
       "hood": "1. Downtown",
       "free": false,
-      "description": "A front desk machine turns a name into a room number. Play: run the machine (letters to number, number mod rooms), walk guests to rooms, put collisions on bunk beds, then find a guest in one lookup. Mistake: the wrong room, or searching other rooms. First paid stop.",
+      "description": "A front desk machine turns a name into a room number. Play: run the machine (letters to number, number mod rooms) to check guests in, put collisions on the bunk bed in the same room (chaining), then answer \"is X staying here?\" by opening one room. Mistake: the wrong room (the quotient instead of the remainder is called out), moving a collision to an empty room, or searching other rooms. First paid stop (the paywall itself is Sprint 4). Also a four-page walkthrough and two practice games: Room Machine and Bunk Beds.",
       "target": "Sprint 3",
       "spec": "Full-town design §8, §11.2",
       "parts": [
         {
           "name": "Scene",
-          "status": "planned"
-        },
-        {
-          "name": "Game",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Quiz",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Game",
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -918,6 +1094,40 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 3 (ALGO-42): Hash Hotel scene, game, quiz, walkthrough pages and practice games on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (ALGO-42): Scene, quiz, game, four walkthrough pages and two practice games, in the same PR as the change"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Hash Hotel scene",
+          "steps": [
+            "5 rooms and a front-desk machine",
+            "Ada: 1 + 4 + 1 = 6, 6 mod 5 = room 1",
+            "Flo: 33 mod 5 = 3, Cy's room: a collision",
+            "Flo takes the bunk in room 3 (chaining)",
+            "Find Flo, and prove Gil isn't here, by opening room 3 only"
+          ]
+        },
+        {
+          "kind": "user",
+          "title": "Hash Hotel play round",
+          "steps": [
+            "The machine adds up a guest's letters",
+            "Tap the room: the sum mod the rooms",
+            "A taken room: the guest shares it on the bunk",
+            "Lookups: tap the one room to check",
+            "Not staying here: open their room, then say so"
+          ]
         }
       ]
     },
