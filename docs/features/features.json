@@ -529,6 +529,11 @@
           "date": "2026-12-25",
           "status": "in-progress",
           "note": "Requested by John: 3 rounds per stop, refresher after the 3rd failed try. PR #10"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Merged into develop, PR #10"
         }
       ],
       "flows": [
