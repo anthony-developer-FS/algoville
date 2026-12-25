@@ -30,7 +30,8 @@ test('the Racetrack is suggested first (spec §5.2)', () => {
 
 test('nextSuggested skips done and unbuilt stops', () => {
   expect(nextSuggested((id) => id === 'racetrack', BUILT_IDS)?.id).toBe('egg-market');
-  const done = new Set(['racetrack', 'egg-market', 'binary', 'sort']);
+  expect(nextSuggested((id) => id === 'racetrack' || id === 'egg-market', BUILT_IDS)?.id).toBe('bus-depot');
+  const done = new Set(['racetrack', 'egg-market', 'bus-depot', 'binary', 'sort']);
   expect(nextSuggested((id) => done.has(id), BUILT_IDS)?.id).toBe('linked');
   expect(nextSuggested(() => true, BUILT_IDS)).toBeNull();
 });

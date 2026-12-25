@@ -751,21 +751,29 @@
       "kind": "DS",
       "hood": "1. Downtown",
       "free": true,
-      "description": "A bus that swaps for a bigger bus when full. Play: board passengers, pick the next bus size when it fills, and move everyone over while a copy counter runs. Mistake: growing by one seat instead of doubling, or boarding before the swap.",
+      "description": "A bus with numbered seats that swaps for a bigger bus when full. Play: board riders, pick the next bus size when every seat is taken, and move everyone over while a copy counter runs. Mistake: growing by one seat instead of doubling, or boarding before the swap. Also a four-page walkthrough and two practice games: Next Bus and Copy Counter.",
       "target": "Sprint 3",
       "spec": "Full-town design §8",
       "parts": [
         {
           "name": "Scene",
-          "status": "planned"
-        },
-        {
-          "name": "Game",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Quiz",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Game",
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -773,6 +781,40 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 3 (ALGO-39): Bus Depot scene, game, quiz, walkthrough pages and practice games on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (ALGO-39): Scene, quiz, game, four walkthrough pages and two practice games, in the same PR as the change"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Bus Depot scene",
+          "steps": [
+            "Riders board a 2-seat bus",
+            "Bus fills: double to 4",
+            "Copy each rider over",
+            "Double again to 8",
+            "6 copies for 5 riders"
+          ]
+        },
+        {
+          "kind": "user",
+          "title": "Bus Depot play round",
+          "steps": [
+            "Bus is full, rider waiting",
+            "Pick the next bus size",
+            "Move riders over one by one",
+            "Board the waiting riders",
+            "Compare copies with +1 growth"
+          ]
         }
       ]
     },

@@ -203,6 +203,99 @@ eggs[3] is now Blue`,
     },
   },
 
+  'bus-depot': {
+    file: 'BusDepot',
+    blurb: 'Bus Depot in code: board five riders onto a 2-seat bus, doubling and copying everyone over when it fills.',
+    java: {
+      code: `import java.util.Arrays;
+
+public class BusDepot {
+    static String[] seats = new String[2];  // the bus: 2 seats
+    static int riders = 0;                  // seats taken
+    static int copies = 0;
+
+    static void board(String name) {
+        if (riders == seats.length) {                 // full: swap first
+            String[] bigger = new String[seats.length * 2];
+            for (int i = 0; i < riders; i++) {
+                bigger[i] = seats[i];                 // one copy per rider
+                copies++;
+            }
+            seats = bigger;
+            System.out.println("Swap to " + seats.length + " seats");
+        }
+        seats[riders] = name;                         // board at the end, O(1)
+        riders++;
+    }
+
+    public static void main(String[] args) {
+        for (String name : new String[] {"Ava", "Ben", "Cleo", "Dev", "Eli"}) {
+            board(name);
+        }
+        System.out.println(Arrays.toString(seats));
+        System.out.println("Riders: " + riders + ", seats: " + seats.length + ", copies: " + copies);
+    }
+}`,
+      output: `Swap to 4 seats
+Swap to 8 seats
+[Ava, Ben, Cleo, Dev, Eli, null, null, null]
+Riders: 5, seats: 8, copies: 6`,
+    },
+    python: {
+      code: `seats = [None] * 2      # the bus: 2 seats
+riders = 0              # seats taken
+copies = 0
+
+def board(name):
+    global seats, riders, copies
+    if riders == len(seats):              # full: swap first
+        bigger = [None] * (len(seats) * 2)
+        for i in range(riders):
+            bigger[i] = seats[i]          # one copy per rider
+            copies += 1
+        seats = bigger
+        print("Swap to", len(seats), "seats")
+    seats[riders] = name                  # board at the end, O(1)
+    riders += 1
+
+for name in ["Ava", "Ben", "Cleo", "Dev", "Eli"]:
+    board(name)
+print(seats)
+print(f"Riders: {riders}, seats: {len(seats)}, copies: {copies}")`,
+      output: `Swap to 4 seats
+Swap to 8 seats
+['Ava', 'Ben', 'Cleo', 'Dev', 'Eli', None, None, None]
+Riders: 5, seats: 8, copies: 6`,
+    },
+    javascript: {
+      code: `let seats = new Array(2).fill(null);  // the bus: 2 seats
+let riders = 0;                       // seats taken
+let copies = 0;
+
+function board(name) {
+  if (riders === seats.length) {                  // full: swap first
+    const bigger = new Array(seats.length * 2).fill(null);
+    for (let i = 0; i < riders; i++) {
+      bigger[i] = seats[i];                       // one copy per rider
+      copies++;
+    }
+    seats = bigger;
+    console.log("Swap to " + seats.length + " seats");
+  }
+  seats[riders] = name;                           // board at the end, O(1)
+  riders++;
+}
+
+for (const name of ["Ava", "Ben", "Cleo", "Dev", "Eli"]) board(name);
+console.log(JSON.stringify(seats));
+console.log("Riders: " + riders + ", seats: " + seats.length + ", copies: " + copies);`,
+      output: `Swap to 4 seats
+Swap to 8 seats
+["Ava","Ben","Cleo","Dev","Eli",null,null,null]
+Riders: 5, seats: 8, copies: 6`,
+    },
+  },
+
   stack: {
     file: 'PancakeDiner',
     blurb: 'The diner scene in code: three plates go on, customers take from the top.',
