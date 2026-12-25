@@ -12,6 +12,8 @@ import { buildRacetrackSteps, RacetrackScene } from './scenes/RacetrackScene';
 import { RacetrackGame } from './games/racetrack/RacetrackGame';
 import type { GameProps } from './game/types';
 import type { SpeedInfo } from './components/SpeedPanel';
+import type { ExplainPage } from './components/Explainer';
+import { CodeSpotterGame, DoublingGame, ShrinkLabelGame } from './games/racetrack/PracticeGames';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -38,7 +40,13 @@ export type Lesson = {
   playBlurb?: string;
   /** Big O breakdown and mini race, for the stops that teach an algorithm. */
   speed?: SpeedInfo;
+  /** A short page-by-page walkthrough after the scene, for topics that need a little more explaining. */
+  pages?: { title: string; list: ExplainPage[] };
+  /** Extra practice games, each different from the main game. They don't clear the stop. */
+  practice?: Practice[];
 };
+
+export type Practice = { id: string; name: string; icon: string; blurb: string; Game: React.ComponentType<GameProps> };
 
 export const LESSONS: Lesson[] = [
   {
@@ -91,6 +99,71 @@ export const LESSONS: Lesson[] = [
       ],
     ],
     Game: RacetrackGame,
+    pages: {
+      title: 'Big O in four pages',
+      list: [
+        {
+          title: '1. What is n?',
+          body: [
+            'n is the size of the job: how many eggs in the carton, kids in the line, or lockers in the hall.',
+            'Big O answers one question: when n gets bigger, how much more work is there?',
+          ],
+          table: [
+            ['Job', 'n is…'],
+            ['Grab egg 7', 'the eggs in the carton'],
+            ['Check every mailbox', 'the mailboxes on the street'],
+            ['Compare every pair of kids', 'the kids in the class'],
+          ],
+          takeaway: 'Big O is about the size of the input, not the speed of the computer.',
+        },
+        {
+          title: '2. Count steps, not seconds',
+          body: [
+            'A fast computer and a slow one take different seconds for the same job. So instead we count steps, and watch what happens when n doubles.',
+          ],
+          table: [
+            ['Runner', 'n = 10', 'n = 20', 'n = 40'],
+            ['Flash O(1)', '1', '1', '1'],
+            ['Halver O(log n)', '4', '5', '6'],
+            ['Walker O(n)', '10', '20', '40'],
+            ['Doubler O(n²)', '100', '400', '1,600'],
+          ],
+          takeaway: 'Double n: Flash stays put, Halver adds 1, Walker doubles, Doubler quadruples.',
+        },
+        {
+          title: '3. Spot it in code',
+          body: ['You can often read Big O straight off the loops.'],
+          code: [
+            'x = eggs[7] // no loop: O(1)',
+            'while (n > 1) n = n / 2 // halving: O(log n)',
+            'for (egg of eggs) count++ // one loop: O(n)',
+            'for (a of kids) // loop in a loop: O(n²)',
+            '  for (b of kids) cmp(a, b)',
+          ],
+          takeaway: 'Two loops one after another add up (n + n): still O(n). A loop inside a loop multiplies (n × n).',
+        },
+        {
+          title: '4. Drop the small stuff',
+          body: [
+            'Big O keeps only the part that grows fastest, and drops numbers in front. When n is a million, the + 100 or the × 2 barely matters next to the shape of the growth.',
+            'And it usually describes the worst case: the most work the job could take.',
+          ],
+          table: [
+            ['Full count', 'Big O'],
+            ['2n + 5', 'O(n)'],
+            ['n² + n', 'O(n²)'],
+            ['3 log n + 10', 'O(log n)'],
+            ['7', 'O(1)'],
+          ],
+          takeaway: 'Ready? The runner game and three practice games below put all four pages to work.',
+        },
+      ],
+    },
+    practice: [
+      { id: 'doubling', name: 'Doubling Detective', icon: '🔎', blurb: 'n doubles. How many steps now?', Game: DoublingGame },
+      { id: 'code', name: 'Code Spotter', icon: '💻', blurb: 'Read a few lines of code and pick its runner.', Game: CodeSpotterGame },
+      { id: 'shrink', name: 'Shrink the Label', icon: '✂️', blurb: 'Turn O(3n + 2) into the runner it really is.', Game: ShrinkLabelGame },
+    ],
     playBlurb: 'Give every everyday job its runner, then call the finishing order. One clean round clears it.',
   },
   {
