@@ -326,6 +326,34 @@
       ]
     },
     {
+      "id": "TOWN-12",
+      "area": "TOWN",
+      "name": "List or map town view",
+      "description": "A List / Map switch on the town screen. List shows the neighborhood cards; Map brings back the winding road, now running through the whole town with a welcome sign at each neighborhood. The choice is remembered on the device.",
+      "target": "Sprint 2",
+      "spec": "John's request in the project thread, 2026-12-25",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Requested by John"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Switching the town view",
+          "steps": [
+            "Open the town",
+            "Tap Map",
+            "Follow the road",
+            "Tap a sign or stop",
+            "Come back: still Map"
+          ]
+        }
+      ]
+    },
+    {
       "id": "LESSON-01",
       "area": "LESSON",
       "name": "Watch: animated cartoon scene",

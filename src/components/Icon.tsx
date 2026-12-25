@@ -2,7 +2,7 @@ import React from 'react';
 import Svg, { Circle, Path, Polygon, Rect } from 'react-native-svg';
 import { C } from '../theme';
 
-export type IconName = 'play' | 'pause' | 'next' | 'prev' | 'restart' | 'back' | 'star' | 'starEmpty' | 'check' | 'cross' | 'lock' | 'eye' | 'code';
+export type IconName = 'play' | 'pause' | 'next' | 'prev' | 'restart' | 'back' | 'star' | 'starEmpty' | 'check' | 'cross' | 'lock' | 'eye' | 'code' | 'list' | 'map';
 
 export function Icon({ name, size = 22, color = C.ink }: { name: IconName; size?: number; color?: string }) {
   const sw = 2.6;
@@ -53,6 +53,12 @@ export function Icon({ name, size = 22, color = C.ink }: { name: IconName; size?
           <Path d="M7 11 V8 a5 5 0 0 1 10 0 V11" stroke={C.ink} strokeWidth={3} fill="none" strokeLinecap="round" />
           <Rect x={4.5} y={11} width={15} height={10} rx={2.5} fill={color} stroke={C.ink} strokeWidth={sw} />
         </>
+      )}
+      {name === 'list' && (
+        <Path d="M4 6 H5 M9 6 H20 M4 12 H5 M9 12 H20 M4 18 H5 M9 18 H20" stroke={color} strokeWidth={3} fill="none" strokeLinecap="round" />
+      )}
+      {name === 'map' && (
+        <Path d="M3 6 L9 3.5 L15 6 L21 3.5 V18 L15 20.5 L9 18 L3 20.5 Z M9 3.5 V18 M15 6 V20.5" stroke={color} strokeWidth={2.4} fill="none" strokeLinejoin="round" />
       )}
       {name === 'eye' && (
         <>
