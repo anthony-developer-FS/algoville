@@ -5,6 +5,7 @@ import { Icon } from '../components/Icon';
 import { Chip, InkButton, InkCard, T } from '../components/Ink';
 import { Reveal } from '../components/Reveal';
 import { C } from '../theme';
+import { textOn } from '../contrast';
 import { helpOffered, type Session } from './session';
 
 type Props = {
@@ -76,8 +77,8 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
                     <T v="bodyBold">Watch it again</T>
                   </InkButton>
                   <InkButton onPress={onPractice} label="Practice with hints" bg={C.pool} innerStyle={{ minHeight: 44 }}>
-                    <Icon name="eye" size={20} color={C.paper} />
-                    <T v="bodyBold" color={C.paper}>Practice with hints</T>
+                    <Icon name="eye" size={20} color={textOn(C.pool)} />
+                    <T v="bodyBold" color={textOn(C.pool)}>Practice with hints</T>
                   </InkButton>
                 </View>
               )}
@@ -87,7 +88,7 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
                 </Pressable>
               ) : (
                 <InkButton onPress={onNextRound} label="Try a new round" bg={C.tomato} innerStyle={{ minHeight: 44 }}>
-                  <T v="bodyBold" color={C.paper}>Try a new round</T>
+                  <T v="title" color={textOn(C.tomato, true)}>Try a new round</T>
                 </InkButton>
               )}
             </View>
