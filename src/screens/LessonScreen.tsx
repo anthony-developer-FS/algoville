@@ -7,7 +7,7 @@ import { Chip, InkButton, InkCard, T } from '../components/Ink';
 import { Controls, PaceProvider, ReadingFuse, usePlayer } from '../components/Player';
 import { Reveal } from '../components/Reveal';
 import { Lesson } from '../lessons';
-import { useProgress } from '../progress';
+import { MAX_FAILS, useProgress } from '../progress';
 import { C, NATIVE_DRIVER, S } from '../theme';
 import { Quiz } from './Quiz';
 
@@ -33,8 +33,11 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
 
   useEffect(() => {
     if (p.atEnd) {
+      const wasLocked = (progress.lessons[lesson.id]?.fails ?? 0) >= MAX_FAILS;
       const gain = markWatched(lesson.id);
-      if (gain) setToast(`+${gain} XP for finishing the scene`);
+      const unlocked = wasLocked ? 'Fresh questions unlocked!' : '';
+      if (gain) setToast(`+${gain} XP for finishing the scene. ${unlocked}`.trim());
+      else if (unlocked) setToast(`${unlocked} Take the challenge again.`);
     }
   }, [p.atEnd]);
   useEffect(() => {
@@ -42,6 +45,13 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
     const t = setTimeout(() => setToast(null), 4500);
     return () => clearTimeout(t);
   }, [toast]);
+
+  // from the quiz: rewind the scene so watching it to the end again counts as a replay
+  const replayScene = () => {
+    p.reset();
+    setMode('learn');
+    scroll.current?.scrollTo({ y: 0, animated: true });
+  };
 
   const startQuiz = () => {
     setMode('quiz');
@@ -78,7 +88,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
           </Reveal>
 
           {mode === 'quiz' ? (
-            <Quiz lesson={lesson} onBack={onBack} onReplay={() => setMode('learn')} />
+            <Quiz lesson={lesson} onBack={onBack} onReplay={replayScene} />
           ) : (
             <>
               <Reveal delay={120}>

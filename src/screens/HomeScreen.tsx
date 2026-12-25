@@ -94,7 +94,7 @@ export function HomeScreen({ onOpen }: { onOpen: (id: string) => void }) {
               {LESSONS.map((l, i) => {
                 const left = i % 2 === 1;
                 const cardW = Math.min(w - BADGE - 34, 470);
-                const stars = starsFor(l.id, l.quiz.length);
+                const stars = starsFor(l.id, l.rounds[0].length);
                 return (
                   <Reveal key={l.id} delay={300 + i * 110} style={{ position: 'absolute', top: i * ROW, left: 0, width: w, height: ROW }}>
                     <StopBadge x={badgeX(i) - BADGE / 2} y={ROW / 2 - BADGE / 2} icon={l.icon} n={i + 1} next={i === nextIdx} accent={l.accent} />

@@ -456,6 +456,35 @@
       ]
     },
     {
+      "id": "LESSON-07",
+      "area": "LESSON",
+      "name": "Fresh question rounds on retry",
+      "description": "Each stop's challenge has three rounds of questions. Retrying serves the next round, so players never get the same questions right after being shown the answers. After three failed tries in a row the attempts are kept and the player is asked to watch the scene again, which unlocks fresh questions.",
+      "target": "Next release",
+      "spec": "src/screens/Quiz.tsx",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Requested by John: 3 rounds per stop, refresher after the 3rd failed try"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Retrying the challenge",
+          "steps": [
+            "Miss a question",
+            "Try a fresh round",
+            "Miss again on try 3",
+            "See your tries and a refresher",
+            "Rewatch the scene",
+            "Fresh questions unlocked"
+          ]
+        }
+      ]
+    },
+    {
       "id": "STOP-00",
       "area": "STOP",
       "name": "Big O Racetrack",
