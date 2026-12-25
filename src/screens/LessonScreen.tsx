@@ -4,7 +4,7 @@ import { Bit } from '../components/Bit';
 import { Icon } from '../components/Icon';
 import { Notebook } from '../components/Notebook';
 import { Chip, InkButton, InkCard, T } from '../components/Ink';
-import { Controls, usePlayer } from '../components/Player';
+import { Controls, PaceProvider, ReadingFuse, usePlayer } from '../components/Player';
 import { Reveal } from '../components/Reveal';
 import { Lesson } from '../lessons';
 import { PRIMERS } from '../primers';
@@ -14,7 +14,8 @@ import { Quiz } from './Quiz';
 
 export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () => void }) {
   const steps = useMemo(() => lesson.build(), [lesson]);
-  const p = usePlayer(steps.length);
+  const captions = useMemo(() => steps.map((s) => s.caption), [steps]);
+  const p = usePlayer(captions);
   const { markWatched, progress } = useProgress();
   const [w, setW] = useState(0);
   const [mode, setMode] = useState<'learn' | 'quiz'>('learn');
@@ -27,7 +28,8 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
   const pop = useRef(new Animated.Value(1)).current;
   useEffect(() => {
     pop.setValue(0);
-    Animated.spring(pop, { toValue: 1, friction: 6, tension: 120, useNativeDriver: NATIVE_DRIVER }).start();
+    // a gentle settle (not a snap) so the new caption arrives calmly and is easy to start reading
+    Animated.spring(pop, { toValue: 1, friction: 8, tension: 40, useNativeDriver: NATIVE_DRIVER }).start();
   }, [p.i]);
 
   useEffect(() => {
@@ -38,7 +40,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
   }, [p.atEnd]);
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(() => setToast(null), 2600);
+    const t = setTimeout(() => setToast(null), 4500);
     return () => clearTimeout(t);
   }, [toast]);
 
@@ -84,7 +86,11 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                 <InkCard bg={lesson.stage} radius={22}>
                   <View onLayout={(e) => setW(e.nativeEvent.layout.width)} style={{ height: lesson.stageH }}>
                     <View style={[StyleSheet.absoluteFill, styles.stageGrid]} />
-                    {w > 0 && <Scene state={step.state} w={w} h={lesson.stageH} />}
+                    {w > 0 && (
+                      <PaceProvider value={p.speed}>
+                        <Scene state={step.state} w={w} h={lesson.stageH} />
+                      </PaceProvider>
+                    )}
                   </View>
                   <View style={styles.stepBar}>
                     {steps.map((_, i) => (
@@ -106,6 +112,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                           Step {p.i + 1} of {p.n}
                         </T>
                         <T v="bodyBold">{step.caption}</T>
+                        <ReadingFuse p={p} color={lesson.accent} />
                       </View>
                     </InkCard>
                     <View style={styles.tail} />

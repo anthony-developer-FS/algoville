@@ -309,7 +309,7 @@
       "id": "LESSON-01",
       "area": "LESSON",
       "name": "Watch: animated cartoon scene",
-      "description": "Each stop opens with a cartoon scene that acts out the idea one step at a time, with Bit's caption for each step. Actors spring smoothly between positions.",
+      "description": "Each stop opens with a cartoon scene that acts out the idea one step at a time, with Bit's caption for each step. Actors glide between positions at a pace slow enough to follow.",
       "target": "Release 0.1",
       "spec": "src/scenes/*Scene.tsx, src/components/Mover.tsx",
       "history": [
@@ -327,7 +327,7 @@
             "Step builder makes a list of steps",
             "Each step: caption + actor positions",
             "Player picks the current step",
-            "Mover springs each actor",
+            "Mover glides each actor at the player's pace",
             "Caption pops in"
           ]
         }
@@ -337,7 +337,7 @@
       "id": "LESSON-02",
       "area": "LESSON",
       "name": "Scene player controls",
-      "description": "Play, pause, step back, step forward and a speed button that cycles the pace. Finishing the scene earns XP once.",
+      "description": "Play, pause, step back, step forward and a speed button that cycles the pace (0.5×, 1×, 1.5×, 2×). Each step stays up long enough to read its caption, with a reading bar showing the time left. Finishing the scene earns XP once.",
       "target": "Release 0.1",
       "spec": "src/components/Player.tsx",
       "history": [
