@@ -25,6 +25,8 @@ App.tsx                  fonts, backdrop, simple two-screen navigation
 src/theme.ts             color, type, and outline tokens
 src/lessons.ts           every stop: scene, explanation, code mapping, Big-O, quiz
 src/primers.ts           Bit's notebook: a plain-words guide to each stop's topic
+src/samples.ts           every stop's sample program in Java, Python and JavaScript
+src/components/CodeSample.tsx  the "Show the code" button and code panel
 src/scenes/*Scene.tsx    one file per topic: a step builder + a scene renderer
 src/components/Mover.tsx springs any actor to its position for the current step
 src/components/Player.tsx play / pause / step / speed controls
@@ -36,11 +38,12 @@ src/progress.tsx         XP, stars, and saved progress (AsyncStorage)
 1. Create `src/scenes/MyScene.tsx` exporting `buildMySteps()` (an array of `{ caption, state }`) and `MyScene({ state, w, h })`.
 2. Draw each actor inside a `<Mover x y>`; Mover animates between steps for you.
 3. Add an entry to `LESSONS` in `src/lessons.ts` with explanation, mapping, costs, and quiz.
-4. Add a notebook entry under the same id in `src/primers.ts`: the big idea, words you'll hear, when to use it, a few lines of Java (the app's default code language), and the mistakes beginners make most. Keep every page short; it covers the few ideas that matter most, not everything.
+4. Add the stop's sample program to `SAMPLES` in `src/samples.ts` (same id), in Java, Python and JavaScript, using the scene's own names and values. Run `npm run samples`: it runs every program and fails if one doesn't print exactly the `output` shown in the app. Languages whose runtime isn't installed are skipped.
+5. Add a notebook entry under the same id in `src/primers.ts`: the big idea, words you'll hear, when to use it, a few lines of Java (the app's default code language), and the mistakes beginners make most. Keep every page short; it covers the few ideas that matter most, not everything.
 
 ## Design notes
 
-- Type: Bagel Fat One for display, Atkinson Hyperlegible for reading (designed for legibility), Victor Mono (ligatures off) for code.
+- Type: Bagel Fat One for display, Atkinson Hyperlegible for reading (designed for legibility), Victor Mono for code (its cursive italic marks comments; ligatures are off so learners see the characters they type).
 - Color: marigold sky, plum ink outlines, tomato for actions, pool teal for success.
 - Style: thick ink outlines and hard offset shadows, like printed stickers. Buttons physically press into their shadow.
 - Motion: one staggered entrance per screen; scene actors spring between steps. Reduced-motion settings skip the entrance.

@@ -27,7 +27,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "features": "node scripts/features.mjs"
+    "features": "node scripts/features.mjs",
+    "samples": "node scripts/check-samples.mjs"
   },
   "private": true
 }

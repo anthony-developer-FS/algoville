@@ -220,7 +220,7 @@ function CodeLine({ line }: { line: string }) {
           </Text>
         );
       })}
-      {comment ? <Text style={{ color: C.sun }}>{comment}</Text> : null}
+      {comment ? <Text style={{ color: C.sun, fontFamily: 'VictorMono_400Regular_Italic' }}>{comment}</Text> : null}
       {line === '' ? ' ' : null}
     </Text>
   );

@@ -1,6 +1,7 @@
 import { AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_700Bold } from '@expo-google-fonts/atkinson-hyperlegible';
 import { BagelFatOne_400Regular } from '@expo-google-fonts/bagel-fat-one';
-import { VictorMono_500Medium } from '@expo-google-fonts/victor-mono';
+import { VictorMono_400Regular_Italic } from '@expo-google-fonts/victor-mono/400Regular_Italic';
+import { VictorMono_500Medium } from '@expo-google-fonts/victor-mono/500Medium';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import React, { useState } from 'react';
@@ -19,6 +20,7 @@ export default function App() {
     AtkinsonHyperlegible_400Regular,
     AtkinsonHyperlegible_700Bold,
     VictorMono_500Medium,
+    VictorMono_400Regular_Italic,
   });
   const [lessonId, setLessonId] = useState<string | null>(null);
   const lesson = LESSONS.find((l) => l.id === lessonId);
