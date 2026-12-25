@@ -17,6 +17,7 @@ import { CodeSpotterGame, DoublingGame, ShrinkLabelGame } from './games/racetrac
 import { LockerGame } from './games/lockers/LockerGame';
 import { GuessNumberGame, PeekCounterGame, SortedOrNotGame } from './games/lockers/PracticeGames';
 import { ServingOrderGame, TopOfPileGame } from './games/stack/PracticeGames';
+import { DinerGame } from './games/stack/DinerGame';
 import { FrontOfLineGame, StackOrQueueGame } from './games/queue/PracticeGames';
 import { FollowHooksGame, HookFixerGame } from './games/linked/PracticeGames';
 import { OnePassGame, SwapCounterGame } from './games/bubble/PracticeGames';
@@ -185,6 +186,67 @@ export const LESSONS: Lesson[] = [
     stageH: 250,
     build: buildStackSteps,
     Scene: StackScene,
+    Game: DinerGame,
+    playBlurb: 'Run the diner: stack the next plate or serve the top, so every customer gets their order in ticket order. One clean round clears it.',
+    pages: {
+      title: 'Stacks in four pages',
+      list: [
+        {
+          title: '1. Only the top',
+          body: [
+            'A stack is a pile where you only ever touch the top. That gives it just three moves.',
+            'There is no "take the third plate". To get at a plate deep down, you pop everything above it first.',
+          ],
+          table: [
+            ['Move', 'What the cook does', 'Cost'],
+            ['push(x)', 'Puts plate x on top', 'O(1)'],
+            ['pop()', 'Takes the top plate off and serves it', 'O(1)'],
+            ['peek()', 'Looks at the top plate, leaves it there', 'O(1)'],
+          ],
+          takeaway: 'Touching only the top is a limit, and it is also why every move is instant.',
+        },
+        {
+          title: '2. Last in, first out',
+          body: ['The newest plate is always on top, so it is always the next one out. Here is the pile from the cartoon, top first:'],
+          table: [
+            ['Move', 'Pile (top first)', 'Served'],
+            ['push 🫐', '🫐', ''],
+            ['push 🍓', '🍓 🫐', ''],
+            ['push 🍌', '🍌 🍓 🫐', ''],
+            ['pop', '🍓 🫐', '🍌'],
+            ['push 🍵', '🍵 🍓 🫐', ''],
+            ['pop, pop', '🫐', '🍵 🍓'],
+          ],
+          takeaway: 'Blueberry went in first and is still waiting at the bottom. That is LIFO.',
+        },
+        {
+          title: '3. Reading the ticket',
+          body: [
+            'In the game, plates come out of the kitchen in a fixed order and the ticket says who wants what. At every turn there is one question: is the top plate the next order?',
+            'Yes: serve it now. Stacking on it would bury it. No: stack the next plate and look again. Some tickets a stack can never fill:',
+          ],
+          table: [
+            ['Kitchen order', 'Ticket', 'Can a stack do it?'],
+            ['🍓 🍌 🥝', '🍌 🥝 🍓', 'Yes: push, push, pop, push, pop, pop'],
+            ['🍓 🍌 🥝', '🥝 🍓 🍌', 'No: 🍓 is stuck under 🍌'],
+          ],
+          takeaway: 'Serve the top when it matches, stack when it does not. The game always gives a ticket that works.',
+        },
+        {
+          title: '4. A stack in code',
+          body: ['Most languages give you a stack for free: an array where you only add and remove at the end. The end of the array is the top of the pile.'],
+          code: [
+            'pile = [] // empty pile',
+            'pile.push("berry") // push',
+            'pile.push("banana") // banana is on top',
+            'top = pile[pile.length - 1] // peek: "banana"',
+            'served = pile.pop() // pop: "banana"',
+            'if (pile.length == 0) ... // check before popping',
+          ],
+          takeaway: 'Undo, the back button and functions calling functions all run on this. Ready? The diner game and two practice games below put it to work.',
+        },
+      ],
+    },
     explain: [
       'A stack is a pile where you only touch the top. Adding is called push, removing is called pop.',
       'Because the newest item is always on top, the last thing in is the first thing out. That rule is called LIFO.',
