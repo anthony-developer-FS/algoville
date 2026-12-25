@@ -7,6 +7,9 @@ import { buildLinkedListSteps, LinkedListScene } from './scenes/LinkedListScene'
 import { buildSortSteps, SortScene } from './scenes/SortScene';
 import { buildBinarySearchSteps, BinarySearchScene } from './scenes/BinarySearchScene';
 import { buildGraphSteps, GraphScene } from './scenes/GraphScene';
+import { BubbleGame } from './games/bubble/BubbleGame';
+import type { GameProps } from './game/types';
+import type { SpeedInfo } from './components/SpeedPanel';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -26,6 +29,12 @@ export type Lesson = {
   costs: [string, string][];
   seenIn: string;
   quiz: Question[];
+  /** The mini-game for the play step, when the stop has one. */
+  Game?: React.ComponentType<GameProps>;
+  /** One line under "Your turn: play it". Falls back to a generic line when not set. */
+  playBlurb?: string;
+  /** Big O breakdown and mini race, for the stops that teach an algorithm. */
+  speed?: SpeedInfo;
 };
 
 export const LESSONS: Lesson[] = [
@@ -139,6 +148,20 @@ export const LESSONS: Lesson[] = [
     stageH: 300,
     build: buildSortSteps,
     Scene: SortScene,
+    Game: BubbleGame,
+    playBlurb: 'Sort the line yourself. One clean round clears the stop.',
+    speed: {
+      best: { growth: 'n', plain: 'Already in order: one pass with no swaps, then done.' },
+      average: { growth: 'n2', plain: 'A jumbled line: every kid gets compared with almost every other kid.' },
+      worst: { growth: 'n2', plain: 'Tallest to shortest: every comparison is a swap.' },
+      space: 'O(1) extra: kids just trade places in the line.',
+      stable: true,
+      example: '1,000 kids in the worst case: about 500,000 comparisons.',
+      race: [
+        { label: 'Bubble sort', growth: 'n2' },
+        { label: 'Walking the line once', growth: 'n' },
+      ],
+    },
     explain: [
       'Bubble sort walks down the line comparing neighbors. If they are out of order, they swap.',
       'After each pass, the biggest unsorted item has bubbled to the end. Repeat until a pass makes no swaps.',
@@ -172,6 +195,17 @@ export const LESSONS: Lesson[] = [
     stageH: 270,
     build: buildBinarySearchSteps,
     Scene: BinarySearchScene,
+    speed: {
+      best: { growth: 'o1', plain: 'Lucky: the very first middle locker is the one.' },
+      average: { growth: 'logn', plain: "Each peek throws away half, so it's a handful of peeks." },
+      worst: { growth: 'logn', plain: "Even when it's not there, you run out of halves fast." },
+      space: 'O(1) extra: just remember lo and hi.',
+      example: '1,000,000 lockers: about 20 peeks.',
+      race: [
+        { label: 'Binary search', growth: 'logn' },
+        { label: 'Checking every locker', growth: 'n' },
+      ],
+    },
     explain: [
       'Binary search finds a value in a sorted list. Look at the middle: if it is too small, ignore the left half. Too big, ignore the right half.',
       'Every peek cuts the problem in half, so even a million lockers take about 20 peeks.',

@@ -37,7 +37,7 @@
 
 ### Task 0: Design approval (gate)
 
-- [ ] Share the sprint 1 mockups (town overview, neighborhood map, lesson flow, Photo Day play states, speed panel, user flow). Record John's approval and any changes in the spec. Fold the requested changes into the affected tasks below before starting them. Pure-logic Tasks 1 to 4 and 6 may start before approval. UI Tasks 5, 7, 8 and 9 may not.
+- [x] Approved by John on 2026-12-01 with no changes. Share the sprint 1 mockups (town overview, neighborhood map, lesson flow, Photo Day play states, speed panel, user flow). Record John's approval and any changes in the spec. Fold the requested changes into the affected tasks below before starting them. Pure-logic Tasks 1 to 4 and 6 may start before approval. UI Tasks 5, 7, 8 and 9 may not.
 
 ## File structure
 
@@ -202,7 +202,7 @@ test('raceBars scales to the slowest runner', () => {
   - `step(s: Session, e: SessionEvent): Session`
   - `helpOffered(s: Session): boolean` → `s.failStreak >= 3 && s.phase === 'mistake'`
   - `type GameProps = { onCleared: () => void; onWatchAgain: () => void; firstTime: boolean }`
-  - `useGame<S, M>(rules: GameRules<S, M>, size: number, seed?: number): { state: S; session: Session; move(m: M): void; nextRound(): void; startPractice(): void; hint: M | null; lastSay: string | null }`. `hint` is non-null only in a practice round, or in round 1 when `firstTime` is true. Each new round reseeds from the previous rng, so values change.
+  - `useGame<S, M>(rules: GameRules<S, M>, size: number, seed?: number): { state: S; session: Session; move(m: M): void; nextRound(): void; startPractice(): void; hint: M | null; lastSay: string | null }`. `hint` is non-null only in a practice round (`showsAnswerHint(session)` in `session.ts`), never in a first-time round 1: that round can clear the stop, so it gets only the one-line tip (`guided`, from `isGuidedRound(session, firstTime)`) and the raised, outlined pair that shows what's tappable (spec §6.2). Corrected after the sprint 1 final review. Each new round reseeds from the previous rng, so values change.
 - Rules for `step` (spec §6.2):
   - `ok` in `playing` → unchanged.
   - `done` in `playing` → if practice: `phase 'playing'`, `practice false`, `failStreak 0`, `round + 1` (a practice round never clears). Otherwise `phase 'cleared'`.
@@ -295,7 +295,7 @@ test('raceBars scales to the slowest runner', () => {
 - Consumes: `useGame`, `GameStage`, `ChoiceBar`, `GameProps` (Tasks 4 and 5), `bubbleRules` (Task 6), `useProgress().markCleared` (Task 2).
 - Produces:
   - `KidFigure(props: { name: string; height: number; color: string; hair: string; unit: number; highlight?: boolean; locked?: boolean })`. `locked` draws the pool floor tile plus a check icon, so it isn't shown by color only.
-  - `BubbleGame(props: GameProps)`. Five kids are laid out like `SortScene`. The compared pair is raised and outlined. A `ChoiceBar` shows `Swap` / `Keep` mid-pass and `Another pass` / `Done!` at pass end. The hinted choice is marked when `hint` is set. Kids swap places with `Mover`.
+  - `BubbleGame(props: GameProps)`. Five kids are laid out like `SortScene`. The compared pair is raised and outlined. A `ChoiceBar` shows `Swap` / `Keep` mid-pass and `Another pass` / `Done!` at pass end. The hinted choice is marked when `hint` is set, which only happens in a practice round. Kids swap places with `Mover`.
   - `Lesson.Game?: React.ComponentType<GameProps>`
 - LessonScreen flow (§6.1): mode `'learn' | 'play' | 'quiz'`. In learn mode, under "How it works" and the speed panel (Task 8), lessons with a `Game` show a "Your turn: play it" `InkButton` that opens play mode. Clearing calls `markCleared(id)`, toasts `+30 XP for clearing with no mistakes` the first time, and shows a "Take the check" button that opens the quiz. "Watch it again" returns to learn mode, scrolled to the top, with the player reset to step 1. Lessons without a `Game` keep today's learn → quiz flow. `firstTime` = `!progress.stops[id]?.cleared`. Leaving and re-entering play starts a fresh session.
 - [ ] **Step 1:** Extract `KidFigure` from `SortScene`. Run `npx tsc --noEmit`, and open Photo Day on web (`npm run web`) to confirm the scene looks unchanged.
