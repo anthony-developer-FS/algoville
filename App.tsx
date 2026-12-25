@@ -1,5 +1,7 @@
 import { AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_700Bold } from '@expo-google-fonts/atkinson-hyperlegible';
 import { BagelFatOne_400Regular } from '@expo-google-fonts/bagel-fat-one';
+import { VictorMono_400Regular_Italic } from '@expo-google-fonts/victor-mono/400Regular_Italic';
+import { VictorMono_500Medium } from '@expo-google-fonts/victor-mono/500Medium';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect, useState } from 'react';
@@ -17,7 +19,13 @@ import { C } from './src/theme';
 type Nav = { screen: 'town' } | { screen: 'hood'; hood: HoodId } | { screen: 'lesson'; id: string; from: HoodId | 'town' };
 
 export default function App() {
-  const [fontsLoaded] = useFonts({ BagelFatOne_400Regular, AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_700Bold });
+  const [fontsLoaded] = useFonts({
+    BagelFatOne_400Regular,
+    AtkinsonHyperlegible_400Regular,
+    AtkinsonHyperlegible_700Bold,
+    VictorMono_500Medium,
+    VictorMono_400Regular_Italic,
+  });
   const [nav, setNav] = useState<Nav>({ screen: 'town' });
   const lesson = nav.screen === 'lesson' ? LESSONS.find((l) => l.id === nav.id) : undefined;
   useEffect(() => {

@@ -1,0 +1,251 @@
+/**
+ * Bit's notebook: a short, plain-words guide to each stop's topic, for players who are new to code.
+ * Each guide sticks to the handful of ideas that do most of the work: what it is, the words you'll
+ * hear, when to use it, a few lines of Java, and the mistakes beginners make most.
+ * Keyed by lesson id (see LESSONS in lessons.ts).
+ */
+export type Primer = {
+  /** The big idea, in two or three sentences. */
+  what: string[];
+  /** Words you'll hear: [term, plain meaning]. */
+  words: [string, string][];
+  /** Good moments to reach for it. */
+  use: string[];
+  /** When something else fits better. */
+  skip: string;
+  /** A few lines of Java (the app's default code language). */
+  code: string[];
+  /** One line under the code. */
+  codeNote: string;
+  /** The mistakes beginners make most. */
+  traps: string[];
+};
+
+export const PRIMERS: Record<string, Primer> = {
+  stack: {
+    what: [
+      'A stack is a collection where you can only add or remove things at one end, called the top.',
+      'Think of it as a "most recent first" memory: whatever happened last gets handled first.',
+    ],
+    words: [
+      ['top', 'The only item you can see or take off.'],
+      ['push', 'Put a new item on top.'],
+      ['pop', 'Take the top item off and get it back.'],
+      ['peek', 'Look at the top item without taking it.'],
+      ['LIFO', 'Last In, First Out. The rule every stack follows.'],
+      ['O(1)', 'Takes the same tiny time whether the stack holds 3 items or 3 million.'],
+    ],
+    use: [
+      'You need to undo or go back, in reverse order.',
+      'Something has to finish before the thing that started it, like functions calling functions.',
+      'Checking that brackets like ( [ { } ] ) open and close in the right order.',
+    ],
+    skip: 'You need items from the middle or the bottom. A stack makes you dig through everything above them.',
+    code: [
+      'Deque<String> plates = new ArrayDeque<>();',
+      'plates.push("Mango");   // [Mango]',
+      'plates.push("Kiwi");    // [Kiwi, Mango]',
+      'plates.pop();           // "Kiwi": last in, first out',
+      'plates.peek();          // "Mango": look at the top',
+    ],
+    codeNote:
+      'In Java, ArrayDeque is the go-to stack. (There is an old Stack class too, but ArrayDeque is faster.)',
+    traps: [
+      'Popping an empty stack. Java throws an error, so check !plates.isEmpty() first.',
+      'Mixing it up with a queue. A stack serves the newest first; a queue serves the oldest first.',
+    ],
+  },
+
+  queue: {
+    what: [
+      'A queue is a line. Items join at the back and leave from the front, in the order they arrived.',
+      'Use one whenever things must wait their turn and be handled fairly, one at a time.',
+    ],
+    words: [
+      ['enqueue', 'Add an item to the back of the line.'],
+      ['dequeue', 'Remove the item at the front.'],
+      ['front / back', 'Also called head and tail.'],
+      ['FIFO', 'First In, First Out. The rule every queue follows.'],
+      ['O(1)', 'Joining or leaving takes the same time, however long the line is.'],
+    ],
+    use: [
+      'Jobs must be done in the order they came in, like print jobs or support tickets.',
+      'Work arrives faster than you can handle it and needs somewhere to wait.',
+      'Exploring outward step by step, like breadth-first search at the City Map.',
+    ],
+    skip: 'The newest item should go first (that is a stack), or some items are more urgent than others (that is a priority queue).',
+    code: [
+      'Queue<String> line = new ArrayDeque<>();',
+      'line.offer("Ana");   // join the back',
+      'line.offer("Ben");',
+      'line.poll();         // "Ana": front leaves first',
+      'line.peek();         // "Ben" is at the front now',
+    ],
+    codeNote:
+      'offer adds to the back and poll takes from the front. ArrayDeque does both instantly, however long the line gets.',
+    traps: [
+      'Mixing up the methods. On an ArrayDeque, push and pop work on the front like a stack, so stick to offer and poll for a queue.',
+      'Dequeuing an empty line. poll() hands back null, so check for it before using the result.',
+    ],
+  },
+
+  linked: {
+    what: [
+      'A linked list stores items as a chain. Each link, called a node, holds a value and a pointer to the next node.',
+      'The nodes can live anywhere in memory. Only the pointers hold the chain together.',
+    ],
+    words: [
+      ['node', 'One link in the chain: a value plus a next pointer.'],
+      ['next', 'The pointer to the node after this one.'],
+      ['head', 'The first node. It is your only way into the list.'],
+      ['null', 'What the last node points to. It means "end of the line".'],
+      ['traverse', 'Walk the list node by node, starting at the head.'],
+    ],
+    use: [
+      'You add and remove items often, especially at the front.',
+      'You move through items in order, like next song in a playlist.',
+      'Building other structures, like stacks and queues.',
+    ],
+    skip: 'You need item number 500 right now. An array jumps straight to it; a linked list has to walk 500 steps.',
+    code: [
+      'class Car {',
+      '  String value;',
+      '  Car next;            // null until hooked',
+      '  Car(String v) { value = v; }',
+      '}',
+      '',
+      'Car coal = new Car("Coal");',
+      'coal.next = new Car("Books"); // hook Books behind',
+      '',
+      'Car car = coal;           // start at the head',
+      'while (car != null) {',
+      '  System.out.println(car.value); // Coal, Books',
+      '  car = car.next;',
+      '}',
+    ],
+    codeNote:
+      'A node is just a small class with a value and a next. Hooking two cars means setting next. Java also has a ready-made LinkedList class.',
+    traps: [
+      'Changing hooks in the wrong order. When inserting, point the new node at the next one first, or the rest of the train is lost.',
+      'Walking off the end. Using a null pointer crashes with a NullPointerException, so stop when car is null.',
+    ],
+  },
+
+  sort: {
+    what: [
+      'Sorting means putting items in order, like shortest to tallest.',
+      'Bubble sort is the simplest way to do it: compare two neighbors, swap them if they are the wrong way round, and keep sweeping the list until nothing moves.',
+    ],
+    words: [
+      ['pass', 'One sweep along the list from start to end.'],
+      ['compare', 'Check two neighbors: is the left one bigger?'],
+      ['swap', 'The two trade places.'],
+      ['early exit', 'A pass with no swaps means the list is sorted, so stop.'],
+      ['O(n²)', 'Double the list and it takes about four times as long.'],
+    ],
+    use: ['Learning how sorting works.', 'Tiny lists, or lists that are almost sorted already.'],
+    skip: 'Anything bigger than a few dozen items. Use your language’s built-in sort, which uses much faster methods.',
+    code: [
+      'void bubbleSort(int[] a) {',
+      '  for (int end = a.length - 1; end > 0; end--) {',
+      '    boolean swapped = false;',
+      '    for (int j = 0; j < end; j++) {',
+      '      if (a[j] > a[j + 1]) {',
+      '        int tmp = a[j];      // swap the two',
+      '        a[j] = a[j + 1];',
+      '        a[j + 1] = tmp;',
+      '        swapped = true;',
+      '      }',
+      '    }',
+      '    if (!swapped) break;     // nothing moved: sorted!',
+      '  }',
+      '}',
+    ],
+    codeNote:
+      'In everyday Java you would just call Arrays.sort(a). It is built in and much faster.',
+    traps: [
+      'Reaching past the end. The inner loop stops one early, because a[j + 1] needs a neighbor. Go one further and Java throws an ArrayIndexOutOfBoundsException.',
+      'Swapping without a temporary variable. Writing a[j] = a[j + 1] first wipes out the old a[j], so save it in tmp before you overwrite it.',
+    ],
+  },
+
+  binary: {
+    what: [
+      'Binary search finds an item in a sorted list. Check the middle, then throw away the half the item cannot be in.',
+      'Repeat on the half that is left until you find it or run out of places to look.',
+    ],
+    words: [
+      ['sorted', 'Required. Without order, the middle tells you nothing.'],
+      ['lo and hi', 'The two edges of where the item could still be.'],
+      ['mid', 'The middle spot, halfway between lo and hi.'],
+      ['O(log n)', 'Each check halves what is left, so a million items take about 20 checks.'],
+      ['not found', 'When lo moves past hi, the item is not there.'],
+    ],
+    use: [
+      'Searching a sorted list again and again.',
+      'Guessing games and "find the first one that works" questions, like the first version where a bug appears.',
+    ],
+    skip: 'The list is not sorted and you only need to search once. Just check every item; sorting first costs more.',
+    code: [
+      'int find(int[] lockers, int target) {',
+      '  int lo = 0, hi = lockers.length - 1;',
+      '  while (lo <= hi) {',
+      '    int mid = lo + (hi - lo) / 2;',
+      '    if (lockers[mid] == target) return mid;',
+      '    if (lockers[mid] < target) lo = mid + 1;',
+      '    else hi = mid - 1;',
+      '  }',
+      '  return -1;  // not here',
+      '}',
+    ],
+    codeNote:
+      'It gives back the position of the target, or -1 when it is not there. Java has this built in too: Arrays.binarySearch(lockers, target).',
+    traps: [
+      'Off-by-one slips. Use lo <= hi and move to mid + 1 or mid - 1, or the search can loop forever.',
+      'Searching unsorted data. Nothing crashes; you just get wrong answers, quietly.',
+    ],
+  },
+
+  graph: {
+    what: [
+      'A graph is a set of things, called nodes, joined by links, called edges. Maps, friendships and web pages are all graphs.',
+      'Breadth-first search (BFS) explores a graph in rings: everything 1 step from the start, then 2 steps, and so on. That is why it finds the route with the fewest steps.',
+    ],
+    words: [
+      ['node', 'One thing in the graph, like a place or a person. Also called a vertex.'],
+      ['edge', 'A link between two nodes, like a road or a friendship.'],
+      ['neighbors', 'The nodes one edge away.'],
+      ['visited', 'The places already found, so you never go round in circles.'],
+      ['queue', 'Places found but not explored yet, kept in the order they were found.'],
+    ],
+    use: [
+      'Finding the fewest steps, stops or moves between two things.',
+      'Finding everything you can reach from a starting point.',
+      'Going outward level by level, like friends of friends.',
+    ],
+    skip: 'Roads have different lengths. BFS counts stops, not miles; for the shortest distance you need Dijkstra’s algorithm.',
+    code: [
+      'Map<String, List<String>> roads = Map.of(',
+      '    "Home", List.of("Park", "Shop"),',
+      '    "Park", List.of("Pool"),',
+      '    "Shop", List.of("Pool"),',
+      '    "Pool", List.of());',
+      '',
+      'Set<String> seen = new HashSet<>(List.of("Home"));',
+      'Queue<String> queue = new ArrayDeque<>(List.of("Home"));',
+      'while (!queue.isEmpty()) {',
+      '  String place = queue.poll();',
+      '  System.out.println(place); // Home, Park, Shop, Pool',
+      '  for (String next : roads.get(place)) {',
+      '    if (seen.add(next)) queue.offer(next); // new place?',
+      '  }',
+      '}',
+    ],
+    codeNote:
+      "The graph is stored as a list of neighbors for each place, called an adjacency list. seen.add returns false for a place you've already found.",
+    traps: [
+      'Forgetting the visited set. On a map with loops, the search goes round and round forever.',
+      'Using a stack instead of a queue. That makes it depth-first search, which does not find the fewest stops.',
+    ],
+  },
+};

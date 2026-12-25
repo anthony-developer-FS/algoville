@@ -329,7 +329,7 @@
       "id": "LESSON-01",
       "area": "LESSON",
       "name": "Watch: animated cartoon scene",
-      "description": "Each stop opens with a cartoon scene that acts out the idea one step at a time, with Bit's caption for each step. Actors spring smoothly between positions.",
+      "description": "Each stop opens with a cartoon scene that acts out the idea one step at a time, with Bit's caption for each step. Actors glide between positions at a pace slow enough to follow.",
       "target": "Release 0.1",
       "spec": "src/scenes/*Scene.tsx, src/components/Mover.tsx",
       "history": [
@@ -347,7 +347,7 @@
             "Step builder makes a list of steps",
             "Each step: caption + actor positions",
             "Player picks the current step",
-            "Mover springs each actor",
+            "Mover glides each actor at the player's pace",
             "Caption pops in"
           ]
         }
@@ -357,7 +357,7 @@
       "id": "LESSON-02",
       "area": "LESSON",
       "name": "Scene player controls",
-      "description": "Play, pause, step back, step forward and a speed button that cycles the pace. Finishing the scene earns XP once.",
+      "description": "Play, pause, step back, step forward and a speed button that cycles the pace (0.5×, 1×, 1.5×, 2×). Each step stays up long enough to read its caption, with a reading bar showing the time left. Finishing the scene earns XP once.",
       "target": "Release 0.1",
       "spec": "src/components/Player.tsx",
       "history": [
@@ -447,6 +447,62 @@
             "Play the mini-game",
             "Check (quiz)",
             "Stars and XP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LESSON-06",
+      "area": "LESSON",
+      "name": "Show the code panel",
+      "description": "A \"Show the code\" button on every stop opens a short, runnable program that replays that stop's scene (same plates, customers or lockers) and what it prints. Java opens first, with Python and JavaScript tabs, and the app remembers the last language picked.",
+      "target": "Sprint 1",
+      "spec": "src/components/CodeSample.tsx, src/samples.ts",
+      "note": "Requested by John in the project chat (2026-12-25), who chose Java as the default. Run `npm run samples` to check every program still prints what the panel shows.",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Requested by John; PR open against develop"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Reading the code for a stop",
+          "steps": [
+            "Watch the scene",
+            "Tap Show the code",
+            "Read the Java version",
+            "Switch to Python or JavaScript",
+            "Compare with what it prints"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LESSON-07",
+      "area": "LESSON",
+      "name": "Bit's notebook",
+      "description": "A tabbed notebook under How it works that explains the stop's topic in plain words for people new to code: the big idea, words you'll hear, when to use it, a few lines of Java, and common beginner mistakes.",
+      "target": "Next release",
+      "spec": "src/primers.ts",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Requested by John in the project thread"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Reading the notebook",
+          "steps": [
+            "Watch the scene",
+            "Scroll to Bit's notebook",
+            "Flip through five tabs",
+            "Take the challenge"
           ]
         }
       ]

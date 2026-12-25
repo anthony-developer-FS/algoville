@@ -27,6 +27,8 @@ src/catalog.ts               HOODS, STOPS (planned and built), isBuilt, nextSugg
 src/access.ts                FREE_STOPS, GATE_ON, isStopUnlocked, useAccess
 src/useDone.ts               which stops the kid has finished
 src/lessons.ts               built stops: scene, explanation, mapping, Big-O, quiz, optional speed and Game
+src/primers.ts               Bit's notebook: a plain-words guide to each stop's topic
+src/samples.ts               every stop's sample program in Java, Python and JavaScript
 src/bigO.ts                  growth-rate math behind the speed panel
 src/screens/                 TownScreen, HoodScreen, LessonScreen (learn, play, quiz), Quiz
 src/scenes/*Scene.tsx        one file per topic: a step builder + a scene renderer
@@ -34,7 +36,7 @@ src/game/                    shared game engine (see below)
 src/games/<name>/            one folder per game: rules.ts (pure, tested) and a Game component
 src/progress/model.ts        pure v2 progress model, with v1 migration
 src/progress.tsx             provider that loads and saves the model (AsyncStorage)
-src/components/              Mover, Player, SpeedPanel, KidFigure, StopBadge, Ink, and friends
+src/components/              Mover, Player, SpeedPanel, Notebook, CodeSample, KidFigure, StopBadge, Ink, and friends
 ```
 
 The game engine in `src/game/`:
@@ -55,11 +57,14 @@ The game engine in `src/game/`:
 5. **Game component:** write `src/games/<name>/<Name>Game.tsx` taking `GameProps`. Build it with `useGame(rules, size, { firstTime })`, wrap it in `GameStage`, and use the kit pieces. Then set `Game: <Name>Game` (and optionally a `playBlurb`) on the lesson. You don't need your own double-tap guard: `useGame` has it. Answer hints follow the spec: `hint` is set only in a practice round (after 3 failed rounds), because a practice round never clears the stop. A first-time player's round 1 is guided (`guided` is true): show a one-line tip and make what's tappable clear, but never mark the right answer, since that round can clear the stop.
 6. **Speed info (optional):** add `speed` to the lesson so the stop shows the speed panel (`SpeedInfo`, using `src/bigO.ts`).
 7. **Free flag:** if the stop should stay free once the gate is on, add its id to `FREE_STOPS` in `src/access.ts`. `GATE_ON` is `false` for now, so everything is unlocked.
+8. **Sample code:** add the stop's sample program to `SAMPLES` in `src/samples.ts` (same id), in Java, Python and JavaScript, using the scene's own names and values. Run `npm run samples`: it runs every program and fails if one doesn't print exactly the `output` shown in the app. Languages whose runtime isn't installed are skipped.
+9. **Notebook:** add an entry under the same id in `src/primers.ts`: the big idea, words you'll hear, when to use it, a few lines of Java (the app's default code language), and the mistakes beginners make most. Keep every page short; it covers the few ideas that matter most, not everything.
 
 Before opening a PR, run:
 
 ```bash
 npx jest
+npm run samples
 npx tsc --noEmit
 npx expo export --platform web
 npx expo export --platform android --platform ios --output-dir /tmp/native-check
@@ -67,7 +72,7 @@ npx expo export --platform android --platform ios --output-dir /tmp/native-check
 
 ## Design notes
 
-- Type: Bagel Fat One for display, Atkinson Hyperlegible for reading (designed for legibility).
+- Type: Bagel Fat One for display, Atkinson Hyperlegible for reading (designed for legibility), Victor Mono for code (its cursive italic marks comments; ligatures are off so learners see the characters they type).
 - Color: marigold sky, plum ink outlines, tomato for actions, pool teal for success.
 - Style: thick ink outlines and hard offset shadows, like printed stickers. Buttons physically press into their shadow.
 - Motion: one staggered entrance per screen; scene actors spring between steps. Reduced-motion settings skip the entrance.
@@ -78,8 +83,16 @@ Every feature, its description and status lives in `docs/features/features.json`
 
 ## Branches and builds
 
-- `develop` is the build branch. All feature and sprint PRs merge here. Nothing builds on `develop`, to keep GitHub compute costs down.
-- `main` is the release branch. When a bundle of features is ready, open one PR from `develop` into `main`. Merging it builds the web version and publishes it to GitHub Pages (`.github/workflows/pages.yml`).
-- Run tests, the type check and the exports locally before opening a PR. Please don't add workflows that run on `develop`, on every branch, or on pull requests.
+Work flows one way: **feature branch → `develop` → `main` → `deploy`**.
+
+| Branch | What it's for | Builds? |
+|---|---|---|
+| `develop` | Day-to-day work. Every feature and sprint PR targets `develop`. This is the repo's default branch. | Never |
+| `main` | Test builds. When a bundle of features is ready to test, open one PR from `develop` into `main`. Merging it builds the web version and publishes it to GitHub Pages, where engineers run the live test checklist. | Yes, on every push |
+| `deploy` | What customers get. When a `main` build passes testing, open one PR from `main` into `deploy`. | Never |
+
+- Never push or open PRs straight to `main` or `deploy`; they only move forward by promotion PRs (`develop` → `main`, `main` → `deploy`).
+- GitHub Actions run only on pushes to `main` (`.github/workflows/pages.yml`), to save free-plan build minutes. Please don't add workflows that run on `develop`, `deploy`, every branch, or pull requests.
+- Run tests, the type check and the exports locally before opening a PR.
 - The Pages workflow can also be run by hand from the Actions tab.
 - If Pages isn't on yet, turn it on in the repo under **Settings → Pages → Source: GitHub Actions**.
