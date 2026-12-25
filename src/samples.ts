@@ -1,0 +1,535 @@
+/**
+ * Sample code for every stop: a tiny, runnable program that replays the stop's own scene
+ * (same plates, same customers, same lockers) in Java, Python and JavaScript.
+ *
+ * Keep this file free of imports so `npm run samples` can load it straight into Node and
+ * check that every program still prints exactly the `output` shown here.
+ * JavaScript samples avoid template literals so they can sit inside these backtick strings.
+ */
+
+export const CODE_LANGS = ['java', 'python', 'javascript'] as const;
+export type CodeLang = (typeof CODE_LANGS)[number];
+export const LANG_LABEL: Record<CodeLang, string> = { java: 'Java', python: 'Python', javascript: 'JavaScript' };
+export const DEFAULT_LANG: CodeLang = 'java';
+
+export type Sample = { code: string; output: string };
+export type LessonSamples = { file: string; blurb: string } & Record<CodeLang, Sample>;
+
+export const SAMPLES: Record<string, LessonSamples> = {
+  stack: {
+    file: 'PancakeDiner',
+    blurb: 'The diner scene in code: three plates go on, customers take from the top.',
+    java: {
+      code: `import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class PancakeDiner {
+    public static void main(String[] args) {
+        Deque<String> plates = new ArrayDeque<>();
+
+        plates.push("Blueberry");    // bottom of the pile
+        plates.push("Strawberry");
+        plates.push("Banana");       // top of the pile
+
+        System.out.println("Served: " + plates.pop());   // Banana
+        plates.push("Matcha");
+        System.out.println("Served: " + plates.pop());   // Matcha
+        System.out.println("Served: " + plates.pop());   // Strawberry
+
+        // peek() looks at the top without taking it
+        System.out.println("Still waiting: " + plates.peek());
+    }
+}`,
+      output: `Served: Banana
+Served: Matcha
+Served: Strawberry
+Still waiting: Blueberry`,
+    },
+    python: {
+      code: `plates = []                      # a list works as a stack
+
+plates.append("Blueberry")       # push: bottom of the pile
+plates.append("Strawberry")
+plates.append("Banana")          # top of the pile
+
+print("Served:", plates.pop())   # Banana
+plates.append("Matcha")
+print("Served:", plates.pop())   # Matcha
+print("Served:", plates.pop())   # Strawberry
+
+# peek: look at the top without taking it
+print("Still waiting:", plates[-1])`,
+      output: `Served: Banana
+Served: Matcha
+Served: Strawberry
+Still waiting: Blueberry`,
+    },
+    javascript: {
+      code: `const plates = [];               // an array works as a stack
+
+plates.push("Blueberry");        // bottom of the pile
+plates.push("Strawberry");
+plates.push("Banana");           // top of the pile
+
+console.log("Served: " + plates.pop());   // Banana
+plates.push("Matcha");
+console.log("Served: " + plates.pop());   // Matcha
+console.log("Served: " + plates.pop());   // Strawberry
+
+// peek: look at the top without taking it
+console.log("Still waiting: " + plates.at(-1));`,
+      output: `Served: Banana
+Served: Matcha
+Served: Strawberry
+Still waiting: Blueberry`,
+    },
+  },
+
+  queue: {
+    file: 'CornerCafe',
+    blurb: 'The café line in code: people join at the back and get coffee from the front.',
+    java: {
+      code: `import java.util.ArrayDeque;
+import java.util.Queue;
+
+public class CornerCafe {
+    public static void main(String[] args) {
+        Queue<String> line = new ArrayDeque<>();
+
+        line.offer("Ana");     // enqueue: join the back
+        line.offer("Ben");
+        line.offer("Cy");
+
+        System.out.println("Coffee for " + line.poll());   // Ana
+        line.offer("Dee");
+        System.out.println("Coffee for " + line.poll());   // Ben
+        line.offer("Eli");
+        System.out.println("Coffee for " + line.poll());   // Cy
+
+        System.out.println("Still in line: " + line);
+    }
+}`,
+      output: `Coffee for Ana
+Coffee for Ben
+Coffee for Cy
+Still in line: [Dee, Eli]`,
+    },
+    python: {
+      code: `from collections import deque
+
+line = deque()
+
+line.append("Ana")               # enqueue: join the back
+line.append("Ben")
+line.append("Cy")
+
+print("Coffee for", line.popleft())   # Ana
+line.append("Dee")
+print("Coffee for", line.popleft())   # Ben
+line.append("Eli")
+print("Coffee for", line.popleft())   # Cy
+
+print("Still in line:", list(line))`,
+      output: `Coffee for Ana
+Coffee for Ben
+Coffee for Cy
+Still in line: ['Dee', 'Eli']`,
+    },
+    javascript: {
+      code: `const line = [];
+
+line.push("Ana");                // enqueue: join the back
+line.push("Ben");
+line.push("Cy");
+
+// shift() serves the front. Fine for a small line;
+// a busy app would use a real queue so it stays O(1).
+console.log("Coffee for " + line.shift());   // Ana
+line.push("Dee");
+console.log("Coffee for " + line.shift());   // Ben
+line.push("Eli");
+console.log("Coffee for " + line.shift());   // Cy
+
+console.log("Still in line: " + line.join(", "));`,
+      output: `Coffee for Ana
+Coffee for Ben
+Coffee for Cy
+Still in line: Dee, Eli`,
+    },
+  },
+
+  linked: {
+    file: 'TrainYard',
+    blurb: 'The train yard in code: walk to Books, hook Corn in behind it, then drop Apples.',
+    java: {
+      code: `public class TrainYard {
+    static class Car {
+        String cargo;
+        Car next;                 // the hook to the car behind
+        Car(String cargo) { this.cargo = cargo; }
+    }
+
+    public static void main(String[] args) {
+        Car head = new Car("Engine");
+        head.next = new Car("Apples");
+        head.next.next = new Car("Books");
+        head.next.next.next = new Car("Ducks");
+
+        // Walk from the head to find Books: O(n)
+        Car books = head;
+        while (!books.cargo.equals("Books")) {
+            books = books.next;
+        }
+
+        // Insert Corn after Books: two hook changes, O(1)
+        Car corn = new Car("Corn");
+        corn.next = books.next;
+        books.next = corn;
+
+        // Remove Apples: hook the engine straight past it
+        head.next = head.next.next;
+
+        StringBuilder train = new StringBuilder(head.cargo);
+        for (Car car = head.next; car != null; car = car.next) {
+            train.append(" -> ").append(car.cargo);
+        }
+        System.out.println(train);
+    }
+}`,
+      output: `Engine -> Books -> Corn -> Ducks`,
+    },
+    python: {
+      code: `class Car:
+    def __init__(self, cargo):
+        self.cargo = cargo
+        self.next = None         # the hook to the car behind
+
+head = Car("Engine")
+head.next = Car("Apples")
+head.next.next = Car("Books")
+head.next.next.next = Car("Ducks")
+
+# Walk from the head to find Books: O(n)
+books = head
+while books.cargo != "Books":
+    books = books.next
+
+# Insert Corn after Books: two hook changes, O(1)
+corn = Car("Corn")
+corn.next = books.next
+books.next = corn
+
+# Remove Apples: hook the engine straight past it
+head.next = head.next.next
+
+train, car = [], head
+while car:
+    train.append(car.cargo)
+    car = car.next
+print(" -> ".join(train))`,
+      output: `Engine -> Books -> Corn -> Ducks`,
+    },
+    javascript: {
+      code: `class Car {
+  constructor(cargo) {
+    this.cargo = cargo;
+    this.next = null;            // the hook to the car behind
+  }
+}
+
+const head = new Car("Engine");
+head.next = new Car("Apples");
+head.next.next = new Car("Books");
+head.next.next.next = new Car("Ducks");
+
+// Walk from the head to find Books: O(n)
+let books = head;
+while (books.cargo !== "Books") {
+  books = books.next;
+}
+
+// Insert Corn after Books: two hook changes, O(1)
+const corn = new Car("Corn");
+corn.next = books.next;
+books.next = corn;
+
+// Remove Apples: hook the engine straight past it
+head.next = head.next.next;
+
+const train = [];
+for (let car = head; car; car = car.next) train.push(car.cargo);
+console.log(train.join(" -> "));`,
+      output: `Engine -> Books -> Corn -> Ducks`,
+    },
+  },
+
+  sort: {
+    file: 'PhotoDay',
+    blurb: 'Photo Day in code: the five kids by height, sorted one pass at a time.',
+    java: {
+      code: `import java.util.Arrays;
+
+public class PhotoDay {
+    public static void main(String[] args) {
+        int[] heights = {4, 1, 5, 2, 3};   // Mo, Ivy, Raj, Lu, Zed
+        bubbleSort(heights);
+        System.out.println("Sorted: " + Arrays.toString(heights));
+    }
+
+    static void bubbleSort(int[] a) {
+        for (int end = a.length - 1; end > 0; end--) {
+            boolean swapped = false;
+            for (int j = 0; j < end; j++) {
+                if (a[j] > a[j + 1]) {     // neighbors out of order?
+                    int tmp = a[j];        // swap them
+                    a[j] = a[j + 1];
+                    a[j + 1] = tmp;
+                    swapped = true;
+                }
+            }
+            int pass = a.length - end;
+            System.out.println("After pass " + pass + ": " + Arrays.toString(a));
+            if (!swapped) return;          // a calm pass: all sorted
+        }
+    }
+}`,
+      output: `After pass 1: [1, 4, 2, 3, 5]
+After pass 2: [1, 2, 3, 4, 5]
+After pass 3: [1, 2, 3, 4, 5]
+Sorted: [1, 2, 3, 4, 5]`,
+    },
+    python: {
+      code: `def bubble_sort(a):
+    for end in range(len(a) - 1, 0, -1):
+        swapped = False
+        for j in range(end):
+            if a[j] > a[j + 1]:                  # neighbors out of order?
+                a[j], a[j + 1] = a[j + 1], a[j]  # swap them
+                swapped = True
+        print(f"After pass {len(a) - end}: {a}")
+        if not swapped:                          # a calm pass: all sorted
+            return
+
+heights = [4, 1, 5, 2, 3]   # Mo, Ivy, Raj, Lu, Zed
+bubble_sort(heights)
+print("Sorted:", heights)`,
+      output: `After pass 1: [1, 4, 2, 3, 5]
+After pass 2: [1, 2, 3, 4, 5]
+After pass 3: [1, 2, 3, 4, 5]
+Sorted: [1, 2, 3, 4, 5]`,
+    },
+    javascript: {
+      code: `function bubbleSort(a) {
+  for (let end = a.length - 1; end > 0; end--) {
+    let swapped = false;
+    for (let j = 0; j < end; j++) {
+      if (a[j] > a[j + 1]) {                 // neighbors out of order?
+        [a[j], a[j + 1]] = [a[j + 1], a[j]]; // swap them
+        swapped = true;
+      }
+    }
+    console.log("After pass " + (a.length - end) + ": [" + a.join(", ") + "]");
+    if (!swapped) return;                    // a calm pass: all sorted
+  }
+}
+
+const heights = [4, 1, 5, 2, 3];   // Mo, Ivy, Raj, Lu, Zed
+bubbleSort(heights);
+console.log("Sorted: [" + heights.join(", ") + "]");`,
+      output: `After pass 1: [1, 4, 2, 3, 5]
+After pass 2: [1, 2, 3, 4, 5]
+After pass 3: [1, 2, 3, 4, 5]
+Sorted: [1, 2, 3, 4, 5]`,
+    },
+  },
+
+  binary: {
+    file: 'LockerHall',
+    blurb: 'Locker Hall in code: find locker 63 by peeking in the middle and dropping half.',
+    java: {
+      code: `public class LockerHall {
+    public static void main(String[] args) {
+        int[] lockers = {4, 9, 15, 22, 28, 35, 41, 50, 57, 63, 72};
+        int spot = binarySearch(lockers, 63);
+        System.out.println("Locker 63 is at position " + spot);
+    }
+
+    static int binarySearch(int[] a, int target) {
+        int lo = 0, hi = a.length - 1;
+        while (lo <= hi) {
+            int mid = (lo + hi) / 2;            // the middle locker
+            System.out.println("Peek at " + a[mid]);
+            if (a[mid] == target) return mid;   // found it
+            if (a[mid] < target) lo = mid + 1;  // too small: drop the left half
+            else hi = mid - 1;                  // too big: drop the right half
+        }
+        return -1;                              // not in the hall
+    }
+}`,
+      output: `Peek at 35
+Peek at 57
+Peek at 63
+Locker 63 is at position 9`,
+    },
+    python: {
+      code: `def binary_search(a, target):
+    lo, hi = 0, len(a) - 1
+    while lo <= hi:
+        mid = (lo + hi) // 2       # the middle locker
+        print("Peek at", a[mid])
+        if a[mid] == target:
+            return mid             # found it
+        if a[mid] < target:
+            lo = mid + 1           # too small: drop the left half
+        else:
+            hi = mid - 1           # too big: drop the right half
+    return -1                      # not in the hall
+
+lockers = [4, 9, 15, 22, 28, 35, 41, 50, 57, 63, 72]
+print("Locker 63 is at position", binary_search(lockers, 63))`,
+      output: `Peek at 35
+Peek at 57
+Peek at 63
+Locker 63 is at position 9`,
+    },
+    javascript: {
+      code: `function binarySearch(a, target) {
+  let lo = 0, hi = a.length - 1;
+  while (lo <= hi) {
+    const mid = Math.floor((lo + hi) / 2);  // the middle locker
+    console.log("Peek at " + a[mid]);
+    if (a[mid] === target) return mid;      // found it
+    if (a[mid] < target) lo = mid + 1;      // too small: drop the left half
+    else hi = mid - 1;                      // too big: drop the right half
+  }
+  return -1;                                // not in the hall
+}
+
+const lockers = [4, 9, 15, 22, 28, 35, 41, 50, 57, 63, 72];
+console.log("Locker 63 is at position " + binarySearch(lockers, 63));`,
+      output: `Peek at 35
+Peek at 57
+Peek at 63
+Locker 63 is at position 9`,
+    },
+  },
+
+  graph: {
+    file: 'CityMap',
+    blurb: 'The city map in code: ripple out from Home with a queue to find the fewest stops to the Bakery.',
+    java: {
+      code: `import java.util.*;
+
+public class CityMap {
+    public static void main(String[] args) {
+        Map<String, List<String>> roads = Map.of(
+            "Home",    List.of("Park", "School"),
+            "Park",    List.of("Home", "Library", "Pool"),
+            "School",  List.of("Home", "Market", "Library"),
+            "Library", List.of("Park", "Market", "Bakery", "School"),
+            "Market",  List.of("School", "Library", "Bakery"),
+            "Pool",    List.of("Park"),
+            "Bakery",  List.of("Library", "Market")
+        );
+        List<String> route = fewestStops(roads, "Home", "Bakery");
+        System.out.println(String.join(" -> ", route));
+    }
+
+    static List<String> fewestStops(Map<String, List<String>> roads,
+                                    String start, String goal) {
+        Map<String, String> cameFrom = new HashMap<>();
+        Queue<String> toVisit = new ArrayDeque<>();
+        cameFrom.put(start, null);
+        toVisit.offer(start);
+
+        while (!toVisit.isEmpty()) {
+            String place = toVisit.poll();          // closest place first
+            if (place.equals(goal)) break;
+            for (String next : roads.get(place)) {
+                if (!cameFrom.containsKey(next)) {  // first visit = shortest
+                    cameFrom.put(next, place);
+                    toVisit.offer(next);
+                }
+            }
+        }
+
+        LinkedList<String> route = new LinkedList<>();
+        for (String at = goal; at != null; at = cameFrom.get(at)) {
+            route.addFirst(at);                     // walk the trail back
+        }
+        return route;
+    }
+}`,
+      output: `Home -> Park -> Library -> Bakery`,
+    },
+    python: {
+      code: `from collections import deque
+
+roads = {
+    "Home":    ["Park", "School"],
+    "Park":    ["Home", "Library", "Pool"],
+    "School":  ["Home", "Market", "Library"],
+    "Library": ["Park", "Market", "Bakery", "School"],
+    "Market":  ["School", "Library", "Bakery"],
+    "Pool":    ["Park"],
+    "Bakery":  ["Library", "Market"],
+}
+
+def fewest_stops(roads, start, goal):
+    came_from = {start: None}
+    to_visit = deque([start])
+    while to_visit:
+        place = to_visit.popleft()       # closest place first
+        if place == goal:
+            break
+        for nxt in roads[place]:
+            if nxt not in came_from:     # first visit = shortest
+                came_from[nxt] = place
+                to_visit.append(nxt)
+
+    route, at = [], goal
+    while at is not None:                # walk the trail back
+        route.append(at)
+        at = came_from[at]
+    return route[::-1]
+
+print(" -> ".join(fewest_stops(roads, "Home", "Bakery")))`,
+      output: `Home -> Park -> Library -> Bakery`,
+    },
+    javascript: {
+      code: `const roads = {
+  Home:    ["Park", "School"],
+  Park:    ["Home", "Library", "Pool"],
+  School:  ["Home", "Market", "Library"],
+  Library: ["Park", "Market", "Bakery", "School"],
+  Market:  ["School", "Library", "Bakery"],
+  Pool:    ["Park"],
+  Bakery:  ["Library", "Market"],
+};
+
+function fewestStops(roads, start, goal) {
+  const cameFrom = new Map([[start, null]]);
+  const toVisit = [start];
+  while (toVisit.length > 0) {
+    const place = toVisit.shift();         // closest place first
+    if (place === goal) break;
+    for (const next of roads[place]) {
+      if (!cameFrom.has(next)) {           // first visit = shortest
+        cameFrom.set(next, place);
+        toVisit.push(next);
+      }
+    }
+  }
+
+  const route = [];
+  for (let at = goal; at !== null; at = cameFrom.get(at)) {
+    route.unshift(at);                     // walk the trail back
+  }
+  return route;
+}
+
+console.log(fewestStops(roads, "Home", "Bakery").join(" -> "));`,
+      output: `Home -> Park -> Library -> Bakery`,
+    },
+  },
+};

@@ -7,6 +7,9 @@ import { buildLinkedListSteps, LinkedListScene } from './scenes/LinkedListScene'
 import { buildSortSteps, SortScene } from './scenes/SortScene';
 import { buildBinarySearchSteps, BinarySearchScene } from './scenes/BinarySearchScene';
 import { buildGraphSteps, GraphScene } from './scenes/GraphScene';
+import { BubbleGame } from './games/bubble/BubbleGame';
+import type { GameProps } from './game/types';
+import type { SpeedInfo } from './components/SpeedPanel';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -25,7 +28,14 @@ export type Lesson = {
   mapping: [string, string][];
   costs: [string, string][];
   seenIn: string;
-  quiz: Question[];
+  /** quiz rounds: each retry serves the next round so players never repeat answers they were just shown */
+  rounds: Question[][];
+  /** The mini-game for the play step, when the stop has one. */
+  Game?: React.ComponentType<GameProps>;
+  /** One line under "Your turn: play it". Falls back to a generic line when not set. */
+  playBlurb?: string;
+  /** Big O breakdown and mini race, for the stops that teach an algorithm. */
+  speed?: SpeedInfo;
 };
 
 export const LESSONS: Lesson[] = [
@@ -56,10 +66,22 @@ export const LESSONS: Lesson[] = [
       ['find a plate deep inside', 'O(n)'],
     ],
     seenIn: 'Undo buttons, the browser back button, and how your computer keeps track of functions calling functions.',
-    quiz: [
-      { q: 'The cook pushes Mango, then Kiwi, then Lime. A customer pops one plate. Which one do they get?', options: ['Mango', 'Kiwi', 'Lime'], answer: 2, why: 'Lime went on last, so it sits on top and comes off first.' },
-      { q: 'You type "c", "a", "t" and press Undo once. Which letter disappears?', options: ['c', 't', 'All three'], answer: 1, why: 'Undo history is a stack. The most recent action, typing "t", is undone first.' },
-      { q: 'How long does a push take when the stack already has a million plates?', options: ['About the same as with 1 plate', 'A million times longer', 'It depends on the flavor'], answer: 0, why: 'You only ever touch the top, so push is O(1): instant no matter the size.' },
+    rounds: [
+      [
+        { q: 'The cook pushes Mango, then Kiwi, then Lime. A customer pops one plate. Which one do they get?', options: ['Mango', 'Kiwi', 'Lime'], answer: 2, why: 'Lime went on last, so it sits on top and comes off first.' },
+        { q: 'You type "c", "a", "t" and press Undo once. Which letter disappears?', options: ['c', 't', 'All three'], answer: 1, why: 'Undo history is a stack. The most recent action, typing "t", is undone first.' },
+        { q: 'How long does a push take when the stack already has a million plates?', options: ['About the same as with 1 plate', 'A million times longer', 'It depends on the flavor'], answer: 0, why: 'You only ever touch the top, so push is O(1): instant no matter the size.' },
+      ],
+      [
+        { q: "Plates go on in this order: Blueberry, Banana, Cherry. The cook peeks at the pile. Which plate do they see?", options: ["Blueberry", "Banana", "Cherry"], answer: 2, why: "Peek looks at the top without taking it off. Cherry went on last, so it is on top." },
+        { q: "Push A, push B, pop, push C, pop. Which plate is still on the pile?", options: ["A", "B", "C"], answer: 0, why: "B comes off right after it goes on, and so does C. Only A, at the bottom, stays." },
+        { q: "Which app feature works like a stack?", options: ["The browser back button", "A printer waiting list", "Shuffling a playlist"], answer: 0, why: "Back takes you to the page you visited most recently: last in, first out." },
+      ],
+      [
+        { q: "You push 1, 2, 3, 4, then pop everything. In what order do they come out?", options: ["1, 2, 3, 4", "4, 3, 2, 1", "2, 4, 1, 3"], answer: 1, why: "Each pop takes whatever is on top, so a stack hands things back in reverse order." },
+        { q: "The pile is empty and a customer asks for a plate. What does pop give you?", options: ["The bottom plate", "Nothing: there is no plate to pop", "A brand new plate"], answer: 1, why: "Popping an empty stack has nothing to return. Good code checks isEmpty() first." },
+        { q: "The plate you want has 5 plates on top of it. How do you get it?", options: ["Pop the 5 plates above it first", "Slide it out from the middle", "Pop once"], answer: 0, why: "You can only touch the top, so reaching a deep plate means popping everything above it. That is O(n)." },
+      ],
     ],
   },
   {
@@ -89,10 +111,22 @@ export const LESSONS: Lesson[] = [
       ['find someone in the middle', 'O(n)'],
     ],
     seenIn: 'Printer jobs, messages waiting to send, video game matchmaking, and breadth-first search on maps.',
-    quiz: [
-      { q: 'Ana, then Ben, then Cy join the line. Who is served second?', options: ['Ana', 'Ben', 'Cy'], answer: 1, why: 'Ana is first in, so first out. Ben is next.' },
-      { q: 'Which of these behaves like a queue?', options: ['A pile of dirty dishes', 'Songs in an "up next" playlist', 'Your browser back button'], answer: 1, why: 'Songs play in the order they were added: first in, first out.' },
-      { q: 'Where does a new customer go?', options: ['The front', 'The middle', 'The back'], answer: 2, why: 'Enqueue always adds to the back, so nobody cuts in.' },
+    rounds: [
+      [
+        { q: 'Ana, then Ben, then Cy join the line. Who is served second?', options: ['Ana', 'Ben', 'Cy'], answer: 1, why: 'Ana is first in, so first out. Ben is next.' },
+        { q: 'Which of these behaves like a queue?', options: ['A pile of dirty dishes', 'Songs in an "up next" playlist', 'Your browser back button'], answer: 1, why: 'Songs play in the order they were added: first in, first out.' },
+        { q: 'Where does a new customer go?', options: ['The front', 'The middle', 'The back'], answer: 2, why: 'Enqueue always adds to the back, so nobody cuts in.' },
+      ],
+      [
+        { q: "The line is Dee, Eli, Fay from the front. Dee is served, then Gus joins. Who is at the front now?", options: ["Eli", "Fay", "Gus"], answer: 0, why: "Dee left from the front, so Eli moved up. Gus joined at the back." },
+        { q: "What does peek (or front) do in a queue?", options: ["Removes the last person", "Looks at who is next without serving them", "Sorts the line"], answer: 1, why: "Peek just looks at the front of the line. Nobody leaves." },
+        { q: "Enqueue 1, 2, 3, then dequeue twice. What is left?", options: ["1", "2", "3"], answer: 2, why: "1 and 2 arrived first, so they left first. 3 is still waiting." },
+      ],
+      [
+        { q: "A printer gets pages from Ana, then Ben, then Cy. Whose page prints first?", options: ["Cy", "Ben", "Ana"], answer: 2, why: "The printer keeps a queue. Ana sent first, so Ana prints first." },
+        { q: "Why is a queue fair for a coffee line?", options: ["The quickest orders go first", "Nobody is served before someone who arrived earlier", "Everyone is served at once"], answer: 1, why: "First in, first out means your place in line is exactly when you arrived." },
+        { q: "How long does serving the front customer take in a line of 10,000 people?", options: ["About the same as a line of 2", "10,000 times longer", "It depends on their order"], answer: 0, why: "Dequeue only touches the front of the line, so it is O(1) no matter how long the line is." },
+      ],
     ],
   },
   {
@@ -122,10 +156,22 @@ export const LESSONS: Lesson[] = [
       ['remove the head', 'O(1)'],
     ],
     seenIn: 'Music playlists with next and previous, browser history, and the inner workings of many stacks and queues.',
-    quiz: [
-      { q: 'To reach the 4th car, what must the conductor do?', options: ['Jump straight to it', 'Walk from the engine through cars 1 to 3', 'Ask car 4 to come forward'], answer: 1, why: 'Cars only know their neighbor behind them, so you follow hooks from the head.' },
-      { q: 'You insert a new car after Books. How many hooks change?', options: ['Two', 'Every hook behind it', 'None'], answer: 0, why: 'The new car hooks to the next car, then Books hooks to the new car. Nobody else moves.' },
-      { q: 'What does the last car point to?', options: ['The engine', 'Nothing (null)', 'Itself'], answer: 1, why: 'The last node has no next car, so its pointer is empty, usually called null.' },
+    rounds: [
+      [
+        { q: 'To reach the 4th car, what must the conductor do?', options: ['Jump straight to it', 'Walk from the engine through cars 1 to 3', 'Ask car 4 to come forward'], answer: 1, why: 'Cars only know their neighbor behind them, so you follow hooks from the head.' },
+        { q: 'You insert a new car after Books. How many hooks change?', options: ['Two', 'Every hook behind it', 'None'], answer: 0, why: 'The new car hooks to the next car, then Books hooks to the new car. Nobody else moves.' },
+        { q: 'What does the last car point to?', options: ['The engine', 'Nothing (null)', 'Itself'], answer: 1, why: 'The last node has no next car, so its pointer is empty, usually called null.' },
+      ],
+      [
+        { q: "The engine is uncoupled and car 2 becomes the new front. What changed?", options: ["Every car moved forward one spot", "The head now points to car 2", "Car 2 was copied"], answer: 1, why: "Removing the head just moves the head pointer to the next car. Nothing else moves, so it is O(1)." },
+        { q: "The train is Coal, Books, Toys. You remove Books. Which hook changes?", options: ["Coal now hooks to Toys", "Toys now hooks to Coal", "None"], answer: 0, why: "Coal skips over Books by hooking straight to Toys." },
+        { q: "Compared to an array, what is a linked list slow at?", options: ["Adding a car at the front", "Jumping straight to the 50th car", "Removing the front car"], answer: 1, why: "There is no shortcut to car 50. You walk from the engine, one hook at a time." },
+      ],
+      [
+        { q: "How do you know you have reached the last car?", options: ["It is painted red", "Its next hook points to nothing (null)", "You counted 10 cars"], answer: 1, why: "The last node has no car behind it, so its next pointer is null." },
+        { q: "You lose track of the engine (the head). What happens?", options: ["Nothing, the cars know where the engine is", "You can no longer reach any car", "The last car becomes the head"], answer: 1, why: "Every walk starts at the head, and cars only point to the car behind them. Lose the head and the train is lost." },
+        { q: "Which job does a linked list handle well?", options: ["Adding a song right after the one playing", "Finding the middle song instantly", "Jumping to a random song"], answer: 0, why: "You already know the current car, so hooking a new one in after it is O(1)." },
+      ],
     ],
   },
   {
@@ -139,6 +185,20 @@ export const LESSONS: Lesson[] = [
     stageH: 300,
     build: buildSortSteps,
     Scene: SortScene,
+    Game: BubbleGame,
+    playBlurb: 'Sort the line yourself. One clean round clears the stop.',
+    speed: {
+      best: { growth: 'n', plain: 'Already in order: one pass with no swaps, then done.' },
+      average: { growth: 'n2', plain: 'A jumbled line: every kid gets compared with almost every other kid.' },
+      worst: { growth: 'n2', plain: 'Tallest to shortest: every comparison is a swap.' },
+      space: 'O(1) extra: kids just trade places in the line.',
+      stable: true,
+      example: '1,000 kids in the worst case: about 500,000 comparisons.',
+      race: [
+        { label: 'Bubble sort', growth: 'n2' },
+        { label: 'Walking the line once', growth: 'n' },
+      ],
+    },
     explain: [
       'Bubble sort walks down the line comparing neighbors. If they are out of order, they swap.',
       'After each pass, the biggest unsorted item has bubbled to the end. Repeat until a pass makes no swaps.',
@@ -155,10 +215,22 @@ export const LESSONS: Lesson[] = [
       ['extra space', 'O(1)'],
     ],
     seenIn: 'Teaching! Real apps use faster sorts like merge sort or quicksort, but they share the same compare-and-move idea.',
-    quiz: [
-      { q: 'After the first full pass, where is the tallest kid?', options: ['At the front', 'At the very end', 'Anywhere'], answer: 1, why: 'The tallest wins every comparison, so they keep swapping right until they reach the end.' },
-      { q: 'Heights are 2, 1, 3. What happens on the first comparison?', options: ['2 and 1 swap', 'Nothing', '1 and 3 swap'], answer: 0, why: '2 is taller than 1, so they are out of order and swap.' },
-      { q: 'When can bubble sort stop early?', options: ['After one pass, always', 'When a whole pass makes no swaps', 'Never'], answer: 1, why: 'No swaps means every neighbor is already in order, so the line is sorted.' },
+    rounds: [
+      [
+        { q: 'After the first full pass, where is the tallest kid?', options: ['At the front', 'At the very end', 'Anywhere'], answer: 1, why: 'The tallest wins every comparison, so they keep swapping right until they reach the end.' },
+        { q: 'Heights are 2, 1, 3. What happens on the first comparison?', options: ['2 and 1 swap', 'Nothing', '1 and 3 swap'], answer: 0, why: '2 is taller than 1, so they are out of order and swap.' },
+        { q: 'When can bubble sort stop early?', options: ['After one pass, always', 'When a whole pass makes no swaps', 'Never'], answer: 1, why: 'No swaps means every neighbor is already in order, so the line is sorted.' },
+      ],
+      [
+        { q: "Heights are 3, 2, 1. How many swaps does the first pass make?", options: ["0", "1", "2"], answer: 2, why: "3 swaps with 2, giving 2, 3, 1. Then 3 swaps with 1, giving 2, 1, 3. That is two swaps." },
+        { q: "Heights are already 1, 2, 3, 4. What does a smart bubble sort do?", options: ["One pass with no swaps, then stops", "Swaps every pair", "Four full passes"], answer: 0, why: "A pass with no swaps proves the line is sorted, so it stops after one pass. That is the O(n) best case." },
+        { q: "Who does each kid compare heights with?", options: ["Only the kid right next to them", "The tallest kid", "Every kid at once"], answer: 0, why: "Bubble sort only ever compares neighbors, then swaps them if they are out of order." },
+      ],
+      [
+        { q: "Heights are 4, 1, 3. What does the line look like after the first comparison?", options: ["1, 4, 3", "4, 3, 1", "1, 3, 4"], answer: 0, why: "4 is taller than 1, so those two swap. 3 has not been compared yet." },
+        { q: "Why is bubble sort slow for a big class?", options: ["It needs a bigger room", "In the worst case, kids compare with nearly every other kid: O(n²)", "It forgets the heights"], answer: 1, why: "Up to n passes of up to n comparisons each adds up to about n × n." },
+        { q: "After two full passes over 5 kids, what do you know for sure?", options: ["The two tallest are in place at the end", "The whole line is sorted", "The shortest is at the front"], answer: 0, why: "Each pass bubbles the tallest unsorted kid to the end, so two passes lock in the two tallest." },
+      ],
     ],
   },
   {
@@ -172,6 +244,17 @@ export const LESSONS: Lesson[] = [
     stageH: 270,
     build: buildBinarySearchSteps,
     Scene: BinarySearchScene,
+    speed: {
+      best: { growth: 'o1', plain: 'Lucky: the very first middle locker is the one.' },
+      average: { growth: 'logn', plain: "Each peek throws away half, so it's a handful of peeks." },
+      worst: { growth: 'logn', plain: "Even when it's not there, you run out of halves fast." },
+      space: 'O(1) extra: just remember lo and hi.',
+      example: '1,000,000 lockers: about 20 peeks.',
+      race: [
+        { label: 'Binary search', growth: 'logn' },
+        { label: 'Checking every locker', growth: 'n' },
+      ],
+    },
     explain: [
       'Binary search finds a value in a sorted list. Look at the middle: if it is too small, ignore the left half. Too big, ignore the right half.',
       'Every peek cuts the problem in half, so even a million lockers take about 20 peeks.',
@@ -188,10 +271,22 @@ export const LESSONS: Lesson[] = [
       ['needs', 'sorted data'],
     ],
     seenIn: 'Looking up a word in a dictionary, the "guess my number" game, and database indexes.',
-    quiz: [
-      { q: 'Lockers go 1 to 100. You are looking for 80 and peek at 50. What next?', options: ['Search 1 to 49', 'Search 51 to 100', 'Start over from 1'], answer: 1, why: '80 is bigger than 50 and the lockers are sorted, so it must be on the right.' },
-      { q: 'Why must the lockers be sorted?', options: ['So they look neat', 'So one peek tells you which half to throw away', 'It does not matter'], answer: 1, why: 'Order is what lets a single comparison rule out a whole half.' },
-      { q: 'Roughly how many peeks for 1,000 sorted lockers?', options: ['About 10', 'About 500', 'About 1,000'], answer: 0, why: 'Halving 1,000 again and again reaches 1 after about 10 steps.' },
+    rounds: [
+      [
+        { q: 'Lockers go 1 to 100. You are looking for 80 and peek at 50. What next?', options: ['Search 1 to 49', 'Search 51 to 100', 'Start over from 1'], answer: 1, why: '80 is bigger than 50 and the lockers are sorted, so it must be on the right.' },
+        { q: 'Why must the lockers be sorted?', options: ['So they look neat', 'So one peek tells you which half to throw away', 'It does not matter'], answer: 1, why: 'Order is what lets a single comparison rule out a whole half.' },
+        { q: 'Roughly how many peeks for 1,000 sorted lockers?', options: ['About 10', 'About 500', 'About 1,000'], answer: 0, why: 'Halving 1,000 again and again reaches 1 after about 10 steps.' },
+      ],
+      [
+        { q: "Lockers go 1 to 100. You are looking for 30 and peek at 50. What next?", options: ["Search 1 to 49", "Search 51 to 100", "Peek at 51"], answer: 0, why: "30 is smaller than 50 and the lockers are sorted, so it must be on the left." },
+        { q: "What can go wrong with binary search on lockers that are not sorted?", options: ["Nothing, it still works", "It may throw away the half your number is in", "It sorts them by itself"], answer: 1, why: "Without order, one peek tells you nothing about which side to keep." },
+        { q: "The hall grows from 1,000 lockers to 2,000. How many extra peeks?", options: ["About 1", "About 1,000", "Twice as many"], answer: 0, why: "One extra peek cuts 2,000 back down to 1,000. That is why it is O(log n)." },
+      ],
+      [
+        { q: "Lockers hold 2, 5, 8, 12, 16, 23, 38. You want 23 and the middle is 12. Which side do you keep?", options: ["Left: 2, 5, 8", "Right: 16, 23, 38", "Neither, stop"], answer: 1, why: "23 is bigger than 12, so it can only be on the right." },
+        { q: "When does binary search give up?", options: ["After 3 peeks", "When no lockers are left between lo and hi", "When it reaches the last locker"], answer: 1, why: "If lo passes hi, every locker that could hold the number has been ruled out." },
+        { q: "Which is binary search in real life?", options: ["Reading every page of a book in order", "Opening a dictionary near the middle, then flipping toward your word", "Shuffling cards"], answer: 1, why: "Each flip rules out the half of the dictionary your word cannot be in." },
+      ],
     ],
   },
   {
@@ -221,10 +316,22 @@ export const LESSONS: Lesson[] = [
       ['E', 'roads'],
     ],
     seenIn: 'Map directions, "people you may know" suggestions, and finding the fewest moves in a puzzle.',
-    quiz: [
-      { q: 'Which places does BFS visit right after Home?', options: ['The farthest ones', 'Everything one road away', 'A random place'], answer: 1, why: 'BFS ripples outward: all 1-stop places come before any 2-stop place.' },
-      { q: 'What helper does BFS use to remember who to visit next?', options: ['A stack', 'A queue', 'A sorted list'], answer: 1, why: 'A queue keeps places in the order they were discovered, which makes the ripples.' },
-      { q: 'In a friendship graph, what is an edge?', options: ['A person', 'A friendship between two people', 'A birthday'], answer: 1, why: 'People are nodes, and each friendship connecting two of them is an edge.' },
+    rounds: [
+      [
+        { q: 'Which places does BFS visit right after Home?', options: ['The farthest ones', 'Everything one road away', 'A random place'], answer: 1, why: 'BFS ripples outward: all 1-stop places come before any 2-stop place.' },
+        { q: 'What helper does BFS use to remember who to visit next?', options: ['A stack', 'A queue', 'A sorted list'], answer: 1, why: 'A queue keeps places in the order they were discovered, which makes the ripples.' },
+        { q: 'In a friendship graph, what is an edge?', options: ['A person', 'A friendship between two people', 'A birthday'], answer: 1, why: 'People are nodes, and each friendship connecting two of them is an edge.' },
+      ],
+      [
+        { q: "Home has roads to the Park and the School. The School has a road to the Library. How many stops from Home to the Library?", options: ["1", "2", "3"], answer: 1, why: "Home to School is one stop, School to Library is the second." },
+        { q: "On a town map graph, what is a node?", options: ["A road", "A place, like the Bakery", "The distance"], answer: 1, why: "Places are nodes. The roads between them are edges." },
+        { q: "Why does BFS find the route with the fewest stops?", options: ["It picks roads at random", "It finishes every closer place before any farther one", "It always goes straight ahead"], answer: 1, why: "Ripples go out one stop at a time, so the first time BFS reaches a place is by the shortest route." },
+      ],
+      [
+        { q: "BFS reaches the Bakery a second time by a longer path. What does it do?", options: ["Switches to the longer route", "Ignores it, the Bakery is already visited", "Starts the search over"], answer: 1, why: "The first visit was already the shortest route, so later visits are skipped." },
+        { q: "A town has 6 places and 7 roads. BFS work grows with...", options: ["Places plus roads", "The number of places squared", "Nothing, it is always 1 step"], answer: 0, why: "BFS looks at each place and each road about once: O(V + E)." },
+        { q: "Swap BFS's queue for a stack. What happens?", options: ["It dives deep down one path first (depth-first search)", "Nothing changes", "It finds shorter routes"], answer: 0, why: "A stack visits the newest place first, so it goes deep instead of rippling out, and no longer promises the fewest stops." },
+      ],
     ],
   },
 ];

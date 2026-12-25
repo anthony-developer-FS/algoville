@@ -1,5 +1,11 @@
 name: Deploy web version to GitHub Pages
 
+# Builds only when work is promoted to `main`, to save free-plan minutes.
+# Flow: feature branch -> develop -> main -> deploy.
+# `develop` (day-to-day work) and `deploy` (customer releases) never build.
+# When a bundle of features is ready to test, `develop` merges into `main`,
+# and that push builds and publishes the web version.
+# It can also be run by hand from the Actions tab.
 on:
   push:
     branches: [main]

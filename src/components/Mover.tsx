@@ -1,10 +1,12 @@
 import React, { ReactNode, useEffect, useRef } from 'react';
-import { Animated, StyleProp, ViewStyle } from 'react-native';
+import { Animated, Easing, StyleProp, ViewStyle } from 'react-native';
 import { NATIVE_DRIVER } from '../theme';
+import { MOVE_MS, usePace } from './Player';
 
 /**
  * An absolutely positioned actor that springs to wherever the current step says it should be.
  * Scenes just declare positions per step; Mover makes the cartoon motion between them.
+ * Travel is timed (not a free spring) so it is slow enough to follow and scales with the player's pace.
  */
 export function Mover({
   x,
@@ -33,14 +35,18 @@ export function Mover({
   const op = useRef(new Animated.Value(0)).current;
   const rot = useRef(new Animated.Value(rotate)).current;
 
+  const pace = usePace();
   useEffect(() => {
+    const d = MOVE_MS / pace;
+    // ease out with a small cartoon overshoot; bouncy actors overshoot more
+    const glide = Easing.out(Easing.back(bouncy ? 1.6 : 1.1));
     Animated.parallel([
-      Animated.spring(pos, { toValue: { x, y }, useNativeDriver: NATIVE_DRIVER, friction: bouncy ? 5 : 7, tension: 70 }),
-      Animated.spring(sc, { toValue: scale, useNativeDriver: NATIVE_DRIVER, friction: 5, tension: 90 }),
-      Animated.timing(op, { toValue: opacity, duration: 260, useNativeDriver: NATIVE_DRIVER }),
-      Animated.spring(rot, { toValue: rotate, useNativeDriver: NATIVE_DRIVER, friction: 6 }),
+      Animated.timing(pos, { toValue: { x, y }, duration: d, easing: glide, useNativeDriver: NATIVE_DRIVER }),
+      Animated.timing(sc, { toValue: scale, duration: d * 0.8, easing: Easing.out(Easing.back(1.8)), useNativeDriver: NATIVE_DRIVER }),
+      Animated.timing(op, { toValue: opacity, duration: d * 0.5, useNativeDriver: NATIVE_DRIVER }),
+      Animated.timing(rot, { toValue: rotate, duration: d, easing: glide, useNativeDriver: NATIVE_DRIVER }),
     ]).start();
-  }, [x, y, scale, opacity, rotate]);
+  }, [x, y, scale, opacity, rotate, pace]);
 
   const spin = rot.interpolate({ inputRange: [-360, 360], outputRange: ['-360deg', '360deg'] });
   return (

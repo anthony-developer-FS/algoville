@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import { T } from '../components/Ink';
+import { KID_W, KidFigure, kidTotalH } from '../components/KidFigure';
 import { Mover } from '../components/Mover';
 import { C } from '../theme';
 import type { SceneProps, Step } from './types';
@@ -69,23 +69,11 @@ export function SortScene({ state, w, h }: SceneProps<S>) {
       ))}
       {state.order.map((id, idx) => {
         const kid = KIDS.find((k) => k.id === id)!;
-        const bodyH = 34 + kid.height * unit;
-        const totalH = bodyH + 32;
-        const comparing = state.compare && (state.compare[0] === idx || state.compare[1] === idx);
+        const totalH = kidTotalH(kid.height, unit);
+        const comparing = !!state.compare && (state.compare[0] === idx || state.compare[1] === idx);
         return (
-          <Mover key={id} x={left + idx * slot + (slot - 48) / 2} y={floorY - totalH - (comparing ? 10 : 0)} bouncy>
-            <View style={{ width: 48, alignItems: 'center' }}>
-              <View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: '#F7D2B0', borderWidth: 3, borderColor: C.ink, overflow: 'hidden', zIndex: 2 }}>
-                <View style={{ height: 9, backgroundColor: kid.hair }} />
-                <View style={{ flexDirection: 'row', gap: 6, justifyContent: 'center', marginTop: 3 }}>
-                  <View style={{ width: 4, height: 5, borderRadius: 2, backgroundColor: C.ink }} />
-                  <View style={{ width: 4, height: 5, borderRadius: 2, backgroundColor: C.ink }} />
-                </View>
-              </View>
-              <View style={{ width: 36, height: bodyH, marginTop: -3, borderTopLeftRadius: 14, borderTopRightRadius: 14, backgroundColor: kid.color, borderWidth: 3, borderColor: comparing ? C.tomato : C.ink, alignItems: 'center', paddingTop: 6 }}>
-                <T v="small">{id}</T>
-              </View>
-            </View>
+          <Mover key={id} x={left + idx * slot + (slot - KID_W) / 2} y={floorY - totalH - (comparing ? 10 : 0)} bouncy>
+            <KidFigure name={id} height={kid.height} color={kid.color} hair={kid.hair} unit={unit} highlight={comparing} />
           </Mover>
         );
       })}
