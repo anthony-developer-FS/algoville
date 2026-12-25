@@ -523,6 +523,141 @@ Kit is not here after 7 checks`,
     },
   },
 
+  'hash-hotel': {
+    file: 'HashHotel',
+    blurb: 'The Hash Hotel scene in code: the front-desk machine checks in Ada, Bo, Cy, Kit and Flo (who collides with Cy), then answers "is Flo here?" and "is Gil here?" by opening one room.',
+    java: {
+      code: `import java.util.ArrayList;
+import java.util.List;
+
+public class HashHotel {
+    static final int ROOMS = 5;
+    static List<List<String>> rooms = new ArrayList<>();
+
+    // The front-desk machine: add up the letters (A = 1 ... Z = 26), then mod the rooms.
+    static int room(String name) {
+        int sum = 0;
+        for (char ch : name.toUpperCase().toCharArray()) sum += ch - 'A' + 1;
+        return sum % ROOMS;
+    }
+
+    static void checkIn(String name) {
+        int r = room(name);
+        rooms.get(r).add(name);            // a collision just joins the list: chaining
+        System.out.println(name + " -> room " + r);
+    }
+
+    static boolean isHere(String name) {
+        return rooms.get(room(name)).contains(name);  // open one room only
+    }
+
+    public static void main(String[] args) {
+        for (int r = 0; r < ROOMS; r++) rooms.add(new ArrayList<>());
+        for (String name : new String[] {"Ada", "Bo", "Cy", "Kit", "Flo"}) checkIn(name);
+
+        for (int r = 0; r < ROOMS; r++) {
+            List<String> beds = rooms.get(r);
+            System.out.println("room " + r + ": " + (beds.isEmpty() ? "-" : String.join(", ", beds)));
+        }
+        System.out.println("Is Flo here? " + isHere("Flo") + " (checked room " + room("Flo") + ")");
+        System.out.println("Is Gil here? " + isHere("Gil") + " (checked room " + room("Gil") + ")");
+    }
+}`,
+      output: `Ada -> room 1
+Bo -> room 2
+Cy -> room 3
+Kit -> room 0
+Flo -> room 3
+room 0: Kit
+room 1: Ada
+room 2: Bo
+room 3: Cy, Flo
+room 4: -
+Is Flo here? true (checked room 3)
+Is Gil here? false (checked room 3)`,
+    },
+    python: {
+      code: `ROOMS = 5
+rooms = [[] for _ in range(ROOMS)]
+
+
+def room(name):
+    """The front-desk machine: add up the letters (A = 1 ... Z = 26), then mod the rooms."""
+    total = sum(ord(ch) - ord("A") + 1 for ch in name.upper())
+    return total % ROOMS
+
+
+def check_in(name):
+    r = room(name)
+    rooms[r].append(name)           # a collision just joins the list: chaining
+    print(f"{name} -> room {r}")
+
+
+def is_here(name):
+    return name in rooms[room(name)]    # open one room only
+
+
+for name in ["Ada", "Bo", "Cy", "Kit", "Flo"]:
+    check_in(name)
+
+for r, beds in enumerate(rooms):
+    print(f"room {r}: {', '.join(beds) or '-'}")
+print(f"Is Flo here? {str(is_here('Flo')).lower()} (checked room {room('Flo')})")
+print(f"Is Gil here? {str(is_here('Gil')).lower()} (checked room {room('Gil')})")`,
+      output: `Ada -> room 1
+Bo -> room 2
+Cy -> room 3
+Kit -> room 0
+Flo -> room 3
+room 0: Kit
+room 1: Ada
+room 2: Bo
+room 3: Cy, Flo
+room 4: -
+Is Flo here? true (checked room 3)
+Is Gil here? false (checked room 3)`,
+    },
+    javascript: {
+      code: `const ROOMS = 5;
+const rooms = Array.from({ length: ROOMS }, () => []);
+
+// The front-desk machine: add up the letters (A = 1 ... Z = 26), then mod the rooms.
+function room(name) {
+  let sum = 0;
+  for (const ch of name.toUpperCase()) sum += ch.charCodeAt(0) - 64;
+  return sum % ROOMS;
+}
+
+function checkIn(name) {
+  const r = room(name);
+  rooms[r].push(name);              // a collision just joins the list: chaining
+  console.log(name + " -> room " + r);
+}
+
+function isHere(name) {
+  return rooms[room(name)].includes(name);  // open one room only
+}
+
+for (const name of ["Ada", "Bo", "Cy", "Kit", "Flo"]) checkIn(name);
+
+rooms.forEach((beds, r) => console.log("room " + r + ": " + (beds.join(", ") || "-")));
+console.log("Is Flo here? " + isHere("Flo") + " (checked room " + room("Flo") + ")");
+console.log("Is Gil here? " + isHere("Gil") + " (checked room " + room("Gil") + ")");`,
+      output: `Ada -> room 1
+Bo -> room 2
+Cy -> room 3
+Kit -> room 0
+Flo -> room 3
+room 0: Kit
+room 1: Ada
+room 2: Bo
+room 3: Cy, Flo
+room 4: -
+Is Flo here? true (checked room 3)
+Is Gil here? false (checked room 3)`,
+    },
+  },
+
   stack: {
     file: 'PancakeDiner',
     blurb: 'The diner scene in code: three plates go on, customers take from the top.',

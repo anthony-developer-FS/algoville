@@ -34,6 +34,7 @@ No coding experience needed.
 | 🚌 | **Bus Depot** | Dynamic arrays | A bus with a fixed number of seats. When it fills, a bus twice the size pulls up and everyone moves over, so boarding stays quick on average. |
 | 🎭 | **Theater** | 2D grids | A hall of rows and seats. A ticket names the row first, then the seat, or one number counted row by row. |
 | 📬 | **Mail Street** | Linear search | Mailboxes with letters in no order. Open them one by one: stop at the letter, or check every box before saying "not here". |
+| 🏨 | **Hash Hotel** | Hash tables | A front-desk machine turns a name into a room number. Guests who land on the same room share it on bunk beds, and finding anyone means opening just one room. |
 | 🥞 | **Pancake Diner** | Stacks | Plates pile up on the counter, and the last plate added is the first one served. |
 | ☕ | **Corner Café** | Queues | A coffee line where whoever arrived first gets served first. Nobody cuts in. |
 | 🚂 | **Train Yard** | Linked lists | Train cars that only know which car is hooked behind them. Add or remove a car by changing a hook. |
