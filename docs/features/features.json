@@ -588,7 +588,7 @@
       "id": "LESSON-09",
       "area": "LESSON",
       "name": "Topic walkthrough pages",
-      "description": "A short page-by-page walkthrough after the scene for topics that need more explaining: one idea per page, with a table, a few lines of code or a sticky-note takeaway. The Big O Racetrack has four pages: what n is, counting steps, spotting Big O in code, and dropping the small stuff.",
+      "description": "A short page-by-page walkthrough after the scene for topics that need more explaining: one idea per page, with a table, a few lines of code or a sticky-note takeaway. The Big O Racetrack has four pages: what n is, counting steps, spotting Big O in code, and dropping the small stuff. Locker Hall has four: why sorted matters, lo, hi and mid, knowing when to stop, and why it is so fast.",
       "target": "Sprint 2",
       "spec": "John's request in the Racetrack thread, 2026-12-25",
       "history": [
@@ -812,7 +812,7 @@
       "kind": "AL",
       "hood": "1. Downtown",
       "free": true,
-      "description": "A detective peeks in the middle locker and ignores half each time. Play (coming): tap the middle locker of the remaining range, then choose go left or go right from the clue. Mistake: not the middle, or the wrong half.",
+      "description": "A detective peeks in the middle locker and ignores half each time. Play: the locker numbers are hidden; tap the middle locker of what's left to peek, then choose go left, go right or found it. Two numbers per round. Mistake: not the middle, or the wrong half. Also a four-page walkthrough and three practice games: Guess My Number, Peek Counter and Sorted or Not?",
       "target": "Scene: Release 0.1 · Speed panel: Sprint 1 · Game: Sprint 2",
       "spec": "Full-town design §7.2, §8",
       "parts": [
@@ -830,7 +830,15 @@
         },
         {
           "name": "Game",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -843,6 +851,16 @@
           "date": "2026-12-02",
           "status": "shipped",
           "note": "Sprint 1, PR #3: Speed panel built"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 2: Locker Hall game, walkthrough pages and practice games on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2: Game, four walkthrough pages and three practice games. Marked built in its own PR, per the project rule"
         }
       ],
       "flows": [
@@ -855,6 +873,17 @@
             "Repeat until found",
             "How it works: O(log n)",
             "Challenge"
+          ]
+        },
+        {
+          "kind": "user",
+          "title": "Locker Hall play round",
+          "steps": [
+            "Tap the middle locker",
+            "It opens: read the clue",
+            "Go left, go right or found it",
+            "Find the second number",
+            "Cleared"
           ]
         }
       ]
@@ -2042,7 +2071,7 @@
       "id": "GAME-08",
       "area": "GAME",
       "name": "Extra practice games",
-      "description": "Stops can offer a \"More practice\" list of quick games that differ from the main game. They don't change stars or clear the stop. The Racetrack has three: Doubling Detective (what happens to the steps when n doubles), Code Spotter (read code, pick its runner) and Shrink the Label (O(3n + 2) is O(n)).",
+      "description": "Stops can offer a \"More practice\" list of quick games that differ from the main game. They don't change stars or clear the stop. The Racetrack has three: Doubling Detective (what happens to the steps when n doubles), Code Spotter (read code, pick its runner) and Shrink the Label (O(3n + 2) is O(n)). Locker Hall has three: Guess My Number (pick the middle of what's left), Peek Counter (at most how many peeks for n lockers) and Sorted or Not? (can binary search be used here).",
       "target": "Sprint 2",
       "spec": "John's request in the Racetrack thread, 2026-12-25",
       "history": [
