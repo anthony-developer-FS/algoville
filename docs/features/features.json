@@ -826,21 +826,29 @@
       "kind": "DS",
       "hood": "1. Downtown",
       "free": true,
-      "description": "A seating chart by row and seat. Play: seat guests by ticket, then convert single-number tickets with rows × width + seat. Mistake: the wrong seat, with row and column swaps called out.",
+      "description": "A seating chart by row and seat. Play: seat guests by ticket (row first, then seat), then turn single-number tickets into a row and seat, where number = row × width + seat. Mistake: the wrong seat, with row and seat swaps, counting from 1 and dividing by the number of rows called out. Also a four-page walkthrough and two practice games: Seat Spotter and Ticket Machine.",
       "target": "Sprint 3",
       "spec": "Full-town design §8",
       "parts": [
         {
           "name": "Scene",
-          "status": "planned"
-        },
-        {
-          "name": "Game",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Quiz",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Game",
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -848,6 +856,40 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 3 (ALGO-40): Theater scene, game, quiz, walkthrough pages and practice games on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (ALGO-40): Scene, quiz, game, four walkthrough pages and two practice games, in the same PR as the change"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Theater scene",
+          "steps": [
+            "3 rows of 4 seats, counted from 0",
+            "Ada: row 1 first, then seat 2",
+            "Cy: row 0, seat 3, not row 3, seat 0",
+            "Ticket 9: 9 ÷ 4 = row 2, seat 1",
+            "The hall as one long line: row × width + seat"
+          ]
+        },
+        {
+          "kind": "user",
+          "title": "Theater play round",
+          "steps": [
+            "Guest shows a row-and-seat ticket",
+            "Tap the row, then the seat",
+            "Next guests show a single number",
+            "Divide by the width: row and remainder seat",
+            "Everyone seated in one jump each"
+          ]
         }
       ]
     },
