@@ -14,6 +14,11 @@ import type { GameProps } from './game/types';
 import type { SpeedInfo } from './components/SpeedPanel';
 import type { ExplainPage } from './components/Explainer';
 import { CodeSpotterGame, DoublingGame, ShrinkLabelGame } from './games/racetrack/PracticeGames';
+import { ServingOrderGame, TopOfPileGame } from './games/stack/PracticeGames';
+import { FrontOfLineGame, StackOrQueueGame } from './games/queue/PracticeGames';
+import { FollowHooksGame, HookFixerGame } from './games/linked/PracticeGames';
+import { OnePassGame, SwapCounterGame } from './games/bubble/PracticeGames';
+import { FewestRoadsGame, RippleOrderGame } from './games/graph/PracticeGames';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -192,6 +197,10 @@ export const LESSONS: Lesson[] = [
       ['pop', 'O(1)'],
       ['find a plate deep inside', 'O(n)'],
     ],
+    practice: [
+      { id: 'serving', name: 'Serving Order', icon: '🍽️', blurb: 'Read the pushes and pops. Tap the plates in the order they are served.', Game: ServingOrderGame },
+      { id: 'top', name: 'Top of the Pile', icon: '🥞', blurb: 'Do a few moves on the pile. What is on top now?', Game: TopOfPileGame },
+    ],
     seenIn: 'Undo buttons, the browser back button, and how your computer keeps track of functions calling functions.',
     rounds: [
       [
@@ -237,6 +246,10 @@ export const LESSONS: Lesson[] = [
       ['dequeue', 'O(1)'],
       ['find someone in the middle', 'O(n)'],
     ],
+    practice: [
+      { id: 'front', name: 'Front of the Line', icon: '🚶', blurb: 'People join and get served. Who is at the front now?', Game: FrontOfLineGame },
+      { id: 'kind', name: 'Stack or Queue?', icon: '🤔', blurb: 'Undo buttons, printers, car washes: newest first or oldest first?', Game: StackOrQueueGame },
+    ],
     seenIn: 'Printer jobs, messages waiting to send, video game matchmaking, and breadth-first search on maps.',
     rounds: [
       [
@@ -281,6 +294,10 @@ export const LESSONS: Lesson[] = [
       ['insert after a known car', 'O(1)'],
       ['find a car', 'O(n)'],
       ['remove the head', 'O(1)'],
+    ],
+    practice: [
+      { id: 'hooks', name: 'Follow the Hooks', icon: '🪝', blurb: 'The cars are scattered. Follow each hook to put the train back in order.', Game: FollowHooksGame },
+      { id: 'fixer', name: 'Hook Fixer', icon: '🔧', blurb: 'Add a car, take one out, or count the hooks to reach it.', Game: HookFixerGame },
     ],
     seenIn: 'Music playlists with next and previous, browser history, and the inner workings of many stacks and queues.',
     rounds: [
@@ -340,6 +357,10 @@ export const LESSONS: Lesson[] = [
       ['worst case', 'O(n²)'],
       ['already sorted', 'O(n)'],
       ['extra space', 'O(1)'],
+    ],
+    practice: [
+      { id: 'pass', name: 'After One Pass', icon: '👣', blurb: 'Pick the line you get after one bubble sort pass.', Game: OnePassGame },
+      { id: 'swaps', name: 'Swap Counter', icon: '🔁', blurb: 'How many swaps does the first pass make?', Game: SwapCounterGame },
     ],
     seenIn: 'Teaching! Real apps use faster sorts like merge sort or quicksort, but they share the same compare-and-move idea.',
     rounds: [
@@ -441,6 +462,10 @@ export const LESSONS: Lesson[] = [
       ['BFS', 'O(V + E)'],
       ['V', 'places'],
       ['E', 'roads'],
+    ],
+    practice: [
+      { id: 'ripple', name: 'Ripple Order', icon: '🌊', blurb: 'Tap places 1 road from Home, then 2, then 3, like BFS does.', Game: RippleOrderGame },
+      { id: 'fewest', name: 'Fewest Roads', icon: '📍', blurb: 'Read the road list. How few roads from Home to the park?', Game: FewestRoadsGame },
     ],
     seenIn: 'Map directions, "people you may know" suggestions, and finding the fewest moves in a puzzle.',
     rounds: [
