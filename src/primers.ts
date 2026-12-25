@@ -1,7 +1,7 @@
 /**
  * Bit's notebook: a short, plain-words guide to each stop's topic, for players who are new to code.
  * Each guide sticks to the handful of ideas that do most of the work: what it is, the words you'll
- * hear, when to use it, what it looks like in code, and the mistakes beginners make most.
+ * hear, when to use it, a few lines of Java, and the mistakes beginners make most.
  * Keyed by lesson id (see LESSONS in lessons.ts).
  */
 export type Primer = {
@@ -13,7 +13,7 @@ export type Primer = {
   use: string[];
   /** When something else fits better. */
   skip: string;
-  /** A tiny JavaScript example. */
+  /** A few lines of Java (the app's default code language). */
   code: string[];
   /** One line under the code. */
   codeNote: string;
@@ -42,15 +42,16 @@ export const PRIMERS: Record<string, Primer> = {
     ],
     skip: 'You need items from the middle or the bottom. A stack makes you dig through everything above them.',
     code: [
-      'const plates = [];',
-      "plates.push('Mango'); // ['Mango']",
-      "plates.push('Kiwi');  // ['Mango', 'Kiwi']",
-      "plates.pop();   // 'Kiwi': last in, first out",
-      "plates.at(-1);  // 'Mango': peek at the top",
+      'Deque<String> plates = new ArrayDeque<>();',
+      'plates.push("Mango");   // [Mango]',
+      'plates.push("Kiwi");    // [Kiwi, Mango]',
+      'plates.pop();           // "Kiwi": last in, first out',
+      'plates.peek();          // "Mango": look at the top',
     ],
-    codeNote: 'In JavaScript a plain array works as a stack: push and pop both work on its end.',
+    codeNote:
+      'In Java, ArrayDeque is the go-to stack. (There is an old Stack class too, but ArrayDeque is faster.)',
     traps: [
-      'Popping an empty stack. There is nothing to take, so check plates.length > 0 first.',
+      'Popping an empty stack. Java throws an error, so check !plates.isEmpty() first.',
       'Mixing it up with a queue. A stack serves the newest first; a queue serves the oldest first.',
     ],
   },
@@ -74,16 +75,17 @@ export const PRIMERS: Record<string, Primer> = {
     ],
     skip: 'The newest item should go first (that is a stack), or some items are more urgent than others (that is a priority queue).',
     code: [
-      'const line = [];',
-      "line.push('Ana'); // join the back",
-      "line.push('Ben');",
-      "line.shift();  // 'Ana': front leaves first",
-      "line[0];       // 'Ben' is at the front now",
+      'Queue<String> line = new ArrayDeque<>();',
+      'line.offer("Ana");   // join the back',
+      'line.offer("Ben");',
+      'line.poll();         // "Ana": front leaves first',
+      'line.peek();         // "Ben" is at the front now',
     ],
-    codeNote: 'An array makes a quick queue. With huge lines shift() slows down, because everyone behind steps forward, so real queues track the front instead.',
+    codeNote:
+      'offer adds to the back and poll takes from the front. ArrayDeque does both instantly, however long the line gets.',
     traps: [
-      'Using push with pop. pop takes from the back, so you have built a stack by accident.',
-      'Dequeuing an empty line. You get undefined back, so check the length first.',
+      'Mixing up the methods. On an ArrayDeque, push and pop work on the front like a stack, so stick to offer and poll for a queue.',
+      'Dequeuing an empty line. poll() hands back null, so check for it before using the result.',
     ],
   },
 
@@ -106,20 +108,26 @@ export const PRIMERS: Record<string, Primer> = {
     ],
     skip: 'You need item number 500 right now. An array jumps straight to it; a linked list has to walk 500 steps.',
     code: [
-      "const coal  = { value: 'Coal',  next: null };",
-      "const books = { value: 'Books', next: null };",
-      'coal.next = books;        // hook Books behind Coal',
+      'class Car {',
+      '  String value;',
+      '  Car next;            // null until hooked',
+      '  Car(String v) { value = v; }',
+      '}',
       '',
-      'let car = coal;           // start at the head',
-      'while (car !== null) {',
-      '  console.log(car.value); // Coal, then Books',
+      'Car coal = new Car("Coal");',
+      'coal.next = new Car("Books"); // hook Books behind',
+      '',
+      'Car car = coal;           // start at the head',
+      'while (car != null) {',
+      '  System.out.println(car.value); // Coal, Books',
       '  car = car.next;',
       '}',
     ],
-    codeNote: 'A node is just an object with a value and a next. Hooking two cars means setting next.',
+    codeNote:
+      'A node is just a small class with a value and a next. Hooking two cars means setting next. Java also has a ready-made LinkedList class.',
     traps: [
       'Changing hooks in the wrong order. When inserting, point the new node at the next one first, or the rest of the train is lost.',
-      'Walking off the end. Always stop when the pointer is null.',
+      'Walking off the end. Using a null pointer crashes with a NullPointerException, so stop when car is null.',
     ],
   },
 
@@ -138,24 +146,26 @@ export const PRIMERS: Record<string, Primer> = {
     use: ['Learning how sorting works.', 'Tiny lists, or lists that are almost sorted already.'],
     skip: 'Anything bigger than a few dozen items. Use your language’s built-in sort, which uses much faster methods.',
     code: [
-      'function bubbleSort(a) {',
-      '  for (let end = a.length - 1; end > 0; end--) {',
-      '    let swapped = false;',
-      '    for (let j = 0; j < end; j++) {',
+      'void bubbleSort(int[] a) {',
+      '  for (int end = a.length - 1; end > 0; end--) {',
+      '    boolean swapped = false;',
+      '    for (int j = 0; j < end; j++) {',
       '      if (a[j] > a[j + 1]) {',
-      '        [a[j], a[j + 1]] = [a[j + 1], a[j]]; // swap',
+      '        int tmp = a[j];      // swap the two',
+      '        a[j] = a[j + 1];',
+      '        a[j + 1] = tmp;',
       '        swapped = true;',
       '      }',
       '    }',
-      '    if (!swapped) break; // nothing moved: sorted!',
+      '    if (!swapped) break;     // nothing moved: sorted!',
       '  }',
-      '  return a;',
       '}',
     ],
-    codeNote: 'In everyday code you would write a.sort((x, y) => x - y) instead. It is built in and fast.',
+    codeNote:
+      'In everyday Java you would just call Arrays.sort(a). It is built in and much faster.',
     traps: [
-      'Reaching past the end. The inner loop stops one early, because a[j + 1] needs a neighbor to exist.',
-      'In JavaScript, [10, 9, 1].sort() gives [1, 10, 9]. Without a compare function, numbers are sorted like words.',
+      'Reaching past the end. The inner loop stops one early, because a[j + 1] needs a neighbor. Go one further and Java throws an ArrayIndexOutOfBoundsException.',
+      'Swapping without a temporary variable. Writing a[j] = a[j + 1] first wipes out the old a[j], so save it in tmp before you overwrite it.',
     ],
   },
 
@@ -167,7 +177,7 @@ export const PRIMERS: Record<string, Primer> = {
     words: [
       ['sorted', 'Required. Without order, the middle tells you nothing.'],
       ['lo and hi', 'The two edges of where the item could still be.'],
-      ['mid', 'The middle spot: Math.floor((lo + hi) / 2).'],
+      ['mid', 'The middle spot, halfway between lo and hi.'],
       ['O(log n)', 'Each check halves what is left, so a million items take about 20 checks.'],
       ['not found', 'When lo moves past hi, the item is not there.'],
     ],
@@ -177,18 +187,19 @@ export const PRIMERS: Record<string, Primer> = {
     ],
     skip: 'The list is not sorted and you only need to search once. Just check every item; sorting first costs more.',
     code: [
-      'function find(lockers, target) {',
-      '  let lo = 0, hi = lockers.length - 1;',
+      'int find(int[] lockers, int target) {',
+      '  int lo = 0, hi = lockers.length - 1;',
       '  while (lo <= hi) {',
-      '    const mid = Math.floor((lo + hi) / 2);',
-      '    if (lockers[mid] === target) return mid;',
+      '    int mid = lo + (hi - lo) / 2;',
+      '    if (lockers[mid] == target) return mid;',
       '    if (lockers[mid] < target) lo = mid + 1;',
       '    else hi = mid - 1;',
       '  }',
-      '  return -1; // not here',
+      '  return -1;  // not here',
       '}',
     ],
-    codeNote: 'It gives back the position of the target, or -1 when it is not in the list.',
+    codeNote:
+      'It gives back the position of the target, or -1 when it is not there. Java has this built in too: Arrays.binarySearch(lockers, target).',
     traps: [
       'Off-by-one slips. Use lo <= hi and move to mid + 1 or mid - 1, or the search can loop forever.',
       'Searching unsorted data. Nothing crashes; you just get wrong answers, quietly.',
@@ -214,25 +225,24 @@ export const PRIMERS: Record<string, Primer> = {
     ],
     skip: 'Roads have different lengths. BFS counts stops, not miles; for the shortest distance you need Dijkstra’s algorithm.',
     code: [
-      'const roads = {',
-      "  Home: ['Park', 'Shop'],",
-      "  Park: ['Pool'],",
-      "  Shop: ['Pool'],",
-      '  Pool: [],',
-      '};',
-      "const seen = new Set(['Home']);",
-      "const queue = ['Home'];",
-      'while (queue.length > 0) {',
-      '  const place = queue.shift();',
-      '  console.log(place); // Home, Park, Shop, Pool',
-      '  for (const next of roads[place]) {',
-      '    if (seen.has(next)) continue;',
-      '    seen.add(next);',
-      '    queue.push(next);',
+      'Map<String, List<String>> roads = Map.of(',
+      '    "Home", List.of("Park", "Shop"),',
+      '    "Park", List.of("Pool"),',
+      '    "Shop", List.of("Pool"),',
+      '    "Pool", List.of());',
+      '',
+      'Set<String> seen = new HashSet<>(List.of("Home"));',
+      'Queue<String> queue = new ArrayDeque<>(List.of("Home"));',
+      'while (!queue.isEmpty()) {',
+      '  String place = queue.poll();',
+      '  System.out.println(place); // Home, Park, Shop, Pool',
+      '  for (String next : roads.get(place)) {',
+      '    if (seen.add(next)) queue.offer(next); // new place?',
       '  }',
       '}',
     ],
-    codeNote: 'The graph is stored as a list of neighbors for each place, called an adjacency list.',
+    codeNote:
+      "The graph is stored as a list of neighbors for each place, called an adjacency list. seen.add returns false for a place you've already found.",
     traps: [
       'Forgetting the visited set. On a map with loops, the search goes round and round forever.',
       'Using a stack instead of a queue. That makes it depth-first search, which does not find the fewest stops.',

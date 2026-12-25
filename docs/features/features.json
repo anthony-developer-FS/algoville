@@ -430,7 +430,7 @@
       "id": "LESSON-06",
       "area": "LESSON",
       "name": "Bit's notebook",
-      "description": "A tabbed notebook under How it works that explains the stop's topic in plain words for people new to code: the big idea, words you'll hear, when to use it, a short JavaScript example, and common beginner mistakes.",
+      "description": "A tabbed notebook under How it works that explains the stop's topic in plain words for people new to code: the big idea, words you'll hear, when to use it, a few lines of Java, and common beginner mistakes.",
       "target": "Next release",
       "spec": "src/primers.ts",
       "history": [

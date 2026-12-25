@@ -78,7 +78,7 @@ _What happens inside a stop: watch, how it works, play, check._
   The new five-part stop: watch the scene, read how it works, see the speed panel (sort and search stops), play the mini-game, then a short final check with the existing quiz.
   <sub>Last change 2026-12-01: Sprint 1 mockups approved by John · Source: Full-town design §6.1</sub>
 - [ ] **LESSON-06 · Bit's notebook** — 🟠 **In progress** · Target: Next release
-  A tabbed notebook under How it works that explains the stop's topic in plain words for people new to code: the big idea, words you'll hear, when to use it, a short JavaScript example, and common beginner mistakes.
+  A tabbed notebook under How it works that explains the stop's topic in plain words for people new to code: the big idea, words you'll hear, when to use it, a few lines of Java, and common beginner mistakes.
   <sub>Last change 2026-12-25: Requested by John in the project thread · Source: src/primers.ts</sub>
 
 ## The stops

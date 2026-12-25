@@ -1,6 +1,6 @@
 import { AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_700Bold } from '@expo-google-fonts/atkinson-hyperlegible';
 import { BagelFatOne_400Regular } from '@expo-google-fonts/bagel-fat-one';
-import { FragmentMono_400Regular } from '@expo-google-fonts/fragment-mono';
+import { VictorMono_500Medium } from '@expo-google-fonts/victor-mono';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import React, { useState } from 'react';
@@ -18,7 +18,7 @@ export default function App() {
     BagelFatOne_400Regular,
     AtkinsonHyperlegible_400Regular,
     AtkinsonHyperlegible_700Bold,
-    FragmentMono_400Regular,
+    VictorMono_500Medium,
   });
   const [lessonId, setLessonId] = useState<string | null>(null);
   const lesson = LESSONS.find((l) => l.id === lessonId);

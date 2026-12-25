@@ -11,6 +11,8 @@ const PAPER = '#FFF8E6';
 const RULE = '#BFD8EE';
 const MARGIN = '#F2542D';
 const RULE_GAP = 26;
+// Victor Mono draws != and -> as symbols; show learners the characters they actually type.
+const NO_LIGATURES = { fontVariant: ['no-common-ligatures', 'no-contextual'] as any };
 
 type PageId = 'idea' | 'words' | 'when' | 'code' | 'traps';
 const PAGES: { id: PageId; tab: string; title: string; color: string }[] = [
@@ -23,7 +25,7 @@ const PAGES: { id: PageId; tab: string; title: string; color: string }[] = [
 
 /**
  * Bit's notebook: a tabbed field guide to the stop's topic, written for players who are new to code.
- * Five short pages, flipped with index tabs or the "Next page" button.
+ * Code is Java, the app's default language. Five short pages, flipped with index tabs or the "Next page" button.
  */
 export function Notebook({ primer, topic, accent }: { primer: Primer; topic: string; accent: string }) {
   const [page, setPage] = useState(0);
@@ -200,18 +202,18 @@ function WhenPage({ primer }: { primer: Primer }) {
   );
 }
 
-const KEYWORDS = /^(const|let|function|while|for|if|else|return|new|of|break|continue|null|true|false)$/;
+const KEYWORDS = /^(class|void|int|boolean|while|for|if|else|return|new|break|continue|null|true|false)$/;
 
 /** A tiny highlighter: keywords, strings, numbers and comments. Enough for the notebook's snippets. */
 function CodeLine({ line }: { line: string }) {
   const cut = line.indexOf('//');
   const code = cut >= 0 ? line.slice(0, cut) : line;
   const comment = cut >= 0 ? line.slice(cut) : '';
-  const parts = code.split(/('[^']*'|\b\d+\b|\b[a-z]+\b)/g).filter((s) => s !== '');
+  const parts = code.split(/("[^"]*"|\b\d+\b|\b[a-z]+\b|\b[A-Z]\w*\b)/g).filter((s) => s !== '');
   return (
     <Text style={styles.codeText}>
       {parts.map((s, i) => {
-        const color = s.startsWith("'") ? C.mint : /^\d+$/.test(s) ? C.blush : KEYWORDS.test(s) ? '#FF9E7A' : C.paper;
+        const color = s.startsWith('"') ? C.mint : /^\d+$/.test(s) ? C.blush : KEYWORDS.test(s) ? '#FF9E7A' : /^[A-Z]/.test(s) ? C.sky : C.paper;
         return (
           <Text key={i} style={{ color }}>
             {s}
@@ -232,7 +234,7 @@ function CodePage({ primer }: { primer: Primer }) {
           {[C.tomato, C.sun, C.pool].map((c) => (
             <View key={c} style={[styles.light, { backgroundColor: c }]} />
           ))}
-          <Text style={[styles.codeText, { color: C.dim, fontSize: 12, marginLeft: 6 }]}>javascript</Text>
+          <Text style={[styles.codeText, { color: C.dim, fontSize: 12, marginLeft: 6 }]}>java</Text>
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ padding: 12 }}>
           <View>
@@ -288,14 +290,14 @@ const styles = StyleSheet.create({
   footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 18, gap: 10 },
   wordRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', columnGap: 10, rowGap: 4 },
   term: { backgroundColor: C.ink, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3, minWidth: 86, alignItems: 'center' },
-  termText: { fontFamily: F.mono, fontSize: 14, color: C.sun },
+  termText: { fontFamily: F.mono, fontSize: 14, color: C.sun, ...NO_LIGATURES },
   bullet: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   dot: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: C.ink, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   skip: { marginTop: 4, padding: 10, borderWidth: 2, borderColor: C.ink, borderStyle: 'dashed', borderRadius: 12, backgroundColor: C.paper },
   board: { marginLeft: -28, backgroundColor: C.ink, borderRadius: 14, borderWidth: INK_W, borderColor: C.ink, overflow: 'hidden' },
   boardBar: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 7, backgroundColor: '#3A2952' },
   light: { width: 10, height: 10, borderRadius: 5 },
-  codeText: { fontFamily: F.mono, fontSize: 13.5, lineHeight: 21, color: C.paper },
+  codeText: { fontFamily: F.mono, fontSize: 13, lineHeight: 21, color: C.paper, ...NO_LIGATURES },
   lineNo: { color: C.shade, width: 20, textAlign: 'right', marginRight: 10 },
   sticky: { backgroundColor: '#FFE9A8', borderWidth: 2.5, borderColor: C.ink, borderRadius: 6, padding: 12, paddingTop: 16 },
   tape: { position: 'absolute', top: -9, alignSelf: 'center', width: 60, height: 16, backgroundColor: C.blush, opacity: 0.85, borderWidth: 1.5, borderColor: C.ink, transform: [{ rotate: '-3deg' }] },

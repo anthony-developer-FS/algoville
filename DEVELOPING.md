@@ -36,11 +36,11 @@ src/progress.tsx         XP, stars, and saved progress (AsyncStorage)
 1. Create `src/scenes/MyScene.tsx` exporting `buildMySteps()` (an array of `{ caption, state }`) and `MyScene({ state, w, h })`.
 2. Draw each actor inside a `<Mover x y>`; Mover animates between steps for you.
 3. Add an entry to `LESSONS` in `src/lessons.ts` with explanation, mapping, costs, and quiz.
-4. Add a notebook entry under the same id in `src/primers.ts`: the big idea, words you'll hear, when to use it, a short JavaScript example, and the mistakes beginners make most. Keep every page short; it covers the few ideas that matter most, not everything.
+4. Add a notebook entry under the same id in `src/primers.ts`: the big idea, words you'll hear, when to use it, a few lines of Java (the app's default code language), and the mistakes beginners make most. Keep every page short; it covers the few ideas that matter most, not everything.
 
 ## Design notes
 
-- Type: Bagel Fat One for display, Atkinson Hyperlegible for reading (designed for legibility), Fragment Mono for code in Bit's notebook.
+- Type: Bagel Fat One for display, Atkinson Hyperlegible for reading (designed for legibility), Victor Mono (ligatures off) for code.
 - Color: marigold sky, plum ink outlines, tomato for actions, pool teal for success.
 - Style: thick ink outlines and hard offset shadows, like printed stickers. Buttons physically press into their shadow.
 - Motion: one staggered entrance per screen; scene actors spring between steps. Reduced-motion settings skip the entrance.
