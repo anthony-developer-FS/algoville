@@ -464,6 +464,11 @@
           "date": "2026-12-25",
           "status": "in-progress",
           "note": "Requested by John; PR open against develop"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "PR #6 merged into develop"
         }
       ],
       "flows": [
