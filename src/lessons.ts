@@ -815,3 +815,6 @@ export const LESSONS: Lesson[] = [
     ],
   },
 ];
+
+/** Ids of the stops that have a lesson. The catalog takes this instead of importing the lessons. */
+export const BUILT_IDS: ReadonlySet<string> = new Set(LESSONS.map((l) => l.id));

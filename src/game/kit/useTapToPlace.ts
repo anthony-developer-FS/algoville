@@ -24,5 +24,10 @@ export function useTapToPlace(onPlace: (item: string, slot: string) => void) {
   );
   const tapItem = useCallback((id: string) => tap({ kind: 'item', id }), [tap]);
   const tapSlot = useCallback((id: string) => tap({ kind: 'slot', id }), [tap]);
-  return { selected, tapItem, tapSlot };
+  /** Drops whatever is picked up. Call it when a new round starts, so a pick never carries over. */
+  const reset = useCallback(() => {
+    selRef.current = null;
+    setSelected(null);
+  }, []);
+  return { selected, tapItem, tapSlot, reset };
 }

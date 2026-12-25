@@ -38,13 +38,10 @@ export function RacetrackGame({ onCleared, onWatchAgain, firstTime }: GameProps)
   const place = useCallback((task: string, runner: string) => send({ kind: 'place', task, runner: runner as RunnerId }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [move]);
-  const { selected, tapItem, tapSlot } = useTapToPlace(place);
+  const { selected, tapItem, tapSlot, reset } = useTapToPlace(place);
 
   // A fresh round (after a mistake or a practice round) drops any card still picked up.
-  useEffect(() => {
-    if (selected && !state.tasks.some((t) => t.id === selected && !t.placed)) tapItem(selected);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state]);
+  useEffect(() => reset(), [session.round, reset]);
 
   useEffect(() => {
     if (cleared) onCleared();

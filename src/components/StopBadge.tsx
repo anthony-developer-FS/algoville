@@ -3,6 +3,7 @@ import { Animated, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from '../game/kit/useReducedMotion';
 import { T } from './Ink';
 import { C, NATIVE_DRIVER } from '../theme';
+import { textOn } from '../contrast';
 
 export const BADGE = 78;
 
@@ -36,7 +37,7 @@ export function StopBadge({ x, y, icon, n, next, accent, muted }: { x: number; y
         <T style={{ fontSize: 34, lineHeight: 42, opacity: muted ? 0.6 : 1 }}>{icon}</T>
       </View>
       <View style={[styles.stopNo, { backgroundColor: muted ? C.shade : accent }]}>
-        <T v="small" color={C.paper} style={{ fontSize: 12, lineHeight: 14 }}>
+        <T v="small" color={textOn(muted ? C.shade : accent)} style={{ fontSize: 12, lineHeight: 14 }}>
           {n}
         </T>
       </View>

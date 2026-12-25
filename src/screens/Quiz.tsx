@@ -7,6 +7,7 @@ import { Reveal } from '../components/Reveal';
 import { Lesson } from '../lessons';
 import { MAX_FAILS, useProgress } from '../progress';
 import { C, NATIVE_DRIVER } from '../theme';
+import { textOn } from '../contrast';
 
 export function Quiz({ lesson, onBack, onReplay }: { lesson: Lesson; onBack: () => void; onReplay: () => void }) {
   const { progress, recordQuiz, starsFor } = useProgress();
@@ -85,7 +86,7 @@ export function Quiz({ lesson, onBack, onReplay }: { lesson: Lesson; onBack: () 
                 <T v="bodyBold">Replay scene</T>
               </InkButton>
               <InkButton onPress={onBack} bg={C.tomato} label="Back to map">
-                <T v="bodyBold" color={C.paper}>
+                <T v="title" color={textOn(C.tomato, true)}>
                   Back to map
                 </T>
               </InkButton>
@@ -139,7 +140,7 @@ export function Quiz({ lesson, onBack, onReplay }: { lesson: Lesson; onBack: () 
                 </View>
               </View>
               <InkButton onPress={next} bg={C.tomato} style={{ alignSelf: 'flex-end', marginTop: 10 }} label="Next">
-                <T v="bodyBold" color={C.paper}>
+                <T v="title" color={textOn(C.tomato, true)}>
                   {qi + 1 < quiz.length ? 'Next question' : 'See results'}
                 </T>
               </InkButton>
@@ -180,7 +181,7 @@ function Refresher({ lesson, onBack, onReplay }: { lesson: Lesson; onBack: () =>
           </View>
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 6, flexWrap: 'wrap', justifyContent: 'center' }}>
             <InkButton onPress={onReplay} bg={C.tomato} label="Replay the lesson">
-              <T v="bodyBold" color={C.paper}>
+              <T v="title" color={textOn(C.tomato, true)}>
                 Replay the lesson
               </T>
             </InkButton>

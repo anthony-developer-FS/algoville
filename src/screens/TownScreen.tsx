@@ -8,13 +8,14 @@ import { RoadMap } from '../components/RoadMap';
 import { Tape } from '../components/Tape';
 import { ViewSwitch } from '../components/ViewSwitch';
 import { bonusOpen, Hood, HOODS, isBuilt, nextSuggested, STOPS, stopsIn } from '../catalog';
-import { LESSONS } from '../lessons';
+import { BUILT_IDS, LESSONS } from '../lessons';
 import { useProgress, XP_PER_LEVEL } from '../progress';
 import { useAccess } from '../access';
 import { townItems } from '../roadLayout';
 import { useTownView } from '../townView';
 import { useDone } from '../useDone';
 import { C, F } from '../theme';
+import { textOn } from '../contrast';
 import type { HoodId } from '../catalog';
 
 /** The 30 main stops. The racetrack intro and Bonus Island stops sit outside the count. */
@@ -27,7 +28,7 @@ export function TownScreen({ onOpenHood, onOpenStop }: { onOpenHood: (id: HoodId
   const level = Math.floor(progress.xp / XP_PER_LEVEL) + 1;
   const into = progress.xp % XP_PER_LEVEL;
   const cleared = MAIN_STOPS.filter((x) => isDone(x.id)).length;
-  const next = nextSuggested((id) => isDone(id) || !isUnlocked(id));
+  const next = nextSuggested((id) => isDone(id) || !isUnlocked(id), BUILT_IDS);
   const nextHood = next ? HOODS.find((h) => h.id === next.hood) : null;
   const nextLesson = next ? LESSONS.find((l) => l.id === next.id) : null;
   const open = bonusOpen(isDone);
@@ -37,7 +38,7 @@ export function TownScreen({ onOpenHood, onOpenStop }: { onOpenHood: (id: HoodId
 
   const hoodStats = (h: Hood) => {
     const all = stopsIn(h.id);
-    const built = all.filter((x) => isBuilt(x.id));
+    const built = all.filter((x) => isBuilt(x.id, BUILT_IDS));
     const stars = built.reduce((n, x) => n + starsFor(x.id, LESSONS.find((l) => l.id === x.id)?.rounds[0].length ?? 0), 0);
     return { all, built, stars, possible: built.length * 3, cleared: built.filter((x) => isDone(x.id)).length };
   };
@@ -101,13 +102,13 @@ export function TownScreen({ onOpenHood, onOpenStop }: { onOpenHood: (id: HoodId
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 14, minHeight: 64 }}>
                     <T style={{ fontSize: 30, lineHeight: 38 }}>{next.icon}</T>
                     <View style={{ flex: 1 }}>
-                      <T v="small" color={C.paper}>
+                      <T v="small" color={textOn(C.tomato)}>
                         Next stop
                       </T>
                       <T v="title" color={C.paper} style={{ fontSize: 22, lineHeight: 25 }}>
                         {next.place}
                       </T>
-                      <T v="small" color={C.paper} style={{ fontFamily: F.body }}>
+                      <T v="small" color={textOn(C.tomato)} style={{ fontFamily: F.body }}>
                         {next.topic} · {nextHood?.name}
                       </T>
                     </View>

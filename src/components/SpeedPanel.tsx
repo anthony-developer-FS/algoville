@@ -3,6 +3,7 @@ import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { BIG_O_LABEL, Growth, raceBars } from '../bigO';
 import { useReducedMotion } from '../game/kit/useReducedMotion';
 import { C } from '../theme';
+import { textOn } from '../contrast';
 import { Chip, InkCard, T } from './Ink';
 
 export type SpeedCase = { growth: Growth; plain: string };
@@ -47,7 +48,7 @@ function Bar({ fraction, color, reduce }: { fraction: number; color: string; red
   );
 }
 
-export function SpeedPanel({ speed, accent }: { speed: SpeedInfo; accent: string }) {
+export function SpeedPanel({ speed }: { speed: SpeedInfo }) {
   const [n, setN] = useState(10);
   const [narrow, setNarrow] = useState(false);
   const reduce = useReducedMotion();
@@ -71,7 +72,7 @@ export function SpeedPanel({ speed, accent }: { speed: SpeedInfo; accent: string
           const c = speed[k];
           const chip = (
             <View style={[styles.bigO, { backgroundColor: k === 'best' ? C.pool : C.tomato }]} accessibilityLabel={BIG_O_LABEL[c.growth]}>
-              <T v="small" color={C.paper} style={{ textAlign: 'center' }}>
+              <T v="small" color={textOn(k === 'best' ? C.pool : C.tomato)} style={{ textAlign: 'center' }}>
                 {BIG_O_LABEL[c.growth]}
               </T>
             </View>

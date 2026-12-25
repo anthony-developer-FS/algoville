@@ -4,12 +4,13 @@ import Svg, { Path } from 'react-native-svg';
 import { HOODS, isBuilt, nextSuggested, stopsIn } from '../catalog';
 import type { Hood, HoodId, PlannedStop } from '../catalog';
 import { useAccess } from '../access';
-import { LESSONS } from '../lessons';
+import { BUILT_IDS, LESSONS } from '../lessons';
 import { useProgress } from '../progress';
 import { layoutRoad } from '../roadLayout';
 import type { Placed, RoadItem } from '../roadLayout';
 import { useDone } from '../useDone';
 import { C, F, S } from '../theme';
+import { textOn } from '../contrast';
 import { Icon, Stars } from './Icon';
 import { Chip, InkCard, T } from './Ink';
 import { Reveal } from './Reveal';
@@ -34,7 +35,7 @@ export function RoadMap({
 }) {
   const { isUnlocked } = useAccess();
   const isDone = useDone();
-  const nextId = nextSuggested((id) => isDone(id) || !isUnlocked(id))?.id;
+  const nextId = nextSuggested((id) => isDone(id) || !isUnlocked(id), BUILT_IDS)?.id;
   if (w <= 0) return null;
   const { placed, height, path } = layoutRoad(items, w, BADGE);
   // The entrance stagger stops growing after the first screenful, so far stops don't wait.
@@ -125,7 +126,7 @@ function StopRow({ placed, stop: p, n, width: w, isNext, onOpenStop }: { placed:
             </View>
           )}
         </View>
-        <Chip bg={lesson.accent} color={C.paper}>
+        <Chip bg={lesson.accent}>
           {lesson.topic}
         </Chip>
         <T v="body" color={C.shade} numberOfLines={2}>
@@ -161,17 +162,20 @@ function HoodSign({ hood, locked, width: w, onOpen }: { hood: Hood; locked: bool
   const { starsFor } = useProgress();
   const isDone = useDone();
   const all = stopsIn(hood.id);
-  const built = all.filter((x) => isBuilt(x.id));
+  const built = all.filter((x) => isBuilt(x.id, BUILT_IDS));
   const stars = built.reduce((n, x) => n + starsFor(x.id, LESSONS.find((l) => l.id === x.id)?.rounds[0].length ?? 0), 0);
   const cleared = built.filter((x) => isDone(x.id)).length;
   const signW = Math.min(w - 40, 400);
   const tilt = HOODS.indexOf(hood) % 2 === 0 ? '-1.5deg' : '1.5deg';
   const box = { position: 'absolute' as const, top: 16, left: (w - signW) / 2, width: signW };
   const canOpen = !!onOpen && !locked && built.length > 0;
+  const signBg = locked ? C.ink : hood.color;
+  const signText = textOn(signBg);
+  const signTitle = textOn(signBg, true);
 
   const face = (pressed: boolean) => (
     <InkCard
-      bg={locked ? C.ink : hood.color}
+      bg={signBg}
       drop={pressed ? 2 : 5}
       style={{ transform: [{ translateX: pressed ? 3 : 0 }, { translateY: pressed ? 3 : 0 }, { rotate: tilt }] }}
     >
@@ -182,13 +186,13 @@ function HoodSign({ hood, locked, width: w, onOpen }: { hood: Hood; locked: bool
           </View>
         )}
         <View style={{ flex: 1 }}>
-          <T v="small" color={C.paper} style={{ opacity: 0.85 }}>
+          <T v="small" color={signText}>
             {locked ? 'Ferry closed' : 'Welcome to'}
           </T>
-          <T v="title" color={C.paper} style={{ fontSize: 22, lineHeight: 26 }} numberOfLines={1}>
+          <T v="title" color={signTitle} style={{ fontSize: 22, lineHeight: 26 }} numberOfLines={1}>
             {hood.name}
           </T>
-          <T v="small" color={C.paper} style={{ fontFamily: F.body }}>
+          <T v="small" color={signText} style={{ fontFamily: F.body }}>
             {locked
               ? 'Clear every stop in town to sail here.'
               : built.length === 0
@@ -197,7 +201,7 @@ function HoodSign({ hood, locked, width: w, onOpen }: { hood: Hood; locked: bool
           </T>
         </View>
         {canOpen && (
-          <T v="display" color={C.paper} style={{ fontSize: 22 }} accessible={false}>
+          <T v="display" color={signTitle} style={{ fontSize: 22 }} accessible={false}>
             →
           </T>
         )}

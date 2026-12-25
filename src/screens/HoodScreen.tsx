@@ -6,7 +6,7 @@ import { Reveal } from '../components/Reveal';
 import { RoadMap } from '../components/RoadMap';
 import { HOODS, isBuilt, stopsIn } from '../catalog';
 import type { HoodId } from '../catalog';
-import { LESSONS } from '../lessons';
+import { BUILT_IDS, LESSONS } from '../lessons';
 import { useProgress } from '../progress';
 import { hoodItems } from '../roadLayout';
 import { F } from '../theme';
@@ -18,7 +18,7 @@ export function HoodScreen({ hood, onOpenStop, onBack }: { hood: HoodId; onOpenS
   const h = HOODS.find((x) => x.id === hood)!;
   const stops = stopsIn(hood);
   const stars = stops.reduce((n, x) => n + starsFor(x.id, LESSONS.find((l) => l.id === x.id)?.rounds[0].length ?? 0), 0);
-  const possible = stops.filter((x) => isBuilt(x.id)).length * 3;
+  const possible = stops.filter((x) => isBuilt(x.id, BUILT_IDS)).length * 3;
 
   return (
     <ScrollView contentContainerStyle={styles.scroll}>

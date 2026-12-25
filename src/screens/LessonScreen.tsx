@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, BackHandler, ScrollView, StyleSheet, View } from 'react-native';
 import { Bit } from '../components/Bit';
 import { CodeSample } from '../components/CodeSample';
 import { Explainer } from '../components/Explainer';
@@ -13,6 +13,7 @@ import { Lesson } from '../lessons';
 import { PRIMERS } from '../primers';
 import { MAX_FAILS, useProgress } from '../progress';
 import { C, NATIVE_DRIVER, S } from '../theme';
+import { textOn } from '../contrast';
 import { Quiz } from './Quiz';
 
 export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () => void }) {
@@ -56,6 +57,19 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
     const t = setTimeout(() => setToast(null), 4500);
     return () => clearTimeout(t);
   }, [toast]);
+
+  // Android hardware back: play and the quiz go back to the scene first, the same as the Scene
+  // button. From the scene it goes back to where the lesson was opened from.
+  const backRef = useRef(onBack);
+  backRef.current = onBack;
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (mode !== 'learn') setMode('learn');
+      else backRef.current();
+      return true;
+    });
+    return () => sub.remove();
+  }, [mode]);
 
   const toTop = (animated: boolean) => scroll.current?.scrollTo({ y: 0, animated });
   const startQuiz = () => {
@@ -132,7 +146,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
               <View style={{ height: 14 }} />
             ) : (
               <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 6, marginBottom: 14, flexWrap: 'wrap' }}>
-                <Chip bg={lesson.accent} color={C.paper}>
+                <Chip bg={lesson.accent}>
                   {lesson.topic}
                 </Chip>
                 <T v="body">{lesson.hook}</T>
@@ -309,7 +323,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
 
               {lesson.speed && (
                 <Reveal delay={500}>
-                  <SpeedPanel speed={lesson.speed} accent={lesson.accent} />
+                  <SpeedPanel speed={lesson.speed} />
                 </Reveal>
               )}
 
@@ -320,7 +334,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                       <T v="title" color={C.paper} style={{ fontSize: 24, lineHeight: 28 }}>
                         Your turn: play it
                       </T>
-                      <T v="body" color={C.paper}>
+                      <T v="body" color={textOn(C.tomato)}>
                         {lesson.playBlurb ?? 'Play it yourself. One clean round clears the stop.'}
                       </T>
                     </View>
@@ -357,7 +371,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
       {toast && (
         <Reveal style={styles.toast}>
           <InkCard bg={C.pool} radius={14} drop={4}>
-            <T v="bodyBold" color={C.paper} style={{ paddingHorizontal: 16, paddingVertical: 10 }}>
+            <T v="bodyBold" color={textOn(C.pool)} style={{ paddingHorizontal: 16, paddingVertical: 10 }}>
               {toast}
             </T>
           </InkCard>

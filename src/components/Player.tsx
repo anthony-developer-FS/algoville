@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Animated, Easing, View } from 'react-native';
 import { C, NATIVE_DRIVER } from '../theme';
+import { textOn } from '../contrast';
 import { Icon } from './Icon';
 import { InkButton, T } from './Ink';
 
@@ -117,7 +118,7 @@ export function Controls({ p, accent }: { p: PlayerState; accent: string }) {
         <Icon name="prev" color={C.paper} />
       </InkButton>
       <InkButton onPress={p.playing ? p.pause : p.play} bg={accent} label={p.playing ? 'Pause' : 'Play'} innerStyle={{ paddingHorizontal: 22, paddingVertical: 12 }}>
-        <Icon name={p.playing ? 'pause' : 'play'} size={26} color={C.paper} />
+        <Icon name={p.playing ? 'pause' : 'play'} size={26} color={textOn(accent, true)} />
       </InkButton>
       <InkButton onPress={p.next} label="Next step" disabled={p.atEnd} innerStyle={{ paddingHorizontal: 10 }}>
         <Icon name="next" color={C.paper} />

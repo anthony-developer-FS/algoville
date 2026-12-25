@@ -19,3 +19,24 @@ describe('tapToPlaceReducer', () => {
     expect(tapToPlaceReducer('x', { kind: 'item', id: 'y' })).toEqual({ sel: 'y' });
   });
 });
+
+describe('useTapToPlace', () => {
+  // Imported here so the pure reducer tests above stay free of React.
+  const { act, renderHook } = require('@testing-library/react-native');
+  const { useTapToPlace } = require('../useTapToPlace');
+
+  it('places an item and reset() drops a pick', async () => {
+    const onPlace = jest.fn();
+    const { result } = await renderHook(() => useTapToPlace(onPlace));
+    await act(async () => result.current.tapItem('card'));
+    expect(result.current.selected).toBe('card');
+    await act(async () => result.current.reset());
+    expect(result.current.selected).toBeNull();
+    // After a reset, a slot tap places nothing.
+    await act(async () => result.current.tapSlot('lane'));
+    expect(onPlace).not.toHaveBeenCalled();
+    await act(async () => result.current.tapItem('card'));
+    await act(async () => result.current.tapSlot('lane'));
+    expect(onPlace).toHaveBeenCalledWith('card', 'lane');
+  });
+});
