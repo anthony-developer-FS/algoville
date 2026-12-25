@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react';
 import { Pressable, StyleProp, StyleSheet, Text, TextProps, View, ViewStyle } from 'react-native';
 import { C, DROP, F, INK_W, S } from '../theme';
+import { textOn } from '../contrast';
 
 /** A white panel with a thick ink outline and a hard offset shadow, like a printed sticker. */
 export function InkCard({
@@ -101,7 +102,8 @@ export function T({ v = 'body', color = C.ink, style, ...rest }: TextProps & { v
 }
 
 /** A small rounded tag, e.g. "Stack" or "O(1)". */
-export function Chip({ children, bg = C.paper, color = C.ink }: { children: ReactNode; bg?: string; color?: string }) {
+/** A pill label. Its text is ink or paper, whichever is readable on `bg` (WCAG AA). */
+export function Chip({ children, bg = C.paper, color = textOn(bg) }: { children: ReactNode; bg?: string; color?: string }) {
   return (
     <View style={{ backgroundColor: bg, borderColor: C.ink, borderWidth: 2, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 2, alignSelf: 'flex-start' }}>
       <T v="small" color={color}>

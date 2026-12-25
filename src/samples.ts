@@ -16,6 +16,114 @@ export type Sample = { code: string; output: string };
 export type LessonSamples = { file: string; blurb: string } & Record<CodeLang, Sample>;
 
 export const SAMPLES: Record<string, LessonSamples> = {
+  racetrack: {
+    file: 'Racetrack',
+    blurb: 'The four runners as code: count the steps each one takes on a track of 8 items, then 1,000.',
+    java: {
+      code: `public class Racetrack {
+    // Flash, O(1): one jump, however long the track
+    static long flash(int n) {
+        return 1;
+    }
+
+    // Halver, O(log n): each jump covers half of what is left
+    static long halver(int n) {
+        long steps = 0;
+        for (int left = n; left > 1; left = (left + 1) / 2) steps++;
+        return steps;
+    }
+
+    // Walker, O(n): one step for every item
+    static long walker(int n) {
+        long steps = 0;
+        for (int i = 0; i < n; i++) steps++;
+        return steps;
+    }
+
+    // Doubler, O(n²): a full trip of n for every item
+    static long doubler(int n) {
+        long steps = 0;
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++) steps++;
+        return steps;
+    }
+
+    public static void main(String[] args) {
+        for (int n : new int[] {8, 1000}) {
+            System.out.println("n = " + n + ": Flash " + flash(n) + ", Halver " + halver(n)
+                + ", Walker " + walker(n) + ", Doubler " + doubler(n));
+        }
+    }
+}`,
+      output: `n = 8: Flash 1, Halver 3, Walker 8, Doubler 64
+n = 1000: Flash 1, Halver 10, Walker 1000, Doubler 1000000`,
+    },
+    python: {
+      code: `def flash(n):        # O(1): one jump, however long the track
+    return 1
+
+def halver(n):       # O(log n): each jump covers half of what is left
+    steps, left = 0, n
+    while left > 1:
+        left = (left + 1) // 2
+        steps += 1
+    return steps
+
+def walker(n):       # O(n): one step for every item
+    steps = 0
+    for _ in range(n):
+        steps += 1
+    return steps
+
+def doubler(n):      # O(n²): a full trip of n for every item
+    steps = 0
+    for _ in range(n):
+        for _ in range(n):
+            steps += 1
+    return steps
+
+for n in [8, 1000]:
+    print(f"n = {n}: Flash {flash(n)}, Halver {halver(n)}, "
+          f"Walker {walker(n)}, Doubler {doubler(n)}")`,
+      output: `n = 8: Flash 1, Halver 3, Walker 8, Doubler 64
+n = 1000: Flash 1, Halver 10, Walker 1000, Doubler 1000000`,
+    },
+    javascript: {
+      code: `// Flash, O(1): one jump, however long the track
+function flash(n) {
+  return 1;
+}
+
+// Halver, O(log n): each jump covers half of what is left
+function halver(n) {
+  let steps = 0;
+  for (let left = n; left > 1; left = Math.ceil(left / 2)) steps++;
+  return steps;
+}
+
+// Walker, O(n): one step for every item
+function walker(n) {
+  let steps = 0;
+  for (let i = 0; i < n; i++) steps++;
+  return steps;
+}
+
+// Doubler, O(n²): a full trip of n for every item
+function doubler(n) {
+  let steps = 0;
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < n; j++) steps++;
+  return steps;
+}
+
+for (const n of [8, 1000]) {
+  console.log("n = " + n + ": Flash " + flash(n) + ", Halver " + halver(n) +
+    ", Walker " + walker(n) + ", Doubler " + doubler(n));
+}`,
+      output: `n = 8: Flash 1, Halver 3, Walker 8, Doubler 64
+n = 1000: Flash 1, Halver 10, Walker 1000, Doubler 1000000`,
+    },
+  },
   stack: {
     file: 'PancakeDiner',
     blurb: 'The diner scene in code: three plates go on, customers take from the top.',

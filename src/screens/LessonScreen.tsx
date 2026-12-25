@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, BackHandler, ScrollView, StyleSheet, View } from 'react-native';
 import { Bit } from '../components/Bit';
 import { CodeSample } from '../components/CodeSample';
+import { Explainer } from '../components/Explainer';
 import { Icon, Stars } from '../components/Icon';
 import { Notebook } from '../components/Notebook';
 import { Chip, InkButton, InkCard, T } from '../components/Ink';
@@ -12,6 +13,7 @@ import { Lesson } from '../lessons';
 import { PRIMERS } from '../primers';
 import { MAX_FAILS, useProgress } from '../progress';
 import { C, NATIVE_DRIVER, S } from '../theme';
+import { textOn } from '../contrast';
 import { Quiz } from './Quiz';
 
 export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () => void }) {
@@ -22,12 +24,15 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
   const [w, setW] = useState(0);
   const [mode, setMode] = useState<'learn' | 'play' | 'quiz'>('learn');
   // Each visit to play mode gets a fresh game session.
-  const [play, setPlay] = useState({ key: 0, firstTime: true, clearedGain: null as number | null });
+  const [play, setPlay] = useState({ key: 0, firstTime: true, clearedGain: null as number | null, which: null as string | null });
+  // Practice games clear on their own (this visit only); they never clear the stop.
+  const [practiced, setPracticed] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
   const scroll = useRef<any>(null);
   const step = steps[p.i];
   const Scene = lesson.Scene;
-  const Game = lesson.Game;
+  const practice = lesson.practice?.find((x) => x.id === play.which) ?? null;
+  const Game = practice ? practice.Game : lesson.Game;
   const cleared = !!progress.stops[lesson.id]?.cleared;
 
   // caption pops whenever the step changes
@@ -53,13 +58,26 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
     return () => clearTimeout(t);
   }, [toast]);
 
+  // Android hardware back: play and the quiz go back to the scene first, the same as the Scene
+  // button. From the scene it goes back to where the lesson was opened from.
+  const backRef = useRef(onBack);
+  backRef.current = onBack;
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (mode !== 'learn') setMode('learn');
+      else backRef.current();
+      return true;
+    });
+    return () => sub.remove();
+  }, [mode]);
+
   const toTop = (animated: boolean) => scroll.current?.scrollTo({ y: 0, animated });
   const startQuiz = () => {
     setMode('quiz');
     toTop(true);
   };
-  const startPlay = () => {
-    setPlay((g) => ({ key: g.key + 1, firstTime: !cleared, clearedGain: null }));
+  const startPlay = (which: string | null = null) => {
+    setPlay((g) => ({ key: g.key + 1, firstTime: which ? !practiced.includes(which) : !cleared, clearedGain: null, which }));
     setMode('play');
     toTop(false);
   };
@@ -69,10 +87,39 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
     toTop(false);
   };
   const onCleared = () => {
+    if (practice) {
+      setPracticed((xs) => (xs.includes(practice.id) ? xs : [...xs, practice.id]));
+      setPlay((g) => ({ ...g, clearedGain: 0 }));
+      return;
+    }
     const gain = markCleared(lesson.id);
     if (gain) setToast(`+${gain} XP for clearing with no mistakes`);
     setPlay((g) => ({ ...g, clearedGain: gain }));
   };
+
+  // The "More practice" list, shown under the play button or the challenge button.
+  const practiceList = lesson.practice ? (
+    <View style={{ marginTop: 22, gap: 10 }}>
+      <T v="title" accessibilityRole="header">
+        More practice
+      </T>
+      <T v="small" color={C.shade}>
+        {lesson.practice.length === 3 ? 'Three' : lesson.practice.length === 2 ? 'Two' : 'More'} different games on the same idea. They don't change your stars, they just make it stick.
+      </T>
+      {lesson.practice.map((x) => (
+        <InkButton key={x.id} onPress={() => startPlay(x.id)} label={`Practice: ${x.name}. ${x.blurb}`} innerStyle={{ padding: 12, justifyContent: 'flex-start', gap: 12 }}>
+          <T style={{ fontSize: 28, lineHeight: 34 }}>{x.icon}</T>
+          <View style={{ flex: 1 }}>
+            <T v="title" style={{ fontSize: 18, lineHeight: 22 }}>
+              {x.name}
+            </T>
+            <T v="body">{x.blurb}</T>
+          </View>
+          {practiced.includes(x.id) ? <Icon name="check" size={22} /> : <T v="title">→</T>}
+        </InkButton>
+      ))}
+    </View>
+  ) : null;
 
   return (
     <View style={{ flex: 1 }}>
@@ -86,7 +133,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
               </InkButton>
               <View style={{ flex: 1 }}>
                 <T v="display" accessibilityRole="header" style={{ fontSize: S.xxl }}>
-                  {mode === 'play' ? 'Your turn' : lesson.place}
+                  {mode === 'play' ? (practice ? practice.name : 'Your turn') : lesson.place}
                 </T>
               </View>
               <View style={styles.xpPill}>
@@ -99,7 +146,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
               <View style={{ height: 14 }} />
             ) : (
               <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 6, marginBottom: 14, flexWrap: 'wrap' }}>
-                <Chip bg={lesson.accent} color={C.paper}>
+                <Chip bg={lesson.accent}>
                   {lesson.topic}
                 </Chip>
                 <T v="body">{lesson.hook}</T>
@@ -112,7 +159,34 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
           ) : mode === 'play' && Game ? (
             <>
               <Game key={play.key} firstTime={play.firstTime} onCleared={onCleared} onWatchAgain={watchAgain} />
-              {play.clearedGain !== null && (
+              {play.clearedGain !== null && practice && (
+                <Reveal>
+                  <InkCard style={{ marginTop: 14 }}>
+                    <View style={{ padding: 16, gap: 12 }}>
+                      <T v="bodyBold">
+                        {practice.icon} {practice.name}: practice cleared!
+                      </T>
+                      {(() => {
+                        const next = lesson.practice?.find((x) => !practiced.includes(x.id) && x.id !== practice.id);
+                        return next ? (
+                          <InkButton onPress={() => startPlay(next.id)} bg={C.tomato} label={`Next practice: ${next.name}`} innerStyle={{ minHeight: 56 }}>
+                            <T v="title" color={C.paper}>
+                              Next: {next.name}
+                            </T>
+                          </InkButton>
+                        ) : null;
+                      })()}
+                      <InkButton onPress={() => startPlay(practice.id)} label="Play this one again" innerStyle={{ minHeight: 48 }}>
+                        <T v="bodyBold">Play again</T>
+                      </InkButton>
+                      <InkButton onPress={() => setMode('learn')} label="Back to scene" innerStyle={{ minHeight: 48 }}>
+                        <T v="bodyBold">Back to scene</T>
+                      </InkButton>
+                    </View>
+                  </InkCard>
+                </Reveal>
+              )}
+              {play.clearedGain !== null && !practice && (
                 <Reveal>
                   <InkCard style={{ marginTop: 14 }}>
                     <View style={{ padding: 16, gap: 12 }}>
@@ -182,6 +256,12 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                 <Controls p={p} accent={lesson.accent} />
               </Reveal>
 
+              {lesson.pages && (
+                <Reveal delay={400}>
+                  <Explainer title={lesson.pages.title} pages={lesson.pages.list} accent={lesson.accent} />
+                </Reveal>
+              )}
+
               <Reveal delay={440}>
                 <InkCard style={{ marginTop: 22 }}>
                   <View style={{ padding: 18, gap: 12 }}>
@@ -243,18 +323,18 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
 
               {lesson.speed && (
                 <Reveal delay={500}>
-                  <SpeedPanel speed={lesson.speed} accent={lesson.accent} />
+                  <SpeedPanel speed={lesson.speed} />
                 </Reveal>
               )}
 
               {Game ? (
                 <Reveal delay={540}>
-                  <InkButton onPress={startPlay} bg={C.tomato} style={{ marginTop: 18 }} innerStyle={{ padding: 16, justifyContent: 'space-between' }} label="Your turn: play it">
+                  <InkButton onPress={() => startPlay()} bg={C.tomato} style={{ marginTop: 18 }} innerStyle={{ padding: 16, justifyContent: 'space-between' }} label="Your turn: play it">
                     <View style={{ flex: 1, gap: 2 }}>
                       <T v="title" color={C.paper} style={{ fontSize: 24, lineHeight: 28 }}>
                         Your turn: play it
                       </T>
-                      <T v="body" color={C.paper}>
+                      <T v="body" color={textOn(C.tomato)}>
                         {lesson.playBlurb ?? 'Play it yourself. One clean round clears the stop.'}
                       </T>
                     </View>
@@ -271,6 +351,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                       After you clear it: a {lesson.rounds[0].length}-question check for the third star.
                     </T>
                   )}
+                  {practiceList}
                 </Reveal>
               ) : (
                 <Reveal delay={540}>
@@ -279,6 +360,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                       Take the challenge
                     </T>
                   </InkButton>
+                  {practiceList}
                 </Reveal>
               )}
             </>
@@ -289,7 +371,7 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
       {toast && (
         <Reveal style={styles.toast}>
           <InkCard bg={C.pool} radius={14} drop={4}>
-            <T v="bodyBold" color={C.paper} style={{ paddingHorizontal: 16, paddingVertical: 10 }}>
+            <T v="bodyBold" color={textOn(C.pool)} style={{ paddingHorizontal: 16, paddingVertical: 10 }}>
               {toast}
             </T>
           </InkCard>

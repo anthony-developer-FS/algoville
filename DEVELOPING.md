@@ -35,7 +35,8 @@ src/scenes/*Scene.tsx        one file per topic: a step builder + a scene render
 src/game/                    shared game engine (see below)
 src/games/<name>/            one folder per game: rules.ts (pure, tested) and a Game component
 src/progress/model.ts        pure v2 progress model, with v1 migration
-src/progress.tsx             provider that loads and saves the model (AsyncStorage)
+src/progress.tsx             provider that loads and saves the model (AsyncStorage); retries the first read
+src/contrast.ts              WCAG contrast math and textOn(bg): the readable text color on a colored background
 src/components/              Mover, Player, SpeedPanel, Notebook, CodeSample, KidFigure, StopBadge, Ink, and friends
 ```
 
@@ -46,7 +47,7 @@ The game engine in `src/game/`:
 - `session.ts`: pure session state machine (playing, mistake, cleared), plus `helpOffered`, `showsAnswerHint` and `isGuidedRound`.
 - `useGame.ts`: hook that runs a rules object through a session: `useGame(rules, size, { firstTime, seed })` returns `{ state, session, move, nextRound, startPractice, hint, guided, lastSay }`. It also guards against double taps: `move` ignores a move while an earlier one hasn't rendered yet, so a fast double tap applies once, and it returns whether the move counted.
 - `GameStage.tsx`: the shared frame with the round and mistake chips, the instruction, the board, the mistake card (with the help offer after 3 failed rounds) and the cleared card. It announces changes on iOS too.
-- `kit/`: `TapTarget`, `ChoiceBar`, `useTapToPlace`, `useReducedMotion`.
+- `kit/`: `TapTarget`, `ChoiceBar`, `useTapToPlace` (call its `reset()` when a new round starts, so a picked-up item never carries over), `useReducedMotion`, and `drag.tsx` (drop zones on React Native's PanResponder, always paired with tap-to-place).
 
 ### Adding a new stop
 
@@ -60,6 +61,8 @@ The game engine in `src/game/`:
 8. **Sample code:** add the stop's sample program to `SAMPLES` in `src/samples.ts` (same id), in Java, Python and JavaScript, using the scene's own names and values. Run `npm run samples`: it runs every program and fails if one doesn't print exactly the `output` shown in the app. Languages whose runtime isn't installed are skipped.
 9. **Notebook:** add an entry under the same id in `src/primers.ts`: the big idea, words you'll hear, when to use it, a few lines of Java (the app's default code language), and the mistakes beginners make most. Keep every page short; it covers the few ideas that matter most, not everything.
 
+Tests: pure logic (rules, session, model) gets plain Jest tests. Hooks and screens use React Native Testing Library (`@testing-library/react-native`, v14, whose `render`, `renderHook`, `act` and `fireEvent` are async, so `await` them). See `src/game/__tests__/useGame.test.tsx` and `src/screens/__tests__/LessonScreen.test.tsx`. Mock AsyncStorage with `jest.mock('@react-native-async-storage/async-storage', () => require('@react-native-async-storage/async-storage/jest/async-storage-mock'))`.
+
 Before opening a PR, run:
 
 ```bash
@@ -70,10 +73,12 @@ npx expo export --platform web
 npx expo export --platform android --platform ios --output-dir /tmp/native-check
 ```
 
+Then scan the PR's diff for security issues with the Claude Security skill (`/claude-security scan changes`), fix what it finds before the PR is merged, and report the scan result in the PR description. The scan needs Claude Code's workflows, which `.claude/settings.json` turns on (`enableWorkflows`).
+
 ## Design notes
 
 - Type: Bagel Fat One for display, Atkinson Hyperlegible for reading (designed for legibility), Victor Mono for code (its cursive italic marks comments; ligatures are off so learners see the characters they type).
-- Color: marigold sky, plum ink outlines, tomato for actions, pool teal for success.
+- Color: marigold sky, plum ink outlines, tomato for actions, pool teal for success. White text fails on pool (2.95:1) and small white text fails on tomato (3.45:1), so never hard-code `C.paper` text on a colored fill: use `textOn(bg)` from `src/contrast.ts` (`textOn(bg, true)` for title-size Bagel text). `Chip` already does this.
 - Style: thick ink outlines and hard offset shadows, like printed stickers. Buttons physically press into their shadow.
 - Motion: one staggered entrance per screen; scene actors spring between steps. Reduced-motion settings skip the entrance.
 
@@ -93,6 +98,6 @@ Work flows one way: **feature branch → `develop` → `main` → `deploy`**.
 
 - Never push or open PRs straight to `main` or `deploy`; they only move forward by promotion PRs (`develop` → `main`, `main` → `deploy`).
 - GitHub Actions run only on pushes to `main` (`.github/workflows/pages.yml`), to save free-plan build minutes. Please don't add workflows that run on `develop`, `deploy`, every branch, or pull requests.
-- Run tests, the type check and the exports locally before opening a PR.
+- Run tests, the type check, the exports and the Claude Security scan of the PR's diff locally before opening a PR. The security scan runs in Claude Code, not in GitHub Actions.
 - The Pages workflow can also be run by hand from the Actions tab.
 - If Pages isn't on yet, turn it on in the repo under **Settings → Pages → Source: GitHub Actions**.

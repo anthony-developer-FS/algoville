@@ -3,6 +3,7 @@ import { AccessibilityInfo, Animated, Pressable, ScrollView, StyleSheet, Text, V
 import Svg, { Defs, Line, Pattern, Rect } from 'react-native-svg';
 import type { Primer } from '../primers';
 import { C, F, INK_W, NATIVE_DRIVER, S } from '../theme';
+import { textOn } from '../contrast';
 import { Bit } from './Bit';
 import { Icon } from './Icon';
 import { InkButton, InkCard, T } from './Ink';
@@ -55,10 +56,10 @@ export function Notebook({ primer, topic, accent }: { primer: Primer; topic: str
       <View style={[styles.cover, { backgroundColor: accent }]}>
         <Bit size={46} />
         <View style={{ flex: 1 }}>
-          <T v="title" color={C.paper} accessibilityRole="header">
+          <T v="title" color={textOn(accent, true)} accessibilityRole="header">
             Bit's notebook
           </T>
-          <T v="small" color={C.paper}>
+          <T v="small" color={textOn(accent)}>
             {topic}, in plain words
           </T>
         </View>

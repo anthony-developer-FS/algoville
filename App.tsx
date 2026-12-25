@@ -34,9 +34,10 @@ export default function App() {
   const back: Nav = nav.screen === 'lesson' ? (nav.from === 'town' ? { screen: 'town' } : { screen: 'hood', hood: nav.from }) : { screen: 'town' };
 
   // Android hardware back goes up one level (lesson, then where it came from, then town).
-  // Only the town lets it leave the app.
+  // Only the town lets it leave the app. A lesson handles back itself, since play and the quiz
+  // first go back to the scene (LessonScreen).
   useEffect(() => {
-    if (nav.screen === 'town') return;
+    if (nav.screen !== 'hood') return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       setNav(back);
       return true;

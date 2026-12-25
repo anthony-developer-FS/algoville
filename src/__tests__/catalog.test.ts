@@ -1,5 +1,5 @@
 import { HOODS, STOPS, stopsIn, isBuilt, nextSuggested, bonusOpen } from '../catalog';
-import { LESSONS } from '../lessons';
+import { BUILT_IDS, LESSONS } from '../lessons';
 
 const main = () => STOPS.filter((s) => s.hood !== 'bonus' && s.kind !== 'intro');
 
@@ -19,18 +19,33 @@ test('ids are unique and existing lesson ids are kept', () => {
 test('every lesson is in the catalog', () => {
   const ids = STOPS.map((s) => s.id);
   for (const l of LESSONS) expect(ids).toContain(l.id);
-  expect(isBuilt('stack')).toBe(true);
-  expect(isBuilt('hash-hotel')).toBe(false);
+  expect(isBuilt('stack', BUILT_IDS)).toBe(true);
+  expect(isBuilt('hash-hotel', BUILT_IDS)).toBe(false);
+});
+
+test('the Racetrack is suggested first (spec §5.2)', () => {
+  expect(nextSuggested(() => false, BUILT_IDS)?.id).toBe('racetrack');
+  expect(isBuilt('racetrack', BUILT_IDS)).toBe(true);
 });
 
 test('nextSuggested skips done and unbuilt stops', () => {
-  const done = new Set(['binary', 'sort']);
-  expect(nextSuggested((id) => done.has(id))?.id).toBe('linked');
-  expect(nextSuggested(() => true)).toBeNull();
+  const done = new Set(['racetrack', 'binary', 'sort']);
+  expect(nextSuggested((id) => done.has(id), BUILT_IDS)?.id).toBe('linked');
+  expect(nextSuggested(() => true, BUILT_IDS)).toBeNull();
 });
 
 test('bonus opens only after all 30', () => {
   const ids = main().map((s) => s.id);
   expect(bonusOpen((id) => ids.slice(0, 29).includes(id))).toBe(false);
   expect(bonusOpen((id) => ids.includes(id))).toBe(true);
+});
+
+test('the catalog is pure: loading it never loads the lessons', () => {
+  jest.isolateModules(() => {
+    jest.doMock('../lessons', () => {
+      throw new Error('catalog.ts imported lessons.ts');
+    });
+    const cat = require('../catalog');
+    expect(cat.isBuilt('stack', new Set())).toBe(false);
+  });
 });

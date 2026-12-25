@@ -8,11 +8,9 @@ import { C, INK_W } from '../../theme';
 export function ChoiceBar({
   choices,
   onChoose,
-  disabled,
 }: {
   choices: { id: string; label: string; hinted?: boolean }[];
   onChoose(id: string): void;
-  disabled?: boolean;
 }) {
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
@@ -26,7 +24,6 @@ export function ChoiceBar({
         >
           <InkButton
             onPress={() => onChoose(c.id)}
-            disabled={disabled}
             label={c.hinted ? `${c.label} (hint)` : c.label}
             bg={c.hinted ? C.mint : C.paper}
             innerStyle={{ minHeight: 44 }}

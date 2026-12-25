@@ -5,6 +5,7 @@ import { Icon } from '../components/Icon';
 import { Chip, InkButton, InkCard, T } from '../components/Ink';
 import { Reveal } from '../components/Reveal';
 import { C } from '../theme';
+import { textOn } from '../contrast';
 import { helpOffered, type Session } from './session';
 
 type Props = {
@@ -17,11 +18,15 @@ type Props = {
   onNextRound(): void;
   onPractice(): void;
   onWatchAgain(): void;
+  /** The line under a mistake. Practice games say they don't clear the stop. */
+  goal?: string;
   children: ReactNode;
 };
 
+const CLEARED = 'Cleared with no mistakes!';
+
 /** The shared game shell: status chips, instruction, the board, and the mistake / help / cleared cards. */
-export function GameStage({ session, instruction, say, accent, stage, height, onNextRound, onPractice, onWatchAgain, children }: Props) {
+export function GameStage({ session, instruction, say, accent, stage, height, onNextRound, onPractice, onWatchAgain, goal, children }: Props) {
   const help = helpOffered(session);
 
   // Live regions speak on Android and web, but not on iOS, so VoiceOver gets the same lines here.
@@ -33,6 +38,9 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
   useEffect(() => {
     if (Platform.OS === 'ios' && slip) AccessibilityInfo.announceForAccessibility(slip);
   }, [slip, session.mistakes]);
+  useEffect(() => {
+    if (Platform.OS === 'ios' && session.phase === 'cleared') AccessibilityInfo.announceForAccessibility(CLEARED);
+  }, [session.phase]);
   return (
     <View style={{ gap: 12 }}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
@@ -65,7 +73,7 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
               </View>
               {session.why ? <T v="bodyBold">{session.why}</T> : null}
               <T v="body" color={C.shade}>
-                Nothing is lost. You need one round with no mistakes to clear this stop.
+                {goal ?? 'Nothing is lost. You need one round with no mistakes to clear this stop.'}
               </T>
               {help && (
                 <View style={{ gap: 8 }}>
@@ -74,8 +82,8 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
                     <T v="bodyBold">Watch it again</T>
                   </InkButton>
                   <InkButton onPress={onPractice} label="Practice with hints" bg={C.pool} innerStyle={{ minHeight: 44 }}>
-                    <Icon name="eye" size={20} color={C.paper} />
-                    <T v="bodyBold" color={C.paper}>Practice with hints</T>
+                    <Icon name="eye" size={20} color={textOn(C.pool)} />
+                    <T v="bodyBold" color={textOn(C.pool)}>Practice with hints</T>
                   </InkButton>
                 </View>
               )}
@@ -85,7 +93,7 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
                 </Pressable>
               ) : (
                 <InkButton onPress={onNextRound} label="Try a new round" bg={C.tomato} innerStyle={{ minHeight: 44 }}>
-                  <T v="bodyBold" color={C.paper}>Try a new round</T>
+                  <T v="title" color={textOn(C.tomato, true)}>Try a new round</T>
                 </InkButton>
               )}
             </View>
@@ -99,7 +107,7 @@ export function GameStage({ session, instruction, say, accent, stage, height, on
             <View style={{ padding: 14, flexDirection: 'row', gap: 12, alignItems: 'center' }} accessibilityLiveRegion="polite">
               <Bit size={64} mood="wow" />
               <View style={{ flex: 1 }}>
-                <T v="title">Cleared with no mistakes!</T>
+                <T v="title">{CLEARED}</T>
               </View>
             </View>
           </InkCard>

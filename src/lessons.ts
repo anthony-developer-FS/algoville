@@ -8,8 +8,23 @@ import { buildSortSteps, SortScene } from './scenes/SortScene';
 import { buildBinarySearchSteps, BinarySearchScene } from './scenes/BinarySearchScene';
 import { buildGraphSteps, GraphScene } from './scenes/GraphScene';
 import { BubbleGame } from './games/bubble/BubbleGame';
+import { buildRacetrackSteps, RacetrackScene } from './scenes/RacetrackScene';
+import { RacetrackGame } from './games/racetrack/RacetrackGame';
 import type { GameProps } from './game/types';
 import type { SpeedInfo } from './components/SpeedPanel';
+import type { ExplainPage } from './components/Explainer';
+import { CodeSpotterGame, DoublingGame, ShrinkLabelGame } from './games/racetrack/PracticeGames';
+import { LockerGame } from './games/lockers/LockerGame';
+import { GuessNumberGame, PeekCounterGame, SortedOrNotGame } from './games/lockers/PracticeGames';
+import { ServingOrderGame, TopOfPileGame } from './games/stack/PracticeGames';
+import { DinerGame } from './games/stack/DinerGame';
+import { FrontOfLineGame, StackOrQueueGame } from './games/queue/PracticeGames';
+import { CafeGame } from './games/cafe/CafeGame';
+import { FollowHooksGame, HookFixerGame } from './games/linked/PracticeGames';
+import { TrainGame } from './games/train/TrainGame';
+import { OnePassGame, SwapCounterGame } from './games/bubble/PracticeGames';
+import { FewestRoadsGame, RippleOrderGame } from './games/graph/PracticeGames';
+import { CityMapGame } from './games/citymap/CityMapGame';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -36,9 +51,132 @@ export type Lesson = {
   playBlurb?: string;
   /** Big O breakdown and mini race, for the stops that teach an algorithm. */
   speed?: SpeedInfo;
+  /** A short page-by-page walkthrough after the scene, for topics that need a little more explaining. */
+  pages?: { title: string; list: ExplainPage[] };
+  /** Extra practice games, each different from the main game. They don't clear the stop. */
+  practice?: Practice[];
 };
 
+export type Practice = { id: string; name: string; icon: string; blurb: string; Game: React.ComponentType<GameProps> };
+
 export const LESSONS: Lesson[] = [
+  {
+    id: 'racetrack',
+    place: 'Big O Racetrack',
+    icon: '🏁',
+    topic: 'Big O',
+    hook: 'Some ways of working stay fast even when the job gets huge.',
+    accent: C.tomato,
+    stage: '#FBEBD5',
+    stageH: 300,
+    build: buildRacetrackSteps,
+    Scene: RacetrackScene,
+    explain: [
+      'Big O describes how much work a job takes as the input grows. The input size is called n: the number of eggs, mailboxes, kids or lockers.',
+      'It is not about seconds on one computer. It is about the shape of the growth. Double n, and O(1) work stays the same, O(log n) work adds one step, O(n) work doubles, and O(n²) work quadruples.',
+      'That is why a smart idea matters most on big inputs. On 8 items every runner finishes quickly. On a million, the slow ones never catch up.',
+    ],
+    mapping: [
+      ['The track length', 'n, the input size'],
+      ['A runner', 'An algorithm'],
+      ['Steps to the finish', 'Running time'],
+      ['Flash teleports', 'O(1), constant'],
+      ['Halver jumps half of what is left', 'O(log n), logarithmic'],
+      ['Walker steps once per item', 'O(n), linear'],
+      ['Doubler runs back after every item', 'O(n²), quadratic'],
+    ],
+    costs: [
+      ['Flash', 'O(1)'],
+      ['Halver', 'O(log n)'],
+      ['Walker', 'O(n)'],
+      ['Doubler', 'O(n²)'],
+    ],
+    seenIn: 'Every stop in town. Each sort and search stop has a "How fast is it?" panel where these runners race again.',
+    rounds: [
+      [
+        { q: 'The track grows from 1,000 items to 2,000. How many more steps does Walker, O(n), need?', options: ['The same number', 'About twice as many', 'Four times as many'], answer: 1, why: 'Walker takes one step per item, so twice the items means twice the steps.' },
+        { q: 'Which job is an O(1) job, like Flash?', options: ['Grab egg 7 from the carton', 'Check every mailbox', 'Compare every pair of kids'], answer: 0, why: 'You reach straight into slot 7. The size of the carton does not matter.' },
+        { q: 'On a track 1,000 items long, about how many jumps does Halver need?', options: ['About 10', 'About 500', 'About 1,000'], answer: 0, why: 'Halving 1,000 again and again reaches 1 after about 10 halvings, because 2¹⁰ is 1,024.' },
+      ],
+      [
+        { q: 'With only 8 items, which is true?', options: ['Doubler never finishes', 'Every runner finishes before long', 'Walker beats Flash'], answer: 1, why: 'Doubler needs 64 steps on 8 items. Small inputs hide the difference. Big ones show it.' },
+        { q: 'Everyone at a party shakes hands with everyone else. Which runner is that?', options: ['Halver, O(log n)', 'Walker, O(n)', 'Doubler, O(n²)'], answer: 2, why: 'Each of the n guests shakes about n hands, so the work grows like n × n.' },
+        { q: 'n doubles. Whose work does not change at all?', options: ['Flash, O(1)', 'Halver, O(log n)', 'Walker, O(n)'], answer: 0, why: 'O(1) means the same amount of work however big n gets. Halver needs one more jump.' },
+      ],
+      [
+        { q: 'Finding a word in a sorted dictionary by opening it in the middle each time is like...', options: ['Flash', 'Halver', 'Doubler'], answer: 1, why: 'Every look throws away half of the pages that are left: O(log n).' },
+        { q: 'What does the n in O(n) stand for?', options: ['The number of seconds', 'The size of the input', 'The number of runners'], answer: 1, why: 'n is how many items the job works on: eggs, kids, mailboxes or lockers.' },
+        { q: 'At one step a second, Doubler takes about 12 days on 1,000 items. How long does Walker take?', options: ['About 17 minutes', 'About 6 days', 'About 1 second'], answer: 0, why: 'Walker needs 1,000 steps: 1,000 seconds is about 17 minutes.' },
+      ],
+    ],
+    Game: RacetrackGame,
+    pages: {
+      title: 'Big O in four pages',
+      list: [
+        {
+          title: '1. What is n?',
+          body: [
+            'n is the size of the job: how many eggs in the carton, kids in the line, or lockers in the hall.',
+            'Big O answers one question: when n gets bigger, how much more work is there?',
+          ],
+          table: [
+            ['Job', 'n is…'],
+            ['Grab egg 7', 'the eggs in the carton'],
+            ['Check every mailbox', 'the mailboxes on the street'],
+            ['Compare every pair of kids', 'the kids in the class'],
+          ],
+          takeaway: 'Big O is about the size of the input, not the speed of the computer.',
+        },
+        {
+          title: '2. Count steps, not seconds',
+          body: [
+            'A fast computer and a slow one take different seconds for the same job. So instead we count steps, and watch what happens when n doubles.',
+          ],
+          table: [
+            ['Runner', 'n = 10', 'n = 20', 'n = 40'],
+            ['Flash O(1)', '1', '1', '1'],
+            ['Halver O(log n)', '4', '5', '6'],
+            ['Walker O(n)', '10', '20', '40'],
+            ['Doubler O(n²)', '100', '400', '1,600'],
+          ],
+          takeaway: 'Double n: Flash stays put, Halver adds 1, Walker doubles, Doubler quadruples.',
+        },
+        {
+          title: '3. Spot it in code',
+          body: ['You can often read Big O straight off the loops.'],
+          code: [
+            'x = eggs[7] // no loop: O(1)',
+            'while (n > 1) n = n / 2 // halving: O(log n)',
+            'for (egg of eggs) count++ // one loop: O(n)',
+            'for (a of kids) // loop in a loop: O(n²)',
+            '  for (b of kids) cmp(a, b)',
+          ],
+          takeaway: 'Two loops one after another add up (n + n): still O(n). A loop inside a loop multiplies (n × n).',
+        },
+        {
+          title: '4. Drop the small stuff',
+          body: [
+            'Big O keeps only the part that grows fastest, and drops numbers in front. When n is a million, the + 100 or the × 2 barely matters next to the shape of the growth.',
+            'And it usually describes the worst case: the most work the job could take.',
+          ],
+          table: [
+            ['Full count', 'Big O'],
+            ['2n + 5', 'O(n)'],
+            ['n² + n', 'O(n²)'],
+            ['3 log n + 10', 'O(log n)'],
+            ['7', 'O(1)'],
+          ],
+          takeaway: 'Ready? The runner game and three practice games below put all four pages to work.',
+        },
+      ],
+    },
+    practice: [
+      { id: 'doubling', name: 'Doubling Detective', icon: '🔎', blurb: 'n doubles. How many steps now?', Game: DoublingGame },
+      { id: 'code', name: 'Code Spotter', icon: '💻', blurb: 'Read a few lines of code and pick its runner.', Game: CodeSpotterGame },
+      { id: 'shrink', name: 'Shrink the Label', icon: '✂️', blurb: 'Turn O(3n + 2) into the runner it really is.', Game: ShrinkLabelGame },
+    ],
+    playBlurb: 'Give every everyday job its runner, then call the finishing order. One clean round clears it.',
+  },
   {
     id: 'stack',
     place: 'Pancake Diner',
@@ -50,6 +188,67 @@ export const LESSONS: Lesson[] = [
     stageH: 250,
     build: buildStackSteps,
     Scene: StackScene,
+    Game: DinerGame,
+    playBlurb: 'Run the diner: stack the next plate or serve the top, so every customer gets their order in ticket order. One clean round clears it.',
+    pages: {
+      title: 'Stacks in four pages',
+      list: [
+        {
+          title: '1. Only the top',
+          body: [
+            'A stack is a pile where you only ever touch the top. That gives it just three moves.',
+            'There is no "take the third plate". To get at a plate deep down, you pop everything above it first.',
+          ],
+          table: [
+            ['Move', 'What the cook does', 'Cost'],
+            ['push(x)', 'Puts plate x on top', 'O(1)'],
+            ['pop()', 'Takes the top plate off and serves it', 'O(1)'],
+            ['peek()', 'Looks at the top plate, leaves it there', 'O(1)'],
+          ],
+          takeaway: 'Touching only the top is a limit, and it is also why every move is instant.',
+        },
+        {
+          title: '2. Last in, first out',
+          body: ['The newest plate is always on top, so it is always the next one out. Here is the pile from the cartoon, top first:'],
+          table: [
+            ['Move', 'Pile (top first)', 'Served'],
+            ['push 🫐', '🫐', ''],
+            ['push 🍓', '🍓 🫐', ''],
+            ['push 🍌', '🍌 🍓 🫐', ''],
+            ['pop', '🍓 🫐', '🍌'],
+            ['push 🍵', '🍵 🍓 🫐', ''],
+            ['pop, pop', '🫐', '🍵 🍓'],
+          ],
+          takeaway: 'Blueberry went in first and is still waiting at the bottom. That is LIFO.',
+        },
+        {
+          title: '3. Reading the ticket',
+          body: [
+            'In the game, plates come out of the kitchen in a fixed order and the ticket says who wants what. At every turn there is one question: is the top plate the next order?',
+            'Yes: serve it now. Stacking on it would bury it. No: stack the next plate and look again. Some tickets a stack can never fill:',
+          ],
+          table: [
+            ['Kitchen order', 'Ticket', 'Can a stack do it?'],
+            ['🍓 🍌 🥝', '🍌 🥝 🍓', 'Yes: push, push, pop, push, pop, pop'],
+            ['🍓 🍌 🥝', '🥝 🍓 🍌', 'No: 🍓 is stuck under 🍌'],
+          ],
+          takeaway: 'Serve the top when it matches, stack when it does not. The game always gives a ticket that works.',
+        },
+        {
+          title: '4. A stack in code',
+          body: ['Most languages give you a stack for free: an array where you only add and remove at the end. The end of the array is the top of the pile.'],
+          code: [
+            'pile = [] // empty pile',
+            'pile.push("berry") // push',
+            'pile.push("banana") // banana is on top',
+            'top = pile[pile.length - 1] // peek: "banana"',
+            'served = pile.pop() // pop: "banana"',
+            'if (pile.length == 0) ... // check before popping',
+          ],
+          takeaway: 'Undo, the back button and functions calling functions all run on this. Ready? The diner game and two practice games below put it to work.',
+        },
+      ],
+    },
     explain: [
       'A stack is a pile where you only touch the top. Adding is called push, removing is called pop.',
       'Because the newest item is always on top, the last thing in is the first thing out. That rule is called LIFO.',
@@ -64,6 +263,10 @@ export const LESSONS: Lesson[] = [
       ['push', 'O(1)'],
       ['pop', 'O(1)'],
       ['find a plate deep inside', 'O(n)'],
+    ],
+    practice: [
+      { id: 'serving', name: 'Serving Order', icon: '🍽️', blurb: 'Read the pushes and pops. Tap the plates in the order they are served.', Game: ServingOrderGame },
+      { id: 'top', name: 'Top of the Pile', icon: '🥞', blurb: 'Do a few moves on the pile. What is on top now?', Game: TopOfPileGame },
     ],
     seenIn: 'Undo buttons, the browser back button, and how your computer keeps track of functions calling functions.',
     rounds: [
@@ -110,6 +313,76 @@ export const LESSONS: Lesson[] = [
       ['dequeue', 'O(1)'],
       ['find someone in the middle', 'O(n)'],
     ],
+    Game: CafeGame,
+    playBlurb: 'Run the counter: serve the front, and send every newcomer to the back, friends included. Get through nine orders with no mistakes to clear it.',
+    pages: {
+      title: 'Queues in four pages',
+      list: [
+        {
+          title: '1. Two ends, two jobs',
+          body: [
+            'A queue has a front and a back. New items only join at the back (enqueue). Items only leave from the front (dequeue).',
+            'Nothing happens in the middle. Here is a morning at the café:',
+          ],
+          table: [
+            ['Move', 'Line after it (front first)'],
+            ['enqueue(Ana)', 'Ana'],
+            ['enqueue(Ben)', 'Ana, Ben'],
+            ['enqueue(Cy)', 'Ana, Ben, Cy'],
+            ['dequeue() gives Ana', 'Ben, Cy'],
+            ['enqueue(Dee)', 'Ben, Cy, Dee'],
+          ],
+          takeaway: 'Join at the back, leave from the front. Those two rules are the whole queue.',
+        },
+        {
+          title: '2. Why nobody cuts in',
+          body: [
+            'The rule is first in, first out (FIFO): whoever has waited longest goes next. Your place in line is exactly when you arrived.',
+            'Let one cutter in and everyone behind the cutter waits longer than they should. In a computer, that could be a print job or a message that never seems to get its turn.',
+          ],
+          table: [
+            ['Line', 'Cy is served…'],
+            ['Ana, Ben, Cy', 'third'],
+            ['Ana, Gus (cut in), Ben, Cy', 'fourth: Cy waited for someone who came later'],
+          ],
+          takeaway: 'FIFO is a promise: nobody who arrived later goes before you.',
+        },
+        {
+          title: '3. Peek, and the empty line',
+          body: [
+            'Two small helpers come with every queue. peek() looks at the front without serving anyone. isEmpty() checks whether anyone is waiting.',
+            'Always check before you serve: dequeue on an empty line is an error, like a barista calling out to an empty café.',
+          ],
+          code: [
+            'line.enqueue("Ana") // join the back',
+            'line.enqueue("Ben")',
+            'line.peek() // "Ana": just looking',
+            'if (!line.isEmpty()) {',
+            '  next = line.dequeue() // "Ana" leaves the front',
+            '}',
+          ],
+          takeaway: 'peek looks, dequeue removes. Check isEmpty first.',
+        },
+        {
+          title: '4. Fast at both ends',
+          body: [
+            'A real queue remembers where its front and back are, so joining and leaving never touch anyone else. Both take the same tiny time whether 3 or 3 million are waiting.',
+            'The trap: using a plain list and removing item 0. Every item behind it shuffles forward one slot, so each serve costs O(n).',
+          ],
+          table: [
+            ['Job', 'Real queue', 'Plain list, remove item 0'],
+            ['Join the back', 'O(1)', 'O(1)'],
+            ['Serve the front', 'O(1)', 'O(n): everyone shuffles'],
+            ['Find someone in the middle', 'O(n)', 'O(n)'],
+          ],
+          takeaway: "That's Flash from the Racetrack. Ready? The café game and two practice games below put it to work.",
+        },
+      ],
+    },
+    practice: [
+      { id: 'front', name: 'Front of the Line', icon: '🚶', blurb: 'People join and get served. Who is at the front now?', Game: FrontOfLineGame },
+      { id: 'kind', name: 'Stack or Queue?', icon: '🤔', blurb: 'Undo buttons, printers, car washes: newest first or oldest first?', Game: StackOrQueueGame },
+    ],
     seenIn: 'Printer jobs, messages waiting to send, video game matchmaking, and breadth-first search on maps.',
     rounds: [
       [
@@ -140,6 +413,68 @@ export const LESSONS: Lesson[] = [
     stageH: 270,
     build: buildLinkedListSteps,
     Scene: LinkedListScene,
+    Game: TrainGame,
+    playBlurb: 'Be the conductor: walk the hooks from the engine, then hook cars in and out without losing any. Three jobs with no mistakes clears it.',
+    pages: {
+      title: 'Linked lists in four pages',
+      list: [
+        {
+          title: '1. Cars and hooks',
+          body: [
+            'Each car is a node. It holds its cargo (the value) and one hook (the next pointer) to the car behind it. That is all a car knows.',
+            'The engine is the head: the one car you always keep hold of. The last car hooks to nothing, which code calls null.',
+          ],
+          table: [
+            ['Car', 'Holds', 'Hooks to'],
+            ['🚂 Engine (head)', '', '🍎 Apples'],
+            ['🍎 Apples', 'apples', '✉️ Mail'],
+            ['✉️ Mail', 'mail', '🧸 Toys'],
+            ['🧸 Toys', 'toys', 'nothing (null)'],
+          ],
+          takeaway: 'Unlike an array, the cars are not side by side in memory. Only the hooks keep them in order.',
+        },
+        {
+          title: '2. Walking the train',
+          body: [
+            'There is no way to jump to the third car. The conductor starts at the head and follows one hook at a time, until the hook is null.',
+          ],
+          code: [
+            'car = head // start at the engine',
+            'while (car != null) { // until the end',
+            '  visit(car) // look at its cargo',
+            '  car = car.next // follow the hook',
+            '}',
+          ],
+          takeaway: 'Reaching car number k takes k hooks. Finding a car is O(n).',
+        },
+        {
+          title: '3. Hooking a car in',
+          body: [
+            'To add Corn after Apples, the order matters. First Corn hooks to the car behind Apples. Only then does Apples let go and hook to Corn.',
+            'Do it the other way round and the moment Apples lets go, nothing is holding the rest of the train. It rolls away and is lost.',
+          ],
+          code: [
+            'corn.next = apples.next // 1. hook on first',
+            'apples.next = corn // 2. then unhook',
+          ],
+          takeaway: 'Hook on first, then unhook. Two hooks change, and no other car moves: O(1) once you are there.',
+        },
+        {
+          title: '4. Taking a car out, and the trade-off',
+          body: [
+            'To take Mail out, stop at the car in front of it. That car skips over Mail and hooks straight to the car behind. Mail rolls off.',
+            'You stop one car early because hooks only point backward: once you are standing at Mail, nothing tells you which car is in front.',
+          ],
+          table: [
+            ['Job', 'Array', 'Linked list'],
+            ['Jump to car k', 'O(1)', 'O(n): walk k hooks'],
+            ['Add or remove at the front', 'O(n): shift all', 'O(1)'],
+            ['Add after a car you are at', 'O(n): shift the rest', 'O(1): two hooks'],
+          ],
+          takeaway: 'Ready? The train game and two practice games below put it to work.',
+        },
+      ],
+    },
     explain: [
       'A linked list is a chain of nodes. Each node holds a value and a pointer to the next node. The first node is the head.',
       'Adding or removing a car just means changing hooks, so nothing else has to shift. The catch: to reach a car, you have to walk from the head.',
@@ -154,6 +489,10 @@ export const LESSONS: Lesson[] = [
       ['insert after a known car', 'O(1)'],
       ['find a car', 'O(n)'],
       ['remove the head', 'O(1)'],
+    ],
+    practice: [
+      { id: 'hooks', name: 'Follow the Hooks', icon: '🪝', blurb: 'The cars are scattered. Follow each hook to put the train back in order.', Game: FollowHooksGame },
+      { id: 'fixer', name: 'Hook Fixer', icon: '🔧', blurb: 'Add a car, take one out, or count the hooks to reach it.', Game: HookFixerGame },
     ],
     seenIn: 'Music playlists with next and previous, browser history, and the inner workings of many stacks and queues.',
     rounds: [
@@ -214,6 +553,10 @@ export const LESSONS: Lesson[] = [
       ['already sorted', 'O(n)'],
       ['extra space', 'O(1)'],
     ],
+    practice: [
+      { id: 'pass', name: 'After One Pass', icon: '👣', blurb: 'Pick the line you get after one bubble sort pass.', Game: OnePassGame },
+      { id: 'swaps', name: 'Swap Counter', icon: '🔁', blurb: 'How many swaps does the first pass make?', Game: SwapCounterGame },
+    ],
     seenIn: 'Teaching! Real apps use faster sorts like merge sort or quicksort, but they share the same compare-and-move idea.',
     rounds: [
       [
@@ -244,6 +587,73 @@ export const LESSONS: Lesson[] = [
     stageH: 270,
     build: buildBinarySearchSteps,
     Scene: BinarySearchScene,
+    Game: LockerGame,
+    playBlurb: 'Be the detective: peek in the middle, then keep the right half. Find two numbers with no mistakes to clear it.',
+    pages: {
+      title: 'Binary search in four pages',
+      list: [
+        {
+          title: '1. Why sorted matters',
+          body: [
+            'In a sorted hall, every locker to the left of 50 holds a smaller number, and every locker to the right holds a bigger one.',
+            'So one peek tells you a lot: if you want 63 and see 50, the whole left side is out. In a jumbled hall, that same peek tells you nothing.',
+          ],
+          table: [
+            ['Hall', 'Peek at the middle shows 50. Looking for 63?'],
+            ['Sorted: 4 9 15 22 50 57 63 72 88', 'Keep the right half'],
+            ['Jumbled: 72 9 63 4 50 88 15 57 22', 'No idea: check them all'],
+          ],
+          takeaway: 'Binary search needs sorted data. That one rule is what makes halving possible.',
+        },
+        {
+          title: '2. lo, hi and mid',
+          body: [
+            'The detective keeps two fingers on the hall: lo on the first locker still in play, hi on the last. The middle locker is mid = (lo + hi) / 2, rounded down.',
+            'Too small? Move lo to just past mid. Too big? Move hi to just before mid. Here is the search for 63 in 11 lockers:',
+          ],
+          table: [
+            ['Peek', 'lo', 'hi', 'mid shows', 'So…'],
+            ['1', '1', '11', '35', 'too small, lo = 7'],
+            ['2', '7', '11', '57', 'too small, lo = 10'],
+            ['3', '10', '11', '63', 'found it!'],
+          ],
+          takeaway: 'Every peek moves lo or hi past mid, so the range always shrinks by more than half.',
+        },
+        {
+          title: '3. Knowing when to stop',
+          body: [
+            'There are two ways out. Either the middle locker holds the number (found it), or lo passes hi, which means no locker is left that could hold it (not here).',
+          ],
+          code: [
+            'while (lo <= hi) { // lockers still in play',
+            '  mid = (lo + hi) / 2 // round down',
+            '  if (a[mid] == want) return mid // found it',
+            '  if (a[mid] < want) lo = mid + 1 // keep the right',
+            '  else hi = mid - 1 // keep the left',
+            '}',
+            'return -1 // lo passed hi: not here',
+          ],
+          takeaway: 'Forget the + 1 or - 1 and the range can stop shrinking: the loop runs forever.',
+        },
+        {
+          title: '4. Why it is so fast',
+          body: ['Each peek throws away half of what is left. Doubling the hall only adds one more peek.'],
+          table: [
+            ['Lockers', 'One by one (worst)', 'Binary search (worst)'],
+            ['15', '15', '4'],
+            ['1,000', '1,000', '10'],
+            ['1,000,000', '1,000,000', '20'],
+            ['1,000,000,000', '1,000,000,000', '30'],
+          ],
+          takeaway: "That's O(log n), Halver from the Racetrack. Ready? The locker game and three practice games below put it to work.",
+        },
+      ],
+    },
+    practice: [
+      { id: 'guess', name: 'Guess My Number', icon: '🤔', blurb: 'Too high, too low: pick the smartest next guess.', Game: GuessNumberGame },
+      { id: 'peeks', name: 'Peek Counter', icon: '🔢', blurb: 'A million lockers. How many peeks, at most?', Game: PeekCounterGame },
+      { id: 'sorted', name: 'Sorted or Not?', icon: '🧦', blurb: 'Dictionary or laundry pile: can you halve it?', Game: SortedOrNotGame },
+    ],
     speed: {
       best: { growth: 'o1', plain: 'Lucky: the very first middle locker is the one.' },
       average: { growth: 'logn', plain: "Each peek throws away half, so it's a handful of peeks." },
@@ -300,6 +710,72 @@ export const LESSONS: Lesson[] = [
     stageH: 320,
     build: buildGraphSteps,
     Scene: GraphScene,
+    Game: CityMapGame,
+    playBlurb: 'Be the ripple: tap every place in the next ring, then ripple out. Reach the whole town with no mistakes to clear it.',
+    pages: {
+      title: 'BFS in four pages',
+      list: [
+        {
+          title: '1. Places, roads and neighbors',
+          body: [
+            'A graph is places (nodes) joined by roads (edges). Two places with a road between them are neighbors.',
+            'The computer keeps the map as a list of neighbors for each place, called an adjacency list. That list is all BFS ever reads.',
+          ],
+          table: [
+            ['Place', 'Neighbors'],
+            ['Home', 'Park, School'],
+            ['Park', 'Home, Library, Pool'],
+            ['School', 'Home, Library, Market'],
+            ['Library', 'Park, School, Market, Bakery'],
+          ],
+          takeaway: 'Roads go both ways here: if the Park is on Home’s list, Home is on the Park’s list.',
+        },
+        {
+          title: '2. The line makes the ripples',
+          body: [
+            'BFS keeps a line of places to visit, a queue. Take the place at the front, and every neighbor not seen yet joins the back.',
+            'Because the line is first in, first out, every place 1 road away is visited before any place 2 roads away. That is the ripple.',
+          ],
+          table: [
+            ['Visit', 'New at the back', 'Line after'],
+            ['Home', 'Park, School', 'Park, School'],
+            ['Park', 'Library, Pool', 'School, Library, Pool'],
+            ['School', 'Market', 'Library, Pool, Market'],
+            ['Library', 'Bakery', 'Pool, Market, Bakery'],
+          ],
+          takeaway: 'The Library is next to the School too, but it is already in line, so it is not added again.',
+        },
+        {
+          title: '3. Seen once, never again',
+          body: ['A seen set remembers every place that has joined the line. Without it, BFS would walk in circles around any loop of roads.'],
+          code: [
+            'queue = [home]; seen = {home}',
+            'while (queue is not empty) {',
+            '  place = queue.removeFront() // oldest first',
+            '  for (next of neighbors[place]) {',
+            '    if (!seen.has(next)) { // first time only',
+            '      seen.add(next); queue.addBack(next)',
+            '    }',
+            '  }',
+            '}',
+          ],
+          takeaway: 'Mark a place seen when it joins the line, not when it is visited, or it can join twice.',
+        },
+        {
+          title: '4. Why it finds the fewest stops',
+          body: [
+            'BFS finishes every closer place before any farther one, so the first time it reaches a place is by a route with the fewest roads. Remember who reached whom and you can trace the route back.',
+            'Each place joins the line once and each road is checked about twice, so the work grows with places plus roads.',
+          ],
+          table: [
+            ['Town', 'Places + roads', 'BFS work'],
+            ['Our map', '7 + 9', 'about 16'],
+            ['A city', '10,000 + 25,000', 'about 35,000'],
+          ],
+          takeaway: 'BFS counts stops, not miles. When roads have different lengths, Bus Routes (Dijkstra) takes over. Ready? The ripple game is below.',
+        },
+      ],
+    },
     explain: [
       'A graph is a set of places (nodes) joined by roads (edges). Maps, friendships, and the web are all graphs.',
       'Breadth-first search visits everything 1 stop away, then 2 stops, and so on, using a queue. The first time it reaches a place is the shortest route there.',
@@ -314,6 +790,10 @@ export const LESSONS: Lesson[] = [
       ['BFS', 'O(V + E)'],
       ['V', 'places'],
       ['E', 'roads'],
+    ],
+    practice: [
+      { id: 'ripple', name: 'Ripple Order', icon: '🌊', blurb: 'Tap places 1 road from Home, then 2, then 3, like BFS does.', Game: RippleOrderGame },
+      { id: 'fewest', name: 'Fewest Roads', icon: '📍', blurb: 'Read the road list. How few roads from Home to the park?', Game: FewestRoadsGame },
     ],
     seenIn: 'Map directions, "people you may know" suggestions, and finding the fewest moves in a puzzle.',
     rounds: [
@@ -335,3 +815,6 @@ export const LESSONS: Lesson[] = [
     ],
   },
 ];
+
+/** Ids of the stops that have a lesson. The catalog takes this instead of importing the lessons. */
+export const BUILT_IDS: ReadonlySet<string> = new Set(LESSONS.map((l) => l.id));
