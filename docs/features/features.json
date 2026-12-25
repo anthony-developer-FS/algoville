@@ -901,25 +901,33 @@
       "kind": "AL",
       "hood": "1. Downtown",
       "free": true,
-      "description": "Checking mailboxes one by one. Play: open boxes in order, stop the moment the letter is found, or reach the end and declare \"not here\". Mistake: skipping a box, going past a find, or giving up early.",
+      "description": "Checking mailboxes one by one. Play: open boxes in order, stop the moment the letter is found, or reach the end and declare \"not here\". Mistake: skipping a box, going past a find, or giving up early. Includes the speed panel (best O(1), average and worst O(n), raced against binary search). Also a four-page walkthrough and two practice games: Check Counter and Stop or Keep Going?",
       "target": "Sprint 3",
       "spec": "Full-town design §8",
       "parts": [
         {
           "name": "Scene",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Speed panel",
-          "status": "planned"
-        },
-        {
-          "name": "Game",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Quiz",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Game",
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -927,6 +935,40 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 3 (ALGO-41): Mail Street scene, speed panel, game, quiz, walkthrough pages and practice games on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (ALGO-41): Scene, speed panel, quiz, game, four walkthrough pages and two practice games, in the same PR as the change"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Mail Street scene",
+          "steps": [
+            "7 mailboxes, numbered from 0, letters in no order",
+            "Looking for Dot: open box 0, 1, 2 in turn",
+            "Box 3 is Dot: stop, the rest stay shut (4 checks)",
+            "Looking for Kit: every box, then \"not here\" (7 checks)",
+            "Best 1 check, worst n: O(n)"
+          ]
+        },
+        {
+          "kind": "user",
+          "title": "Mail Street play round",
+          "steps": [
+            "Find a letter on a street of 8 boxes",
+            "Open boxes in order from box 0",
+            "Tap \"Found it!\" the moment the name shows",
+            "Second letter: open all 8, then \"Not on this street\"",
+            "Round ends with both check counts"
+          ]
         }
       ]
     },

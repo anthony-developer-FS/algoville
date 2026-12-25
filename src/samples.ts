@@ -403,6 +403,126 @@ Seats checked: 12, guests: 4`,
     },
   },
 
+  'mail-street': {
+    file: 'MailStreet',
+    blurb: 'The Mail Street scene in code: open the boxes in order to find Dot\'s letter, then search for Kit\'s, which isn\'t there.',
+    java: {
+      code: `public class MailStreet {
+    static String[] boxes = {"Bo", "Ezra", "Ada", "Dot", "Gil", "Cy", "Flo"};  // no order
+
+    // Linear search: box 0, box 1, ... until it matches or the street runs out
+    static int find(String want) {
+        System.out.println("Looking for " + want);
+        for (int i = 0; i < boxes.length; i++) {
+            System.out.println("  box " + i + ": " + boxes[i]);
+            if (boxes[i].equals(want)) return i;   // found it: stop now
+        }
+        return -1;                                  // checked them all: not here
+    }
+
+    static void report(String want) {
+        int i = find(want);
+        if (i >= 0) System.out.println(want + " is in box " + i + " after " + (i + 1) + " checks");
+        else System.out.println(want + " is not here after " + boxes.length + " checks");
+    }
+
+    public static void main(String[] args) {
+        report("Dot");
+        report("Kit");
+    }
+}`,
+      output: `Looking for Dot
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+Dot is in box 3 after 4 checks
+Looking for Kit
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+  box 4: Gil
+  box 5: Cy
+  box 6: Flo
+Kit is not here after 7 checks`,
+    },
+    python: {
+      code: `boxes = ["Bo", "Ezra", "Ada", "Dot", "Gil", "Cy", "Flo"]   # no order
+
+# Linear search: box 0, box 1, ... until it matches or the street runs out
+def find(want):
+    print(f"Looking for {want}")
+    for i, name in enumerate(boxes):
+        print(f"  box {i}: {name}")
+        if name == want:
+            return i          # found it: stop now
+    return -1                 # checked them all: not here
+
+def report(want):
+    i = find(want)
+    if i >= 0:
+        print(f"{want} is in box {i} after {i + 1} checks")
+    else:
+        print(f"{want} is not here after {len(boxes)} checks")
+
+report("Dot")
+report("Kit")`,
+      output: `Looking for Dot
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+Dot is in box 3 after 4 checks
+Looking for Kit
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+  box 4: Gil
+  box 5: Cy
+  box 6: Flo
+Kit is not here after 7 checks`,
+    },
+    javascript: {
+      code: `const boxes = ["Bo", "Ezra", "Ada", "Dot", "Gil", "Cy", "Flo"];  // no order
+
+// Linear search: box 0, box 1, ... until it matches or the street runs out
+function find(want) {
+  console.log("Looking for " + want);
+  for (let i = 0; i < boxes.length; i++) {
+    console.log("  box " + i + ": " + boxes[i]);
+    if (boxes[i] === want) return i;   // found it: stop now
+  }
+  return -1;                           // checked them all: not here
+}
+
+function report(want) {
+  const i = find(want);
+  if (i >= 0) console.log(want + " is in box " + i + " after " + (i + 1) + " checks");
+  else console.log(want + " is not here after " + boxes.length + " checks");
+}
+
+report("Dot");
+report("Kit");`,
+      output: `Looking for Dot
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+Dot is in box 3 after 4 checks
+Looking for Kit
+  box 0: Bo
+  box 1: Ezra
+  box 2: Ada
+  box 3: Dot
+  box 4: Gil
+  box 5: Cy
+  box 6: Flo
+Kit is not here after 7 checks`,
+    },
+  },
+
   stack: {
     file: 'PancakeDiner',
     blurb: 'The diner scene in code: three plates go on, customers take from the top.',
