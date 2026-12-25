@@ -21,6 +21,7 @@ import { FrontOfLineGame, StackOrQueueGame } from './games/queue/PracticeGames';
 import { FollowHooksGame, HookFixerGame } from './games/linked/PracticeGames';
 import { OnePassGame, SwapCounterGame } from './games/bubble/PracticeGames';
 import { FewestRoadsGame, RippleOrderGame } from './games/graph/PracticeGames';
+import { CityMapGame } from './games/citymap/CityMapGame';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -517,6 +518,72 @@ export const LESSONS: Lesson[] = [
     stageH: 320,
     build: buildGraphSteps,
     Scene: GraphScene,
+    Game: CityMapGame,
+    playBlurb: 'Be the ripple: tap every place in the next ring, then ripple out. Reach the whole town with no mistakes to clear it.',
+    pages: {
+      title: 'BFS in four pages',
+      list: [
+        {
+          title: '1. Places, roads and neighbors',
+          body: [
+            'A graph is places (nodes) joined by roads (edges). Two places with a road between them are neighbors.',
+            'The computer keeps the map as a list of neighbors for each place, called an adjacency list. That list is all BFS ever reads.',
+          ],
+          table: [
+            ['Place', 'Neighbors'],
+            ['Home', 'Park, School'],
+            ['Park', 'Home, Library, Pool'],
+            ['School', 'Home, Library, Market'],
+            ['Library', 'Park, School, Market, Bakery'],
+          ],
+          takeaway: 'Roads go both ways here: if the Park is on Home’s list, Home is on the Park’s list.',
+        },
+        {
+          title: '2. The line makes the ripples',
+          body: [
+            'BFS keeps a line of places to visit, a queue. Take the place at the front, and every neighbor not seen yet joins the back.',
+            'Because the line is first in, first out, every place 1 road away is visited before any place 2 roads away. That is the ripple.',
+          ],
+          table: [
+            ['Visit', 'New at the back', 'Line after'],
+            ['Home', 'Park, School', 'Park, School'],
+            ['Park', 'Library, Pool', 'School, Library, Pool'],
+            ['School', 'Market', 'Library, Pool, Market'],
+            ['Library', 'Bakery', 'Pool, Market, Bakery'],
+          ],
+          takeaway: 'The Library is next to the School too, but it is already in line, so it is not added again.',
+        },
+        {
+          title: '3. Seen once, never again',
+          body: ['A seen set remembers every place that has joined the line. Without it, BFS would walk in circles around any loop of roads.'],
+          code: [
+            'queue = [home]; seen = {home}',
+            'while (queue is not empty) {',
+            '  place = queue.removeFront() // oldest first',
+            '  for (next of neighbors[place]) {',
+            '    if (!seen.has(next)) { // first time only',
+            '      seen.add(next); queue.addBack(next)',
+            '    }',
+            '  }',
+            '}',
+          ],
+          takeaway: 'Mark a place seen when it joins the line, not when it is visited, or it can join twice.',
+        },
+        {
+          title: '4. Why it finds the fewest stops',
+          body: [
+            'BFS finishes every closer place before any farther one, so the first time it reaches a place is by a route with the fewest roads. Remember who reached whom and you can trace the route back.',
+            'Each place joins the line once and each road is checked about twice, so the work grows with places plus roads.',
+          ],
+          table: [
+            ['Town', 'Places + roads', 'BFS work'],
+            ['Our map', '7 + 9', 'about 16'],
+            ['A city', '10,000 + 25,000', 'about 35,000'],
+          ],
+          takeaway: 'BFS counts stops, not miles. When roads have different lengths, Bus Routes (Dijkstra) takes over. Ready? The ripple game is below.',
+        },
+      ],
+    },
     explain: [
       'A graph is a set of places (nodes) joined by roads (edges). Maps, friendships, and the web are all graphs.',
       'Breadth-first search visits everything 1 stop away, then 2 stops, and so on, using a queue. The first time it reaches a place is the shortest route there.',
