@@ -427,6 +427,33 @@
       ]
     },
     {
+      "id": "LESSON-06",
+      "area": "LESSON",
+      "name": "Bit's notebook",
+      "description": "A tabbed notebook under How it works that explains the stop's topic in plain words for people new to code: the big idea, words you'll hear, when to use it, a short JavaScript example, and common beginner mistakes.",
+      "target": "Next release",
+      "spec": "src/primers.ts",
+      "history": [
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Requested by John in the project thread"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Reading the notebook",
+          "steps": [
+            "Watch the scene",
+            "Scroll to Bit's notebook",
+            "Flip through five tabs",
+            "Take the challenge"
+          ]
+        }
+      ]
+    },
+    {
       "id": "STOP-00",
       "area": "STOP",
       "name": "Big O Racetrack",

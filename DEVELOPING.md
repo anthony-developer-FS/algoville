@@ -24,6 +24,7 @@ With `npm start` you can also scan the QR code with the **Expo Go** app on a rea
 App.tsx                  fonts, backdrop, simple two-screen navigation
 src/theme.ts             color, type, and outline tokens
 src/lessons.ts           every stop: scene, explanation, code mapping, Big-O, quiz
+src/primers.ts           Bit's notebook: a plain-words guide to each stop's topic
 src/scenes/*Scene.tsx    one file per topic: a step builder + a scene renderer
 src/components/Mover.tsx springs any actor to its position for the current step
 src/components/Player.tsx play / pause / step / speed controls
@@ -35,10 +36,11 @@ src/progress.tsx         XP, stars, and saved progress (AsyncStorage)
 1. Create `src/scenes/MyScene.tsx` exporting `buildMySteps()` (an array of `{ caption, state }`) and `MyScene({ state, w, h })`.
 2. Draw each actor inside a `<Mover x y>`; Mover animates between steps for you.
 3. Add an entry to `LESSONS` in `src/lessons.ts` with explanation, mapping, costs, and quiz.
+4. Add a notebook entry under the same id in `src/primers.ts`: the big idea, words you'll hear, when to use it, a short JavaScript example, and the mistakes beginners make most. Keep every page short; it covers the few ideas that matter most, not everything.
 
 ## Design notes
 
-- Type: Bagel Fat One for display, Atkinson Hyperlegible for reading (designed for legibility).
+- Type: Bagel Fat One for display, Atkinson Hyperlegible for reading (designed for legibility), Fragment Mono for code in Bit's notebook.
 - Color: marigold sky, plum ink outlines, tomato for actions, pool teal for success.
 - Style: thick ink outlines and hard offset shadows, like printed stickers. Buttons physically press into their shadow.
 - Motion: one staggered entrance per screen; scene actors spring between steps. Reduced-motion settings skip the entrance.

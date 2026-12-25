@@ -20,6 +20,7 @@ export const F = {
   display: 'BagelFatOne_400Regular',
   body: 'AtkinsonHyperlegible_400Regular',
   bold: 'AtkinsonHyperlegible_700Bold',
+  mono: 'FragmentMono_400Regular', // code in Bit's notebook
 };
 
 /** Modular type scale (approx. 1.25 ratio). */

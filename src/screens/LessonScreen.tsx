@@ -2,10 +2,12 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, ScrollView, StyleSheet, View } from 'react-native';
 import { Bit } from '../components/Bit';
 import { Icon } from '../components/Icon';
+import { Notebook } from '../components/Notebook';
 import { Chip, InkButton, InkCard, T } from '../components/Ink';
 import { Controls, usePlayer } from '../components/Player';
 import { Reveal } from '../components/Reveal';
 import { Lesson } from '../lessons';
+import { PRIMERS } from '../primers';
 import { useProgress } from '../progress';
 import { C, NATIVE_DRIVER, S } from '../theme';
 import { Quiz } from './Quiz';
@@ -163,6 +165,12 @@ export function LessonScreen({ lesson, onBack }: { lesson: Lesson; onBack: () =>
                   </View>
                 </InkCard>
               </Reveal>
+
+              {PRIMERS[lesson.id] && (
+                <Reveal delay={500}>
+                  <Notebook primer={PRIMERS[lesson.id]} topic={lesson.topic} accent={lesson.accent} />
+                </Reveal>
+              )}
 
               <Reveal delay={540}>
                 <InkButton onPress={startQuiz} bg={C.tomato} style={{ marginTop: 18, alignSelf: 'center' }} innerStyle={{ paddingVertical: 14, paddingHorizontal: 26 }} label="Take the challenge">
