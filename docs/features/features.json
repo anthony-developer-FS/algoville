@@ -588,7 +588,7 @@
       "id": "LESSON-09",
       "area": "LESSON",
       "name": "Topic walkthrough pages",
-      "description": "A short page-by-page walkthrough after the scene for topics that need more explaining: one idea per page, with a table, a few lines of code or a sticky-note takeaway. The Big O Racetrack has four pages: what n is, counting steps, spotting Big O in code, and dropping the small stuff. Locker Hall has four: why sorted matters, lo, hi and mid, knowing when to stop, and why it is so fast.",
+      "description": "A short page-by-page walkthrough after the scene for topics that need more explaining: one idea per page, with a table, a few lines of code or a sticky-note takeaway. The Big O Racetrack has four pages: what n is, counting steps, spotting Big O in code, and dropping the small stuff. Locker Hall has four: why sorted matters, lo, hi and mid, knowing when to stop, and why it is so fast. City Map has four: places, roads and neighbors, the line makes the ripples, seen once never again, and why it finds the fewest stops.",
       "target": "Sprint 2",
       "spec": "John's request in the Racetrack thread, 2026-12-25",
       "history": [
@@ -1577,7 +1577,7 @@
       "kind": "AL",
       "hood": "5. Graph Hills",
       "free": false,
-      "description": "Ripples spread from home one ring at a time to find the fewest stops to the bakery. Today it covers graphs and BFS; the graph itself moves to Roads Office. Play (coming): tap every house in the next ring while the queue shows at the side. Mistake: a house two rings out, or a missed house.",
+      "description": "Ripples spread from home one ring at a time to find the fewest stops to the bakery. Today it covers graphs and BFS; the graph itself moves to Roads Office. Play: a fresh town map each round; tap every place in the next ripple, then press Ripple out, while the line (the queue) shows at the bottom. Mistake: a place two ripples out, a place already reached, or rippling out with a place missed. Also a four-page walkthrough and two practice games: Ripple Order and Fewest Roads.",
       "target": "Scene: Release 0.1 · Game: Sprint 2",
       "spec": "Full-town design §5.1, §8",
       "parts": [
@@ -1591,7 +1591,11 @@
         },
         {
           "name": "Game",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
         },
         {
           "name": "Practice games",
@@ -1603,6 +1607,29 @@
           "date": "2026-11-30",
           "status": "shipped",
           "note": "Release 0.1: scene and quiz (graphs and BFS)"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 2: City Map game and walkthrough pages on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 2: Game and four walkthrough pages, in the same PR as the change"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "City Map play round",
+          "steps": [
+            "Tap every place next to Home",
+            "Press Ripple out",
+            "Tap the next ripple",
+            "Repeat until all reached",
+            "See the fewest-roads trail"
+          ]
         }
       ]
     },
