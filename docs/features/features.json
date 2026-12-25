@@ -676,21 +676,29 @@
       "kind": "DS",
       "hood": "1. Downtown",
       "free": true,
-      "description": "An egg carton with numbered slots. Play: fill orders like \"egg in slot 5\" instantly, then squeeze a new egg in by sliding eggs right from the end first. Mistake: the wrong index, or shifting in an order that would crush an egg.",
+      "description": "An egg carton with numbered slots, counted from 0. Play: fill orders like \"the egg in slot 5\" with one tap, then squeeze a new egg in by sliding eggs right, starting from the end. Mistake: the wrong index (counting from 1 is called out), or sliding an egg into one that has not moved yet, which would crush it. Also a four-page walkthrough and two practice games: Slot Spotter and Slide Counter.",
       "target": "Sprint 3",
       "spec": "Full-town design §8",
       "parts": [
         {
           "name": "Scene",
-          "status": "planned"
-        },
-        {
-          "name": "Game",
-          "status": "planned"
+          "status": "built"
         },
         {
           "name": "Quiz",
-          "status": "planned"
+          "status": "built"
+        },
+        {
+          "name": "Game",
+          "status": "built"
+        },
+        {
+          "name": "Walkthrough pages",
+          "status": "built"
+        },
+        {
+          "name": "Practice games",
+          "status": "built"
         }
       ],
       "history": [
@@ -698,6 +706,40 @@
           "date": "2026-12-01",
           "status": "planned",
           "note": "Full-town design approved"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "in-progress",
+          "note": "Sprint 3 (ALGO-38): Egg Market scene, game, quiz, walkthrough pages and practice games on a branch"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (ALGO-38): Scene, quiz, game, four walkthrough pages and two practice games, in the same PR as the change"
+        }
+      ],
+      "flows": [
+        {
+          "kind": "user",
+          "title": "Egg Market scene",
+          "steps": [
+            "Meet the numbered carton",
+            "Reach straight into slot 2",
+            "Slide eggs right from the end",
+            "Drop the new egg in",
+            "O(1) reach, O(n) squeeze"
+          ]
+        },
+        {
+          "kind": "user",
+          "title": "Egg Market play round",
+          "steps": [
+            "Grab the egg in slot k",
+            "Squeeze a new egg into slot i",
+            "Slide the last egg first",
+            "Place it in the open slot",
+            "Grab an egg that moved"
+          ]
         }
       ]
     },

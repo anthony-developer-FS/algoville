@@ -53,6 +53,40 @@ export const PRIMERS: Record<string, Primer> = {
       'Keeping small parts. O(n + 5) and O(2n) are both just O(n): only the fastest-growing part counts.',
     ],
   },
+  'egg-market': {
+    what: [
+      'An array is a row of numbered slots, all the same size. Each slot number is an index, and the first index is 0.',
+      'You can jump straight to any index in one step. Putting something in the middle means sliding everything after it over.',
+    ],
+    words: [
+      ['index', 'A slot\'s number. The first is 0, the last is length − 1.'],
+      ['element', 'Whatever sits in a slot: an egg, a number, a word.'],
+      ['length', 'How many slots the array has.'],
+      ['O(1) access', 'Reading or writing eggs[i] takes one step, however big the array.'],
+      ['shift', 'Sliding elements over by one to make or close a gap.'],
+      ['out of bounds', 'Asking for a slot that does not exist, like eggs[6] in 6 slots.'],
+    ],
+    use: [
+      'You know how many items there are, or roughly, and you reach for them by position.',
+      'You read far more often than you insert in the middle: scores, pixels, the days of a month.',
+    ],
+    skip: 'You keep adding and removing at the front or middle. A linked list (Train Yard) or a queue (Corner Café) fits better.',
+    code: [
+      'String[] eggs = {"Brown", "White", "Blue", "Gold", null, null};',
+      'String x = eggs[2];          // "Blue": one jump, O(1)',
+      'eggs[0] = "Cream";           // replace a slot, O(1)',
+      '// squeeze "Pink" into slot 1: slide from the end',
+      'for (int i = 3; i >= 1; i--) eggs[i + 1] = eggs[i];',
+      'eggs[1] = "Pink";            // O(n) slides, then one write',
+    ],
+    codeNote: 'Java arrays have a fixed size, set when you make them. Bus Depot shows what to do when the carton is full.',
+    traps: [
+      'Counting from 1. eggs[1] is the second egg, and the last slot is eggs[length - 1].',
+      'Sliding from the front when making room. Each egg overwrites the next one before it has moved. Always loop backwards from the end.',
+      'Reading eggs[length]. That slot does not exist, and Java throws ArrayIndexOutOfBoundsException.',
+    ],
+  },
+
   stack: {
     what: [
       'A stack is a collection where you can only add or remove things at one end, called the top.',

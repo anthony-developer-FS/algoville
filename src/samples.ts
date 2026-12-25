@@ -124,6 +124,85 @@ for (const n of [8, 1000]) {
 n = 1000: Flash 1, Halver 10, Walker 1000, Doubler 1000000`,
     },
   },
+  'egg-market': {
+    file: 'EggMarket',
+    blurb: 'Egg Market in code: grab eggs[2], then squeeze Pink into slot 1 by sliding eggs from the end.',
+    java: {
+      code: `import java.util.Arrays;
+
+public class EggMarket {
+    public static void main(String[] args) {
+        String[] eggs = {"Brown", "White", "Blue", "Gold", null, null};
+        System.out.println("eggs[2] is " + eggs[2]);  // one reach, O(1)
+        System.out.println("eggs[0] is " + eggs[0]);
+
+        int count = 4;                         // eggs in the carton
+        int slides = 0;
+        for (int i = count - 1; i >= 1; i--) { // start from the end
+            eggs[i + 1] = eggs[i];             // slide one slot right
+            slides++;
+        }
+        eggs[1] = "Pink";                      // slot 1 is free now
+        count++;
+
+        System.out.println("Slides: " + slides);
+        System.out.println(Arrays.toString(eggs));
+        System.out.println("eggs[3] is now " + eggs[3]);
+    }
+}`,
+      output: `eggs[2] is Blue
+eggs[0] is Brown
+Slides: 3
+[Brown, Pink, White, Blue, Gold, null]
+eggs[3] is now Blue`,
+    },
+    python: {
+      code: `eggs = ["Brown", "White", "Blue", "Gold", None, None]
+print("eggs[2] is", eggs[2])        # one reach, O(1)
+print("eggs[0] is", eggs[0])
+
+count = 4                           # eggs in the carton
+slides = 0
+for i in range(count - 1, 0, -1):   # start from the end
+    eggs[i + 1] = eggs[i]           # slide one slot right
+    slides += 1
+eggs[1] = "Pink"                    # slot 1 is free now
+count += 1
+
+print("Slides:", slides)
+print(eggs)
+print("eggs[3] is now", eggs[3])`,
+      output: `eggs[2] is Blue
+eggs[0] is Brown
+Slides: 3
+['Brown', 'Pink', 'White', 'Blue', 'Gold', None]
+eggs[3] is now Blue`,
+    },
+    javascript: {
+      code: `const eggs = ["Brown", "White", "Blue", "Gold", null, null];
+console.log("eggs[2] is " + eggs[2]);   // one reach, O(1)
+console.log("eggs[0] is " + eggs[0]);
+
+let count = 4;                          // eggs in the carton
+let slides = 0;
+for (let i = count - 1; i >= 1; i--) {  // start from the end
+  eggs[i + 1] = eggs[i];                // slide one slot right
+  slides++;
+}
+eggs[1] = "Pink";                       // slot 1 is free now
+count++;
+
+console.log("Slides: " + slides);
+console.log(JSON.stringify(eggs));
+console.log("eggs[3] is now " + eggs[3]);`,
+      output: `eggs[2] is Blue
+eggs[0] is Brown
+Slides: 3
+["Brown","Pink","White","Blue","Gold",null]
+eggs[3] is now Blue`,
+    },
+  },
+
   stack: {
     file: 'PancakeDiner',
     blurb: 'The diner scene in code: three plates go on, customers take from the top.',

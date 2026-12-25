@@ -25,6 +25,9 @@ import { TrainGame } from './games/train/TrainGame';
 import { OnePassGame, SwapCounterGame } from './games/bubble/PracticeGames';
 import { FewestRoadsGame, RippleOrderGame } from './games/graph/PracticeGames';
 import { CityMapGame } from './games/citymap/CityMapGame';
+import { buildArraySteps, ArrayScene } from './scenes/ArrayScene';
+import { EggGame } from './games/eggs/EggGame';
+import { SlideCounterGame, SlotSpotterGame } from './games/eggs/PracticeGames';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -176,6 +179,118 @@ export const LESSONS: Lesson[] = [
       { id: 'shrink', name: 'Shrink the Label', icon: '✂️', blurb: 'Turn O(3n + 2) into the runner it really is.', Game: ShrinkLabelGame },
     ],
     playBlurb: 'Give every everyday job its runner, then call the finishing order. One clean round clears it.',
+  },
+  {
+    id: 'egg-market',
+    place: 'Egg Market',
+    icon: '🥚',
+    topic: 'Array',
+    hook: 'Numbered slots in a row: reach any egg in one move.',
+    accent: '#B5651D',
+    stage: '#FFF4DC',
+    stageH: 260,
+    build: buildArraySteps,
+    Scene: ArrayScene,
+    Game: EggGame,
+    playBlurb: 'Run the egg stall: grab eggs by slot number, then squeeze a new egg in by sliding eggs from the end. One clean round clears it.',
+    pages: {
+      title: 'Arrays in four pages',
+      list: [
+        {
+          title: '1. Numbered slots',
+          body: [
+            'An array is a row of slots, all the same size, side by side. Each slot has a number called its index.',
+            'The first index is 0, not 1. So a carton of 6 slots is numbered 0 to 5, and the last index is always one less than the size.',
+          ],
+          table: [
+            ['Slot (index)', '0', '1', '2', '3'],
+            ['Egg', 'Brown', 'White', 'Blue', 'Gold'],
+          ],
+          takeaway: 'eggs[2] means "the egg in slot 2", which is the third egg. Blue.',
+        },
+        {
+          title: '2. One reach',
+          body: [
+            'Because every slot is the same size and they sit in a row, the computer can work out where slot 7 is with one sum: start of the carton + 7 × slot size. No walking along.',
+            'That is why reading or replacing any slot is O(1): just as quick in a carton of 6 as in a carton of a million.',
+          ],
+          table: [
+            ['Job', 'Steps for 6 eggs', 'Steps for 1,000,000'],
+            ['Read eggs[i]', '1', '1'],
+            ['Replace eggs[i]', '1', '1'],
+            ['Find the Gold egg (no idea where)', 'up to 6', 'up to 1,000,000'],
+          ],
+          takeaway: 'Knowing the index is the superpower. Knowing only what you want still means looking slot by slot.',
+        },
+        {
+          title: '3. Squeezing in',
+          body: [
+            'Slots can\'t stretch. To put a new egg into slot 1, every egg from slot 1 on slides one slot right first.',
+            'Always start from the end, sliding each egg into the empty slot next to it. Start from the front and you crush the egg next door.',
+          ],
+          table: [
+            ['Step', 'Carton (slots 0 to 5)', 'Slides'],
+            ['start', 'Brown White Blue Gold _ _', '0'],
+            ['Gold 3 → 4', 'Brown White Blue _ Gold _', '1'],
+            ['Blue 2 → 3', 'Brown White _ Blue Gold _', '2'],
+            ['White 1 → 2', 'Brown _ White Blue Gold _', '3'],
+            ['Pink into 1', 'Brown Pink White Blue Gold _', '3'],
+          ],
+          takeaway: 'Squeezing in costs one slide per egg after the slot: up to n slides, O(n). Adding at the end costs nothing.',
+        },
+        {
+          title: '4. An array in code',
+          body: ['Square brackets with an index read or write one slot. Making room means a loop that walks backwards from the end.'],
+          code: [
+            'eggs = ["Brown", "White", "Blue", "Gold", null, null]',
+            'x = eggs[2] // read slot 2: "Blue", O(1)',
+            'eggs[0] = "Cream" // replace slot 0, O(1)',
+            'for (i = 3; i >= 1; i--) // from the end...',
+            '  eggs[i + 1] = eggs[i] // ...slide each egg right',
+            'eggs[1] = "Pink" // the gap is ready',
+          ],
+          takeaway: 'Ready? The egg stall game and two practice games below put it to work.',
+        },
+      ],
+    },
+    explain: [
+      'An array is a row of numbered slots. The numbers are called indexes, and they start at 0.',
+      'Jumping to any index takes one step, however big the array. But putting something in the middle means sliding everything after it over by one.',
+    ],
+    mapping: [
+      ['Egg carton', 'Array'],
+      ['Slot number', 'Index (starts at 0)'],
+      ['Reaching into slot 2', 'eggs[2]'],
+      ['Sliding eggs to make room', 'Shifting elements'],
+    ],
+    costs: [
+      ['read or replace eggs[i]', 'O(1)'],
+      ['add at the end (with room)', 'O(1)'],
+      ['squeeze into the middle', 'O(n)'],
+      ['find an egg, index unknown', 'O(n)'],
+    ],
+    practice: [
+      { id: 'spot', name: 'Slot Spotter', icon: '🔢', blurb: 'Read eggs[3] off the carton, or say which slot an egg is in.', Game: SlotSpotterGame },
+      { id: 'slides', name: 'Slide Counter', icon: '↔️', blurb: 'Add or take out an egg. How many eggs have to slide?', Game: SlideCounterGame },
+    ],
+    seenIn: 'Almost everywhere: a list of high scores, the pixels in a photo, the letters in a word, and the rows of a spreadsheet.',
+    rounds: [
+      [
+        { q: 'A carton has eggs in slots 0, 1, 2 and 3. Which slot holds the first egg?', options: ['Slot 0', 'Slot 1', 'Slot 4'], answer: 0, why: 'Array indexes start at 0, so the first egg is eggs[0].' },
+        { q: 'How long does reading eggs[500] take in a carton of 1,000 eggs?', options: ['One step, same as eggs[0]', '500 steps', '1,000 steps'], answer: 0, why: 'The computer works out where slot 500 is with one sum and jumps straight there: O(1).' },
+        { q: 'You squeeze a new egg into slot 0 of a carton holding 5 eggs. How many eggs slide?', options: ['0', '1', '5'], answer: 2, why: 'Every egg from slot 0 on slides one slot right to make room: all 5.' },
+      ],
+      [
+        { q: 'An array has 10 slots. What is the index of the last one?', options: ['10', '9', '11'], answer: 1, why: 'Counting starts at 0, so 10 slots are numbered 0 to 9.' },
+        { q: 'To make room in slot 1, which egg slides first?', options: ['The egg in slot 1', 'The last egg', 'Any egg'], answer: 1, why: 'Start from the end and slide each egg into the empty slot next to it. Sliding slot 1 first would crush the egg in slot 2.' },
+        { q: 'Where is it cheapest to add an egg, if there is room?', options: ['At the front', 'In the middle', 'At the end'], answer: 2, why: 'Nothing sits after the end, so no egg has to slide: O(1).' },
+      ],
+      [
+        { q: 'eggs = [Brown, White, Blue]. What is eggs[1]?', options: ['Brown', 'White', 'Blue'], answer: 1, why: 'Index 1 is the second slot, because index 0 is the first.' },
+        { q: 'You want the Gold egg but don\'t know its slot. How long can finding it take?', options: ['One step', 'Up to n steps', 'Always exactly 2 steps'], answer: 1, why: 'Without the index you check slot after slot. That is O(n): searching, not reaching.' },
+        { q: 'What happens with eggs[6] in a carton of 6 slots?', options: ['You get the last egg', 'An error: there is no slot 6', 'You get the first egg'], answer: 1, why: 'The slots are 0 to 5. Asking for slot 6 is "index out of bounds", a classic bug.' },
+      ],
+    ],
   },
   {
     id: 'stack',
