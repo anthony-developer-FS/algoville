@@ -30,6 +30,7 @@ No coding experience needed.
 
 | | Stop | What you'll learn | The everyday picture |
 | :-: | --- | --- | --- |
+| 🏁 | **Big O Racetrack** | Big O | Four runners race a track: one teleports, one jumps half the way, one walks, one runs back after every step. It shows how the work grows as the list gets longer. |
 | 🥚 | **Egg Market** | Arrays | An egg carton with numbered slots, counted from 0. Grab any egg in one reach, but squeezing a new one in means sliding eggs over from the end. |
 | 🚌 | **Bus Depot** | Dynamic arrays | A bus with a fixed number of seats. When it fills, a bus twice the size pulls up and everyone moves over, so boarding stays quick on average. |
 | 🎭 | **Theater** | 2D grids | A hall of rows and seats. A ticket names the row first, then the seat, or one number counted row by row. |
@@ -51,8 +52,10 @@ No coding experience needed.
 1. **Pick a neighborhood**, then a stop on its road. The town screen has a "next stop" card if you're not sure where to start.
 2. **Watch the scene.** Press play, or go one step at a time with the arrow buttons. You can slow it down or speed it up.
 3. **Read how it works.** A short explanation shows how the town version matches the real computer term.
-4. **Play it yourself.** At stops with a game (Photo Day for now), you do the steps by hand. Play until you get one clean round with no mistakes. That clears the stop. Stuck? After a few tries, Bit offers to show the scene again or give you a practice round with hints.
+4. **Play it yourself.** Every stop has a game where you do the steps by hand. Play until you get one clean round with no mistakes. That clears the stop. Stuck? After a few tries, Bit offers to show the scene again or give you a practice round with hints.
 5. **Take the check.** Answer three quick questions to earn XP and up to three stars.
+
+Want more? Most stops also have a short walkthrough, one idea per page, and two quick practice games under "More practice". **Bit's notebook** explains the topic in plain words, and **Show the code** opens a small program in Java, Python or JavaScript that does exactly what the scene showed.
 
 Your progress is saved on your device, so you can come back any time and pick up where you left off.
 

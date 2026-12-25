@@ -38,7 +38,7 @@ _How players move around Algoville: the map, neighborhoods, signs and the guide.
   <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §5.2</sub>
 - [x] **TOWN-05 · Neighborhood maps** — 🔷 **Built** · Target: Sprint 1
   Each neighborhood opens its own winding road with just its 2 to 6 stops, reusing today's map style.
-  <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §5.2</sub>
+  <sub>Last change 2026-12-25: Sprint 3: Downtown is the first neighborhood with every stop built (Egg Market, Bus Depot, Theater, Mail Street, Locker Hall, Hash Hotel) · Source: Full-town design §5.2</sub>
 - [x] **TOWN-06 · Coming soon construction sites** — 🔷 **Built** · Target: Sprint 1
   Neighborhoods that haven't shipped yet show on the overview as construction sites: a signpost with the name and greyed-out stops. Not tappable. Sets expectations for later updates.
   <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §5.2</sub>
@@ -83,16 +83,16 @@ _What happens inside a stop: watch, how it works, play, check._
 - [x] **LESSON-06 · Show the code panel** — 🔷 **Built** · Target: Sprint 1
   A "Show the code" button on every stop opens a short, runnable program that replays that stop's scene (same plates, customers or lockers) and what it prints. Java opens first, with Python and JavaScript tabs, and the app remembers the last language picked.
   _Note: Requested by John in the project chat (2026-12-25), who chose Java as the default. Run `npm run samples` to check every program still prints what the panel shows._
-  <sub>Last change 2026-12-25: PR #6 merged into develop · Source: src/components/CodeSample.tsx, src/samples.ts</sub>
+  <sub>Last change 2026-12-25: Sprint 3 (PRs #25 to #29): Java, Python and JavaScript samples for the five new Downtown stops, checked by npm run samples (36 programs) · Source: src/components/CodeSample.tsx, src/samples.ts</sub>
 - [x] **LESSON-07 · Bit's notebook** — 🔷 **Built** · Target: Next release
   A tabbed notebook under How it works that explains the stop's topic in plain words for people new to code: the big idea, words you'll hear, when to use it, a few lines of Java, and common beginner mistakes.
-  <sub>Last change 2026-12-25: PR #7 merged into develop · Source: src/primers.ts</sub>
+  <sub>Last change 2026-12-25: Sprint 3 (PRs #25 to #29): notebook pages for the five new Downtown stops · Source: src/primers.ts</sub>
 - [x] **LESSON-08 · Fresh question rounds on retry** — 🔷 **Built** · Target: Next release
   Each stop's challenge has three rounds of questions. Retrying serves the next round, so players never get the same questions right after being shown the answers. After three failed tries in a row the tries are kept and the player is asked to watch the scene again, which unlocks fresh questions.
   <sub>Last change 2026-12-25: Merged into develop, PR #10 · Source: src/screens/Quiz.tsx</sub>
-- [x] **LESSON-09 · Topic walkthrough pages** — 🔷 **Built** · Target: Sprint 2
-  A short page-by-page walkthrough after the scene for topics that need more explaining: one idea per page, with a table, a few lines of code or a sticky-note takeaway. The Big O Racetrack has four pages: what n is, counting steps, spotting Big O in code, and dropping the small stuff. Locker Hall has four: why sorted matters, lo, hi and mid, knowing when to stop, and why it is so fast. City Map has four: places, roads and neighbors, the line makes the ripples, seen once never again, and why it finds the fewest stops. Corner Café has four: two ends, two jobs, why nobody cuts in, peek and the empty line, and fast at both ends. Train Yard has four: cars and hooks, walking the train, hooking a car in, and taking a car out.
-  <sub>Last change 2026-12-25: Sprint 2, Racetrack PR · Source: John's request in the Racetrack thread, 2026-12-25</sub>
+- [x] **LESSON-09 · Topic walkthrough pages** — 🔷 **Built** · Target: Sprint 2, extended in Sprint 3
+  A short page-by-page walkthrough after the scene for topics that need more explaining: one idea per page, with a table, a few lines of code or a sticky-note takeaway. The Big O Racetrack has four pages: what n is, counting steps, spotting Big O in code, and dropping the small stuff. Locker Hall has four: why sorted matters, lo, hi and mid, knowing when to stop, and why it is so fast. City Map has four: places, roads and neighbors, the line makes the ripples, seen once never again, and why it finds the fewest stops. Corner Café has four: two ends, two jobs, why nobody cuts in, peek and the empty line, and fast at both ends. Train Yard has four: cars and hooks, walking the train, hooking a car in, and taking a car out. Pancake Diner has four: only the top, last in first out, reading the ticket, and a stack in code. Sprint 3 adds four pages to each Downtown stop. Egg Market: numbered slots, one reach, squeezing in, and an array in code. Bus Depot: a bus that fills up, the swap, why double, and a dynamic array in code. Theater: rows and seats, row first then seat, one long line, and a grid in code. Mail Street: one box at a time, two ways to finish, lucky average and unlucky, and linear search in code. Hash Hotel: a machine for rooms, collisions and bunk beds, one look, and a hash table in code.
+  <sub>Last change 2026-12-25: Sprint 3 (PRs #25 to #29): four pages each for Egg Market, Bus Depot, Theater, Mail Street and Hash Hotel · Source: John's request in the Racetrack thread, 2026-12-25</sub>
 
 ## The stops
 
@@ -267,17 +267,17 @@ _Shared rules and parts that every mini-game is built on._
 - [x] **GAME-08 · Extra practice games** — 🔷 **Built** · Target: Sprint 2
   Stops can offer a "More practice" list of quick games that differ from the main game. They don't change stars or clear the stop. The Racetrack has three: Doubling Detective (what happens to the steps when n doubles), Code Spotter (read code, pick its runner) and Shrink the Label (O(3n + 2) is O(n)). Locker Hall has three: Guess My Number (pick the middle of what's left), Peek Counter (at most how many peeks for n lockers) and Sorted or Not? (can binary search be used here).
   <sub>Last change 2026-12-25: Sprint 2, Racetrack PR · Source: John's request in the Racetrack thread, 2026-12-25</sub>
-- [x] **GAME-09 · Practice games on every topic** — 🔷 **Built** · Target: Sprint 2
-  Every built stop gets a "More practice" list, not just the Racetrack, with two quick games that differ from the stop's main game. Pancake Diner: Serving Order and Top of the Pile. Corner Café: Front of the Line and Stack or Queue?. Train Yard: Follow the Hooks and Hook Fixer. Photo Day: After One Pass and Swap Counter. City Map: Ripple Order and Fewest Roads. A wrong move gets a one-line reason and a fresh round; they never change stars.
-  <sub>Last change 2026-12-25: Sprint 2, practice games PR · Source: John's request in the project chat, 2026-12-25</sub>
+- [x] **GAME-09 · Practice games on every topic** — 🔷 **Built** · Target: Sprint 2, extended in Sprint 3
+  Every built stop gets a "More practice" list, not just the Racetrack, with two quick games that differ from the stop's main game. Pancake Diner: Serving Order and Top of the Pile. Corner Café: Front of the Line and Stack or Queue?. Train Yard: Follow the Hooks and Hook Fixer. Photo Day: After One Pass and Swap Counter. City Map: Ripple Order and Fewest Roads. Sprint 3 adds two to each Downtown stop. Egg Market: Slot Spotter and Slide Counter. Bus Depot: Next Bus and Copy Counter. Theater: Seat Spotter and Ticket Machine. Mail Street: Check Counter and Stop or Keep Going?. Hash Hotel: Room Machine and Bunk Beds. The practice board gained slot, grid and room layouts for them. A wrong move gets a one-line reason and a fresh round; they never change stars.
+  <sub>Last change 2026-12-25: Sprint 3 (PRs #25 to #29): two practice games for each of the five new Downtown stops · Source: John's request in the project chat, 2026-12-25</sub>
 
 ## Big O
 
 _Teaching how fast things are, in plain words and races._
 
-- [x] **BIGO-01 · Speed panel** — 🔷 **Built** · Target: Sprint 1 (Photo Day, Locker Hall), then each new sort and search stop
+- [x] **BIGO-01 · Speed panel** — 🔷 **Built** · Target: Sprint 1 (Photo Day, Locker Hall), then each new sort and search stop (Mail Street in Sprint 3)
   On every sort and search stop: best, average and worst case as Big O plus a plain sentence and a concrete number ("1,000,000 lockers: about 20 peeks"), extra space, and whether a sort keeps equal items in order.
-  <sub>Last change 2026-12-02: Sprint 1, PR #3. Photo Day and Locker Hall · Source: Full-town design §7.2; Sprint 1 plan Task 8</sub>
+  <sub>Last change 2026-12-25: Sprint 3, PR #28: Mail Street (best O(1), average and worst O(n), raced against binary search) · Source: Full-town design §7.2; Sprint 1 plan Task 8</sub>
 - [x] **BIGO-02 · Mini race** — 🔷 **Built** · Target: Sprint 1
   Inside the speed panel: this stop's algorithm races one or two already-seen ones. Pick n from 10 to 1,000,000 and the bars show the step counts.
   <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §7.2; Sprint 1 plan Task 8</sub>
@@ -308,7 +308,7 @@ _Five free stops, then one purchase unlocks the whole town._
 
 - [x] **PAY-01 · Access gate stub** — 🔷 **Built** · Target: Sprint 1
   Each stop knows whether it is free (Racetrack, Egg Market, Bus Depot, Theater, Mail Street, Locker Hall). A single access check answers "unlocked" for everything until paid access ships, so no stop needs rework later.
-  <sub>Last change 2026-12-02: Sprint 1, PR #3. Gate is off · Source: Full-town design §11.4; Sprint 1 plan Task 3</sub>
+  <sub>Last change 2026-12-25: Sprint 3, PR #29: Hash Hotel is the first paid stop. It stays out of FREE_STOPS, so it locks once the gate is on in Sprint 4; GATE_ON is still false, so it is playable today · Source: Full-town design §11.4; Sprint 1 plan Task 3</sub>
 - [x] **PAY-02 · Padlock and preview on locked stops** — 🔷 **Built** · Target: Sprint 1 (hidden) · Sprint 4 (on)
   Locked stops stay visible with a small padlock. Tapping one shows its title, hook and a short looping preview of its scene, then the unlock offer. Built behind a switch in sprint 1, turned on in sprint 4.
   <sub>Last change 2026-12-02: Sprint 1, PR #3. Padlock state built, hidden while the gate is off · Source: Full-town design §11.2</sub>
@@ -340,7 +340,7 @@ _Making every stop playable by everyone._
   <sub>Last change 2026-12-25: Sprint 2: first drag game (Racetrack) also plays by tapping the job, then the runner, and by keyboard on web · Source: Full-town design §3</sub>
 - [x] **A11Y-03 · Color is never the only signal** — 🔷 **Built** · Target: Sprint 1
   Game states also differ by icon, outline or label, so color-blind players can play every game.
-  <sub>Last change 2026-12-25: Sprint 2 tech debt: white text on pool and small white text on tomato replaced with readable ink (WCAG AA), via one textOn(bg) helper · Source: Full-town design §3</sub>
+  <sub>Last change 2026-12-25: Sprint 3: eggs, riders, guests and letters in the five new Downtown games each carry their own first letter, so color is never the only signal · Source: Full-town design §3</sub>
 - [x] **A11Y-04 · Large tap targets** — 🔷 **Built** · Target: Sprint 1
   Every tap target is at least 44 by 44 points.
   <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §3</sub>
@@ -366,10 +366,10 @@ _Where Algoville runs, how it is built, tested and released._
   <sub>Last change 2026-12-01: On develop, not yet released to main · Source: Full-town design §10; DEVELOPING.md</sub>
 - [x] **SHIP-04 · Unit tests for game rules and saves** — 🔷 **Built** · Target: Sprint 1
   Jest tests for every pure rule: round generation, move checking, the session machine, progress, migration, catalog, access and Big O math. Run locally before every PR.
-  <sub>Last change 2026-12-25: Sprint 2 tech debt: React Native Testing Library added, with tests for useGame (double tap, practice never clears, hints only in practice), tap-to-place reset, the lesson clear path (XP once) and the save loading guard · Source: Sprint 1 plan Task 1</sub>
+  <sub>Last change 2026-12-25: Sprint 3: rules and practice tests for the five Downtown stops. 291 tests pass on develop after PR #29 · Source: Sprint 1 plan Task 1</sub>
 - [x] **SHIP-05 · Native compile check every sprint** — 🔷 **Built** · Target: Every sprint from Sprint 1
   Each sprint confirms the Android and iOS bundles still compile, so native never falls behind the web.
-  <sub>Last change 2026-12-02: Sprint 1, PR #3 · Source: Full-town design §10</sub>
+  <sub>Last change 2026-12-25: Sprint 3: every Downtown PR (#25 to #29) built the web, Android and iOS exports · Source: Full-town design §10</sub>
 - [ ] **SHIP-06 · Development builds on phones** — ⚪ **Planned** · Target: Sprint 4
   From the paid-access sprint, new stops are tried in EAS development builds on a real phone, because purchases don't work in Expo Go.
   <sub>Last change 2026-12-01: Full-town design approved · Source: Full-town design §10, §11.3</sub>

@@ -212,6 +212,11 @@
           "date": "2026-12-02",
           "status": "built",
           "note": "Sprint 1, PR #3"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3: Downtown is the first neighborhood with every stop built (Egg Market, Bus Depot, Theater, Mail Street, Locker Hall, Hash Hotel)"
         }
       ]
     },
@@ -502,6 +507,11 @@
           "date": "2026-12-25",
           "status": "built",
           "note": "PR #6 merged into develop"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (PRs #25 to #29): Java, Python and JavaScript samples for the five new Downtown stops, checked by npm run samples (36 programs)"
         }
       ],
       "flows": [
@@ -535,6 +545,11 @@
           "date": "2026-12-25",
           "status": "built",
           "note": "PR #7 merged into develop"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (PRs #25 to #29): notebook pages for the five new Downtown stops"
         }
       ],
       "flows": [
@@ -588,8 +603,8 @@
       "id": "LESSON-09",
       "area": "LESSON",
       "name": "Topic walkthrough pages",
-      "description": "A short page-by-page walkthrough after the scene for topics that need more explaining: one idea per page, with a table, a few lines of code or a sticky-note takeaway. The Big O Racetrack has four pages: what n is, counting steps, spotting Big O in code, and dropping the small stuff. Locker Hall has four: why sorted matters, lo, hi and mid, knowing when to stop, and why it is so fast. City Map has four: places, roads and neighbors, the line makes the ripples, seen once never again, and why it finds the fewest stops. Corner Café has four: two ends, two jobs, why nobody cuts in, peek and the empty line, and fast at both ends. Train Yard has four: cars and hooks, walking the train, hooking a car in, and taking a car out.",
-      "target": "Sprint 2",
+      "description": "A short page-by-page walkthrough after the scene for topics that need more explaining: one idea per page, with a table, a few lines of code or a sticky-note takeaway. The Big O Racetrack has four pages: what n is, counting steps, spotting Big O in code, and dropping the small stuff. Locker Hall has four: why sorted matters, lo, hi and mid, knowing when to stop, and why it is so fast. City Map has four: places, roads and neighbors, the line makes the ripples, seen once never again, and why it finds the fewest stops. Corner Café has four: two ends, two jobs, why nobody cuts in, peek and the empty line, and fast at both ends. Train Yard has four: cars and hooks, walking the train, hooking a car in, and taking a car out. Pancake Diner has four: only the top, last in first out, reading the ticket, and a stack in code. Sprint 3 adds four pages to each Downtown stop. Egg Market: numbered slots, one reach, squeezing in, and an array in code. Bus Depot: a bus that fills up, the swap, why double, and a dynamic array in code. Theater: rows and seats, row first then seat, one long line, and a grid in code. Mail Street: one box at a time, two ways to finish, lucky average and unlucky, and linear search in code. Hash Hotel: a machine for rooms, collisions and bunk beds, one look, and a hash table in code.",
+      "target": "Sprint 2, extended in Sprint 3",
       "spec": "John's request in the Racetrack thread, 2026-12-25",
       "history": [
         {
@@ -601,6 +616,11 @@
           "date": "2026-12-25",
           "status": "built",
           "note": "Sprint 2, Racetrack PR"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (PRs #25 to #29): four pages each for Egg Market, Bus Depot, Theater, Mail Street and Hash Hotel"
         }
       ]
     },
@@ -2419,8 +2439,8 @@
       "id": "GAME-09",
       "area": "GAME",
       "name": "Practice games on every topic",
-      "description": "Every built stop gets a \"More practice\" list, not just the Racetrack, with two quick games that differ from the stop's main game. Pancake Diner: Serving Order and Top of the Pile. Corner Café: Front of the Line and Stack or Queue?. Train Yard: Follow the Hooks and Hook Fixer. Photo Day: After One Pass and Swap Counter. City Map: Ripple Order and Fewest Roads. A wrong move gets a one-line reason and a fresh round; they never change stars.",
-      "target": "Sprint 2",
+      "description": "Every built stop gets a \"More practice\" list, not just the Racetrack, with two quick games that differ from the stop's main game. Pancake Diner: Serving Order and Top of the Pile. Corner Café: Front of the Line and Stack or Queue?. Train Yard: Follow the Hooks and Hook Fixer. Photo Day: After One Pass and Swap Counter. City Map: Ripple Order and Fewest Roads. Sprint 3 adds two to each Downtown stop. Egg Market: Slot Spotter and Slide Counter. Bus Depot: Next Bus and Copy Counter. Theater: Seat Spotter and Ticket Machine. Mail Street: Check Counter and Stop or Keep Going?. Hash Hotel: Room Machine and Bunk Beds. The practice board gained slot, grid and room layouts for them. A wrong move gets a one-line reason and a fresh round; they never change stars.",
+      "target": "Sprint 2, extended in Sprint 3",
       "spec": "John's request in the project chat, 2026-12-25",
       "history": [
         {
@@ -2432,6 +2452,11 @@
           "date": "2026-12-25",
           "status": "built",
           "note": "Sprint 2, practice games PR"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3 (PRs #25 to #29): two practice games for each of the five new Downtown stops"
         }
       ],
       "flows": [
@@ -2453,7 +2478,7 @@
       "area": "BIGO",
       "name": "Speed panel",
       "description": "On every sort and search stop: best, average and worst case as Big O plus a plain sentence and a concrete number (\"1,000,000 lockers: about 20 peeks\"), extra space, and whether a sort keeps equal items in order.",
-      "target": "Sprint 1 (Photo Day, Locker Hall), then each new sort and search stop",
+      "target": "Sprint 1 (Photo Day, Locker Hall), then each new sort and search stop (Mail Street in Sprint 3)",
       "spec": "Full-town design §7.2; Sprint 1 plan Task 8",
       "history": [
         {
@@ -2470,6 +2495,11 @@
           "date": "2026-12-02",
           "status": "built",
           "note": "Sprint 1, PR #3. Photo Day and Locker Hall"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3, PR #28: Mail Street (best O(1), average and worst O(n), raced against binary search)"
         }
       ]
     },
@@ -2659,6 +2689,11 @@
           "date": "2026-12-02",
           "status": "built",
           "note": "Sprint 1, PR #3. Gate is off"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3, PR #29: Hash Hotel is the first paid stop. It stays out of FREE_STOPS, so it locks once the gate is on in Sprint 4; GATE_ON is still false, so it is playable today"
         }
       ]
     },
@@ -2853,6 +2888,11 @@
           "date": "2026-12-25",
           "status": "built",
           "note": "Sprint 2 tech debt: white text on pool and small white text on tomato replaced with readable ink (WCAG AA), via one textOn(bg) helper"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3: eggs, riders, guests and letters in the five new Downtown games each carry their own first letter, so color is never the only signal"
         }
       ]
     },
@@ -3024,6 +3064,11 @@
           "date": "2026-12-25",
           "status": "built",
           "note": "Sprint 2 tech debt: React Native Testing Library added, with tests for useGame (double tap, practice never clears, hints only in practice), tap-to-place reset, the lesson clear path (XP once) and the save loading guard"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3: rules and practice tests for the five Downtown stops. 291 tests pass on develop after PR #29"
         }
       ]
     },
@@ -3049,6 +3094,11 @@
           "date": "2026-12-02",
           "status": "built",
           "note": "Sprint 1, PR #3"
+        },
+        {
+          "date": "2026-12-25",
+          "status": "built",
+          "note": "Sprint 3: every Downtown PR (#25 to #29) built the web, Android and iOS exports"
         }
       ]
     },
