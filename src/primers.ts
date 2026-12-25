@@ -153,6 +153,39 @@ export const PRIMERS: Record<string, Primer> = {
     ],
   },
 
+  'mail-street': {
+    what: [
+      'Linear search finds an item by checking a list one item at a time, from the start, until it finds a match or reaches the end.',
+      'It needs no order at all, which makes it the go-to search for small or jumbled lists. The price is one check per item in the worst case: O(n).',
+    ],
+    words: [
+      ['linear search', 'Checking items in order, one by one. Also called sequential search.'],
+      ['match', 'The item you are looking for: the letter with the right name on it.'],
+      ['index', 'The position you found it at, counting from 0.'],
+      ['-1', 'What most code returns when the item is not in the list at all.'],
+      ['best case', 'The item is first: one check, O(1).'],
+      ['worst case', 'The item is last or missing: every item checked, O(n).'],
+    ],
+    use: [
+      'The list is small, or in no order, and sorting it first would cost more than just looking.',
+      'You only need to search once or twice, or the list keeps changing so it never stays sorted.',
+    ],
+    skip: 'You search the same big list again and again. Sort it once and use binary search (Locker Hall), or put it in a hash table (Hash Hotel) for one-step lookups.',
+    code: [
+      'static int find(String[] boxes, String want) {',
+      '    for (int i = 0; i < boxes.length; i++) // box 0, box 1, ...',
+      '        if (boxes[i].equals(want)) return i;  // found it: stop now',
+      '    return -1;                                // checked all: not here',
+      '}',
+    ],
+    codeNote: 'Python has it built in: want in boxes says whether it is there, and boxes.index(want) gives the position (or an error when missing). JavaScript has boxes.indexOf(want), which returns -1 when missing. All of them walk the list one item at a time.',
+    traps: [
+      'Saying "not found" inside the loop. Return -1 only after the loop ends, or you give up after the first box that doesn\'t match.',
+      'Not stopping at the find. Without the early return the search always costs n checks, even when the item is in box 0.',
+      'Off-by-one on the bounds. Indexes run from 0 to n − 1; going to n reads past the end of the list.',
+    ],
+  },
+
   stack: {
     what: [
       'A stack is a collection where you can only add or remove things at one end, called the top.',

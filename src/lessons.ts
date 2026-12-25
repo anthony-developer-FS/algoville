@@ -34,6 +34,9 @@ import { CopyCounterGame, NextBusGame } from './games/bus/PracticeGames';
 import { buildGridSteps, GridScene } from './scenes/GridScene';
 import { TheaterGame } from './games/theater/TheaterGame';
 import { SeatSpotterGame, TicketMachineGame } from './games/theater/PracticeGames';
+import { buildLinearSearchSteps, LinearSearchScene } from './scenes/LinearSearchScene';
+import { MAIL_ACCENT, MAIL_STAGE, MailGame } from './games/mail/MailGame';
+import { CheckCounterGame, StopOrGoGame } from './games/mail/PracticeGames';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -519,6 +522,127 @@ export const LESSONS: Lesson[] = [
         { q: 'A hall has 4 rows of 6 seats. Ticket 14: someone divides by 4. What goes wrong?', options: ['Nothing, 4 is fine', 'They get the wrong seat: divide by the 6 seats in a row', 'They get the right row but wrong seat number'], answer: 1, why: 'Rows are 6 seats long, so 14 ÷ 6 = 2 remainder 2: row 2, seat 2. Dividing by the number of rows gives row 3, seat 2.' },
         { q: 'Two loops visit every seat in 10 rows of 20. How many seats get looked at?', options: ['30', '200', '20'], answer: 1, why: 'The inner loop runs 20 times for each of the 10 rows: 10 × 20 = 200.' },
         { q: 'In memory, a grid is stored as…', options: ['One long line, row after row', 'A real table with rows and columns', 'One line, column after column, always'], answer: 0, why: 'Memory is one long line. Most languages lay the grid out row by row: row-major order.' },
+      ],
+    ],
+  },
+  {
+    id: 'mail-street',
+    place: 'Mail Street',
+    icon: '📬',
+    topic: 'Linear search',
+    hook: 'No order? Then check every box, one by one, until you find it.',
+    accent: MAIL_ACCENT,
+    stage: MAIL_STAGE,
+    stageH: 330,
+    build: buildLinearSearchSteps,
+    Scene: LinearSearchScene,
+    Game: MailGame,
+    playBlurb: 'Be the mail carrier: open the boxes in order, stop at the letter, or check them all and say "not here". One clean round clears it.',
+    speed: {
+      best: { growth: 'o1', plain: 'Lucky: the letter is in box 0, so one check.' },
+      average: { growth: 'n', plain: 'The letter could be anywhere, so about half the boxes.' },
+      worst: { growth: 'n', plain: 'In the last box, or not there at all: every box gets checked.' },
+      space: 'O(1) extra: just remember which box you are on.',
+      example: '1,000,000 mailboxes: up to 1,000,000 checks.',
+      race: [
+        { label: 'Linear search', growth: 'n' },
+        { label: 'Binary search (sorted boxes)', growth: 'logn' },
+      ],
+    },
+    pages: {
+      title: 'Linear search in four pages',
+      list: [
+        {
+          title: '1. One box at a time',
+          body: [
+            'Linear search is the simplest search there is: start at the first item, check it, then the next, and keep going until you find what you want.',
+            'It works on any list, in any order. That is its superpower. When the items are jumbled, nothing about one box tells you where the letter is, so checking them in turn is the only honest way.',
+          ],
+          table: [
+            ['Box', '0', '1', '2', '3', '4', '5', '6'],
+            ['Letter', 'Bo', 'Ezra', 'Ada', 'Dot', 'Gil', 'Cy', 'Flo'],
+            ['Looking for Dot', 'no', 'no', 'no', 'yes!', '', '', ''],
+          ],
+          takeaway: "Dot's letter is in box 3, so finding it takes 4 checks: boxes 0, 1, 2 and 3.",
+        },
+        {
+          title: '2. Two ways to finish',
+          body: [
+            'A search ends in one of two ways. Either you find the item and stop right there, or you reach the end of the list without it and answer "not here".',
+            'Both ways have a trap. Keep opening boxes after the find and you waste work. Say "not here" before the last box and you might be wrong: the letter could be in a box you never opened.',
+          ],
+          table: [
+            ['What happened', 'Do', 'Not'],
+            ['Box holds the letter', 'Stop: found it', 'Open the next box'],
+            ['Box holds someone else\'s', 'Open the next box', 'Skip ahead'],
+            ['Last box, still no letter', 'Say "not here"', 'Give up halfway'],
+          ],
+          takeaway: 'Stop at the find. Only say "not here" after the very last box.',
+        },
+        {
+          title: '3. Lucky, average, unlucky',
+          body: [
+            'How long it takes depends on where the item is. In box 0 it is one check. In the last box, or missing, it is every box. On average, about half.',
+            'Big O looks at the worst case and how it grows: double the street, double the checks. That is O(n), Walker from the Racetrack.',
+          ],
+          table: [
+            ['Boxes', 'Best', 'Average', 'Worst'],
+            ['7', '1', 'about 4', '7'],
+            ['1,000', '1', 'about 500', '1,000'],
+            ['1,000,000', '1', 'about 500,000', '1,000,000'],
+          ],
+          takeaway: 'Missing items always cost the most: you have to check everything to be sure.',
+        },
+        {
+          title: '4. Linear search in code',
+          body: ['One loop over the list. Return the position as soon as it matches; if the loop ends, return -1, the usual way to say "not here".'],
+          code: [
+            'for i in 0 .. n - 1: // box 0, box 1, ...',
+            '  if boxes[i] == want: // look at this one',
+            '    return i // found it: stop now',
+            'return -1 // checked them all: not here',
+          ],
+          takeaway: 'Ready? The mail game and two practice games below put it to work.',
+        },
+      ],
+    },
+    explain: [
+      'Linear search checks the items of a list one by one, in order, until it finds the one it wants or runs out of items.',
+      'It works on any list, sorted or not. The cost is one check per item in the worst case: O(n). When the list is sorted, binary search (Locker Hall) can skip most of it.',
+    ],
+    mapping: [
+      ['Mailboxes on the street', 'Array (list)'],
+      ['Box number', 'Index, from 0'],
+      ['Opening a box', 'Comparing one item: boxes[i] == want'],
+      ['Found it! Stop', 'return i'],
+      ['Not on this street', 'return -1'],
+    ],
+    costs: [
+      ['letter in box 0 (best)', 'O(1)'],
+      ['letter somewhere (average)', 'O(n)'],
+      ['last box or missing (worst)', 'O(n)'],
+      ['extra space', 'O(1)'],
+    ],
+    practice: [
+      { id: 'check-counter', name: 'Check Counter', icon: '🔢', blurb: 'How many boxes does the carrier open: to find a letter, to prove it missing, at best and at worst?', Game: CheckCounterGame },
+      { id: 'stop-or-go', name: 'Stop or Keep Going?', icon: '✉️', blurb: 'Some boxes are open. Stop, open the next one, or say "not here"?', Game: StopOrGoGame },
+    ],
+    seenIn: 'Ctrl+F on a web page, scrolling your contacts for a name, checking a short to-do list, finding a song in a playlist you never sorted, and inside many programs whenever a list is small or jumbled.',
+    rounds: [
+      [
+        { q: 'The letters are in no order. Which box does linear search open first?', options: ['Box 0, the first one', 'The middle box', 'A random box'], answer: 0, why: 'It starts at the beginning and goes in order, so no box gets skipped.' },
+        { q: 'Dot\'s letter is in box 3. How many boxes get opened?', options: ['3', '4', 'All of them'], answer: 1, why: 'Boxes 0, 1, 2 and 3: four checks. Counting starts at 0, so it\'s one more than the box number.' },
+        { q: 'Box 2 holds the letter you want. What do you do?', options: ['Stop: found it', 'Open the rest to be sure', 'Go back to box 0'], answer: 0, why: 'The job is done. Every box after the find is wasted work.' },
+      ],
+      [
+        { q: 'A street has 10 boxes and the letter isn\'t there. How many checks before you can say "not here"?', options: ['5', '9', '10'], answer: 2, why: 'Until the last box is open, the letter could still be in it. All 10.' },
+        { q: 'What is the worst case for linear search on n items?', options: ['O(1)', 'O(log n)', 'O(n)'], answer: 2, why: 'In the last box or missing: one check per item, so it grows in step with n.' },
+        { q: 'Why can\'t you skip boxes on Mail Street?', options: ['The letters are in no order, so any skipped box could hold it', 'Skipping is against the rules of the road', 'You can, it saves time'], answer: 0, why: 'With no order, one box tells you nothing about the others.' },
+      ],
+      [
+        { q: 'A search of 500 boxes takes at most 500 checks. What about 1,000 boxes?', options: ['501', '1,000', '1,000,000'], answer: 1, why: 'One check per box: double the boxes, double the worst case. O(n).' },
+        { q: 'The boxes are sorted by name. Which search is usually faster?', options: ['Linear search', 'Binary search: peek in the middle, drop half', 'They are always the same'], answer: 1, why: 'Sorted data lets binary search (Locker Hall) throw away half each time: O(log n).' },
+        { q: 'Linear search returns -1. What does that mean?', options: ['The item was in box -1', 'The item is not in the list', 'The list is empty, always'], answer: 1, why: '-1 is not a real position, so code uses it to say "checked everything, not here".' },
       ],
     ],
   },
