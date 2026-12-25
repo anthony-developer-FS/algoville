@@ -63,10 +63,10 @@ _How players move around Algoville: the map, neighborhoods, signs and the guide.
 _What happens inside a stop: watch, how it works, play, check._
 
 - [x] **LESSON-01 · Watch: animated cartoon scene** — 🟢 **Shipped** · Target: Release 0.1
-  Each stop opens with a cartoon scene that acts out the idea one step at a time, with Bit's caption for each step. Actors spring smoothly between positions.
+  Each stop opens with a cartoon scene that acts out the idea one step at a time, with Bit's caption for each step. Actors glide between positions at a pace slow enough to follow.
   <sub>Last change 2026-11-30: Release 0.1 · Source: src/scenes/*Scene.tsx, src/components/Mover.tsx</sub>
 - [x] **LESSON-02 · Scene player controls** — 🟢 **Shipped** · Target: Release 0.1
-  Play, pause, step back, step forward and a speed button that cycles the pace. Finishing the scene earns XP once.
+  Play, pause, step back, step forward and a speed button that cycles the pace (0.5×, 1×, 1.5×, 2×). Each step stays up long enough to read its caption, with a reading bar showing the time left. Finishing the scene earns XP once.
   <sub>Last change 2026-11-30: Release 0.1 · Source: src/components/Player.tsx</sub>
 - [x] **LESSON-03 · How it works panel** — 🟢 **Shipped** · Target: Release 0.1
   Under the scene: a short explanation, a "town word to computer word" mapping (for example plate to item, putting on top to push()), a cost table in Big O, and where the idea shows up in real apps.
