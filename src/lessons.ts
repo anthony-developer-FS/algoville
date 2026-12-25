@@ -28,6 +28,9 @@ import { CityMapGame } from './games/citymap/CityMapGame';
 import { buildArraySteps, ArrayScene } from './scenes/ArrayScene';
 import { EggGame } from './games/eggs/EggGame';
 import { SlideCounterGame, SlotSpotterGame } from './games/eggs/PracticeGames';
+import { buildDynamicArraySteps, DynamicArrayScene } from './scenes/DynamicArrayScene';
+import { BusGame } from './games/bus/BusGame';
+import { CopyCounterGame, NextBusGame } from './games/bus/PracticeGames';
 
 export type Question = { q: string; options: string[]; answer: number; why: string };
 
@@ -289,6 +292,118 @@ export const LESSONS: Lesson[] = [
         { q: 'eggs = [Brown, White, Blue]. What is eggs[1]?', options: ['Brown', 'White', 'Blue'], answer: 1, why: 'Index 1 is the second slot, because index 0 is the first.' },
         { q: 'You want the Gold egg but don\'t know its slot. How long can finding it take?', options: ['One step', 'Up to n steps', 'Always exactly 2 steps'], answer: 1, why: 'Without the index you check slot after slot. That is O(n): searching, not reaching.' },
         { q: 'What happens with eggs[6] in a carton of 6 slots?', options: ['You get the last egg', 'An error: there is no slot 6', 'You get the first egg'], answer: 1, why: 'The slots are 0 to 5. Asking for slot 6 is "index out of bounds", a classic bug.' },
+      ],
+    ],
+  },
+  {
+    id: 'bus-depot',
+    place: 'Bus Depot',
+    icon: '🚌',
+    topic: 'Dynamic array',
+    hook: 'When the bus is full, swap for one twice the size.',
+    accent: '#1D5F8A',
+    stage: '#E4F0F6',
+    stageH: 320,
+    build: buildDynamicArraySteps,
+    Scene: DynamicArrayScene,
+    Game: BusGame,
+    playBlurb: 'Run the depot: board riders, and when every seat is taken, pick the next bus and move everyone over. One clean round clears it.',
+    pages: {
+      title: 'Dynamic arrays in four pages',
+      list: [
+        {
+          title: '1. A bus that fills up',
+          body: [
+            'An array has a fixed number of slots, like seats on a bus. But often you don\'t know how many riders are coming.',
+            'A dynamic array keeps two numbers: the capacity (how many seats the bus has) and the size (how many riders are aboard). While size is less than capacity, a new rider just takes the next seat.',
+          ],
+          table: [
+            ['Seat', '0', '1', '2', '3'],
+            ['Rider', 'Ava', 'Ben', 'Cleo', '(free)'],
+          ],
+          takeaway: 'Size 3, capacity 4. Boarding at the end is one move while there is a free seat.',
+        },
+        {
+          title: '2. The swap',
+          body: [
+            'When every seat is taken, the seats can\'t stretch. So a new, bigger bus pulls up, and every rider moves over to the same seat number, one at a time.',
+            'Each move is a copy. A swap with n riders aboard costs n copies, so that one boarding is O(n). Only then does the new rider get on.',
+          ],
+          table: [
+            ['Step', 'Old bus (2)', 'New bus (4)', 'Copies'],
+            ['full', 'Ava Ben', '_ _ _ _', '0'],
+            ['Ava moves', '_ Ben', 'Ava _ _ _', '1'],
+            ['Ben moves', '_ _', 'Ava Ben _ _', '2'],
+            ['Cleo boards', '(gone)', 'Ava Ben Cleo _', '2'],
+          ],
+          takeaway: 'Board before the swap and there is no seat. Swap first, then board.',
+        },
+        {
+          title: '3. Why double?',
+          body: [
+            'If the new bus had just one more seat, it would be full again after the very next rider, and everyone would move again. Every boarding would copy the whole bus.',
+            'Doubling makes swaps rare. Each swap copies everyone, but then that many riders board free. Spread out, it is less than two copies per rider: O(1) on average, called amortized O(1).',
+          ],
+          table: [
+            ['Riders', 'Copies, one seat bigger', 'Copies, double'],
+            ['5', '9', '6'],
+            ['100', '4,949', '126'],
+            ['1,000', '499,499', '1,022'],
+          ],
+          takeaway: 'Grow by a multiple, never by a fixed amount. (Starting from 2 seats.)',
+        },
+        {
+          title: '4. A dynamic array in code',
+          body: ['Python\'s list and Java\'s ArrayList are dynamic arrays: they grow for you. Under the hood, adding looks like this.'],
+          code: [
+            'if size == capacity: // the bus is full',
+            '  bigger = new array(capacity * 2) // double it',
+            '  for i in 0 .. size - 1: bigger[i] = seats[i] // copy',
+            '  seats = bigger; capacity = capacity * 2',
+            'seats[size] = rider // board at the end',
+            'size = size + 1',
+          ],
+          takeaway: 'Ready? The depot game and two practice games below put it to work.',
+        },
+      ],
+    },
+    explain: [
+      'A dynamic array is an array that can grow. It has a capacity (seats on the bus) and a size (riders aboard).',
+      'Adding at the end takes one step while there is room. When it is full, it moves everything into a new array twice as big. That copy is slow, but it happens so rarely that adding is O(1) on average.',
+    ],
+    mapping: [
+      ['Bus', 'Array underneath'],
+      ['Seats on the bus', 'Capacity'],
+      ['Riders aboard', 'Size'],
+      ['Swapping to a bigger bus', 'Resizing (copy into a new array)'],
+      ['Twice the seats', 'Doubling the capacity'],
+    ],
+    costs: [
+      ['add at the end, with room', 'O(1)'],
+      ['add that triggers a swap', 'O(n)'],
+      ['add at the end, on average', 'O(1) amortized'],
+      ['read or replace seat i', 'O(1)'],
+    ],
+    practice: [
+      { id: 'next-bus', name: 'Next Bus', icon: '🚏', blurb: 'A rider is waiting. Board now, or swap first? And how big is the next bus?', Game: NextBusGame },
+      { id: 'copies', name: 'Copy Counter', icon: '🧮', blurb: 'Count the copies a swap takes, and see why doubling beats one seat at a time.', Game: CopyCounterGame },
+    ],
+    seenIn: 'Every growing list in an app: Python lists, Java ArrayLists, JavaScript arrays, your chat history and a shopping cart.',
+    rounds: [
+      [
+        { q: 'A bus has 4 seats and 4 riders. A new rider arrives. What happens first?', options: ['The rider squeezes in', 'Swap to a bigger bus and move everyone', 'The rider waits forever'], answer: 1, why: 'Every seat is taken and seats can\'t stretch, so the bus swaps first. Then the rider boards.' },
+        { q: 'The 4-seat bus is full. How many seats should the next bus have?', options: ['5', '8', '4'], answer: 1, why: 'Double it. A 5-seat bus would be full again after one more rider, and everyone would move again.' },
+        { q: 'Swapping a full 8-seat bus for a 16-seat bus takes how many copies?', options: ['1', '8', '16'], answer: 1, why: 'Each of the 8 riders moves over once. The empty seats on the new bus need no copying.' },
+      ],
+      [
+        { q: 'A bus has 8 seats and 5 riders. What is its size?', options: ['5', '8', '3'], answer: 0, why: 'Size is how many riders are aboard. 8 is the capacity: the seats.' },
+        { q: 'How long does boarding take when there is a free seat?', options: ['One move, O(1)', 'One move per rider aboard, O(n)', 'It depends on the bus color'], answer: 0, why: 'The rider takes the next free seat at the end. Nobody else moves.' },
+        { q: 'Why not grow by just one seat each time?', options: ['It wastes seats', 'Every new rider would trigger a full copy', 'Buses only come in even sizes'], answer: 1, why: 'One seat bigger is full again right away, so each boarding copies everyone: about n²/2 copies in all.' },
+      ],
+      [
+        { q: 'Starting from 1 seat and doubling, how many seats after 3 swaps?', options: ['4', '8', '6'], answer: 1, why: '1 → 2 → 4 → 8.' },
+        { q: 'With doubling, about how many copies does it take to board 1,000 riders?', options: ['About 1,000', 'About 500,000', 'About 1,000,000'], answer: 0, why: 'Swaps at 1, 2, 4 … 512 add up to 1,023 copies: about one per rider. That is amortized O(1).' },
+        { q: 'A rider tries to board while two riders are still moving to the new bus. Is that OK?', options: ['Yes, any seat will do', 'No: finish the swap first', 'Yes, on the old bus'], answer: 1, why: 'Boarding before the swap is finished is the classic slip. Move everyone over, then board.' },
       ],
     ],
   },

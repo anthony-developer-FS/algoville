@@ -87,6 +87,39 @@ export const PRIMERS: Record<string, Primer> = {
     ],
   },
 
+  'bus-depot': {
+    what: [
+      'A dynamic array is an array that grows. It keeps a row of slots (the capacity) and a count of how many are used (the size).',
+      'Adding at the end is one step while there is room. When it is full, it makes a new array twice as big and copies everything over.',
+    ],
+    words: [
+      ['size', 'How many items are in it right now: the riders aboard.'],
+      ['capacity', 'How many slots it has before it must grow: the seats on the bus.'],
+      ['resize', 'Making a bigger array and copying every item into it: the bus swap.'],
+      ['doubling', 'The growth rule: the new capacity is twice the old one.'],
+      ['amortized O(1)', 'Most adds are one step, and the rare big copy, spread over all of them, still works out to about one step each.'],
+      ['ArrayList / list', 'Java\'s and Python\'s ready-made dynamic arrays. They do the doubling for you.'],
+    ],
+    use: [
+      'You don\'t know how many items are coming, but you mostly add at the end and read by index.',
+      'Building up a list of results, a shopping cart, a chat history, the lines of a file.',
+    ],
+    skip: 'You keep inserting at the front or the middle. Growing doesn\'t fix sliding: a linked list (Train Yard) or a deque fits better.',
+    code: [
+      'ArrayList<String> bus = new ArrayList<>();',
+      'bus.add("Ava");             // add at the end: O(1) on average',
+      'bus.add("Ben");             // when full, it doubles and copies',
+      'String first = bus.get(0);  // "Ava": still one jump, O(1)',
+      'int riders = bus.size();    // 2, not the capacity',
+    ],
+    codeNote: 'Java grows an ArrayList by about 1.5 times and Python grows a list by a little over 1.125 times, not exactly 2. Any fixed multiple keeps adds O(1) on average; growing by a fixed number of slots does not.',
+    traps: [
+      'Growing by one slot. Every add then copies the whole array, and n adds cost about n²/2 copies.',
+      'Mixing up size and capacity. A bus with 8 seats and 5 riders has size 5; reading seat 6 is still out of bounds.',
+      'Thinking every add is cheap. A single add that triggers a resize is O(n). It is the average over many adds that is O(1).',
+    ],
+  },
+
   stack: {
     what: [
       'A stack is a collection where you can only add or remove things at one end, called the top.',
