@@ -14,6 +14,8 @@ import type { GameProps } from './game/types';
 import type { SpeedInfo } from './components/SpeedPanel';
 import type { ExplainPage } from './components/Explainer';
 import { CodeSpotterGame, DoublingGame, ShrinkLabelGame } from './games/racetrack/PracticeGames';
+import { LockerGame } from './games/lockers/LockerGame';
+import { GuessNumberGame, PeekCounterGame, SortedOrNotGame } from './games/lockers/PracticeGames';
 import { ServingOrderGame, TopOfPileGame } from './games/stack/PracticeGames';
 import { FrontOfLineGame, StackOrQueueGame } from './games/queue/PracticeGames';
 import { FollowHooksGame, HookFixerGame } from './games/linked/PracticeGames';
@@ -392,6 +394,73 @@ export const LESSONS: Lesson[] = [
     stageH: 270,
     build: buildBinarySearchSteps,
     Scene: BinarySearchScene,
+    Game: LockerGame,
+    playBlurb: 'Be the detective: peek in the middle, then keep the right half. Find two numbers with no mistakes to clear it.',
+    pages: {
+      title: 'Binary search in four pages',
+      list: [
+        {
+          title: '1. Why sorted matters',
+          body: [
+            'In a sorted hall, every locker to the left of 50 holds a smaller number, and every locker to the right holds a bigger one.',
+            'So one peek tells you a lot: if you want 63 and see 50, the whole left side is out. In a jumbled hall, that same peek tells you nothing.',
+          ],
+          table: [
+            ['Hall', 'Peek at the middle shows 50. Looking for 63?'],
+            ['Sorted: 4 9 15 22 50 57 63 72 88', 'Keep the right half'],
+            ['Jumbled: 72 9 63 4 50 88 15 57 22', 'No idea: check them all'],
+          ],
+          takeaway: 'Binary search needs sorted data. That one rule is what makes halving possible.',
+        },
+        {
+          title: '2. lo, hi and mid',
+          body: [
+            'The detective keeps two fingers on the hall: lo on the first locker still in play, hi on the last. The middle locker is mid = (lo + hi) / 2, rounded down.',
+            'Too small? Move lo to just past mid. Too big? Move hi to just before mid. Here is the search for 63 in 11 lockers:',
+          ],
+          table: [
+            ['Peek', 'lo', 'hi', 'mid shows', 'So…'],
+            ['1', '1', '11', '35', 'too small, lo = 7'],
+            ['2', '7', '11', '57', 'too small, lo = 10'],
+            ['3', '10', '11', '63', 'found it!'],
+          ],
+          takeaway: 'Every peek moves lo or hi past mid, so the range always shrinks by more than half.',
+        },
+        {
+          title: '3. Knowing when to stop',
+          body: [
+            'There are two ways out. Either the middle locker holds the number (found it), or lo passes hi, which means no locker is left that could hold it (not here).',
+          ],
+          code: [
+            'while (lo <= hi) { // lockers still in play',
+            '  mid = (lo + hi) / 2 // round down',
+            '  if (a[mid] == want) return mid // found it',
+            '  if (a[mid] < want) lo = mid + 1 // keep the right',
+            '  else hi = mid - 1 // keep the left',
+            '}',
+            'return -1 // lo passed hi: not here',
+          ],
+          takeaway: 'Forget the + 1 or - 1 and the range can stop shrinking: the loop runs forever.',
+        },
+        {
+          title: '4. Why it is so fast',
+          body: ['Each peek throws away half of what is left. Doubling the hall only adds one more peek.'],
+          table: [
+            ['Lockers', 'One by one (worst)', 'Binary search (worst)'],
+            ['15', '15', '4'],
+            ['1,000', '1,000', '10'],
+            ['1,000,000', '1,000,000', '20'],
+            ['1,000,000,000', '1,000,000,000', '30'],
+          ],
+          takeaway: "That's O(log n), Halver from the Racetrack. Ready? The locker game and three practice games below put it to work.",
+        },
+      ],
+    },
+    practice: [
+      { id: 'guess', name: 'Guess My Number', icon: '🤔', blurb: 'Too high, too low: pick the smartest next guess.', Game: GuessNumberGame },
+      { id: 'peeks', name: 'Peek Counter', icon: '🔢', blurb: 'A million lockers. How many peeks, at most?', Game: PeekCounterGame },
+      { id: 'sorted', name: 'Sorted or Not?', icon: '🧦', blurb: 'Dictionary or laundry pile: can you halve it?', Game: SortedOrNotGame },
+    ],
     speed: {
       best: { growth: 'o1', plain: 'Lucky: the very first middle locker is the one.' },
       average: { growth: 'logn', plain: "Each peek throws away half, so it's a handful of peeks." },
